@@ -3,7 +3,7 @@
 Provides deterministic Patch 1.5d2 ground-truth tools and resources over stdio with zero X11
 access, zero synthetic input injection, and graceful offline fallbacks:
 - Tools:
-  1. evaluate_offer (deterministic score + structured German Dafür / Dagegen bullets)
+  1. evaluate_offer (deterministic score + structured pros and cons bullets)
   2. explain_pros_cons (per-card pros/cons, tag delta, counterexamples, non-pick options)
   3. plan_progression (roadmap, 9-point rune trap validation, Curse 36 vs 44 break-even)
   4. query_15d2_catalog (Dual-FTS5 unicode61 + trigram OCR rescue, or authorized read-only SQL)
@@ -42,6 +42,7 @@ _HERE = Path(__file__).resolve().parent
 if str(_HERE) not in sys.path:
     sys.path.insert(0, str(_HERE))
 
+from coach_language import configure, localize, message, public_fields  # noqa: E402
 from knowledge_db import (  # noqa: E402
     DEFAULT_DB_PATH,
     DEFAULT_RUNS_DIR,
@@ -142,7 +143,7 @@ def _tool_definitions() -> list[dict[str, Any]]:
             "description": (
                 "Deterministically evaluate 1-4 offered cards, Cathedral Touches, Titans, Titanic Powers, "
                 "or Primordial Portal choices under Patch 1.5d2 rules with automatic Dual-FTS5 OCR typo rescue "
-                "and structured German Dafür / Dagegen bullets."
+                "and structured pros and cons bullets."
             ),
             "annotations": dict(_READ_ONLY_ANNOTATIONS),
             "inputSchema": {
@@ -206,7 +207,7 @@ def _tool_definitions() -> list[dict[str, Any]]:
         {
             "name": "explain_pros_cons",
             "description": (
-                "Generate a structured per-card pros/cons matrix (Dafür / Dagegen), affected bar skills, "
+                "Generate a structured per-card pros/cons matrix, affected bar skills, "
                 "Generalist/Synchrony tag deltas, counterexamples, uncertainties, and non-pick option comparisons."
             ),
             "annotations": dict(_READ_ONLY_ANNOTATIONS),
@@ -463,7 +464,7 @@ class SoulstoneMCPServer:
         ).fetchall()
         for row in rows:
             try:
-                data = json.loads(row["constraint_json"])
+                data = localize(json.loads(row["constraint_json"]))
             except json.JSONDecodeError:
                 continue
             for tgt in data.get("targets", []):
@@ -521,7 +522,7 @@ class SoulstoneMCPServer:
                 }
         return raw_name, None
 
-    def _build_german_bullets(
+    def _build_bullets(
         self,
         *,
         action: str,
@@ -543,30 +544,35 @@ class SoulstoneMCPServer:
             win_score = float(win.get("score") or 0.0)
             affected = [str(x) for x in (win.get("affected_skills") or []) if x]
             dafuer.append(
-                f"{win.get('name', chosen_name)} führt mit {win_score:.1f} Pkt. "
-                f"(+{score_delta:.1f} Pkt. Vorsprung, Phase {phase})."
+                message(
+                    "{} leads with {} pts (+{} pts ahead, phase {}).",
+                    win.get('name', chosen_name),
+                    f'{win_score:.1f}',
+                    f'{score_delta:.1f}',
+                    phase,
+                )
             )
             if affected:
-                dafuer.append(f"Trifft aktive Skills in deiner Leiste: {', '.join(affected[:4])}.")
+                dafuer.append(message("Affects active skills on your bar: {}.", ', '.join(affected[:4])))
             reason = str(win.get("reason") or win.get("reason_de") or "").strip()
             if reason and reason not in " ".join(dafuer):
                 dafuer.append(reason)
         elif action == "reroll":
-            dafuer.append(f"Neuwurf (R) empfohlen, weil kein Angebot ausreichend zur Phase {phase} passt.")
+            dafuer.append(message("Reroll (R). No offer fits phase {} well enough.", phase))
         elif action == "switch_passive":
-            dafuer.append("Passiv-Wechsel (T) empfohlen, da die aktuelle Auswahl schwächer als Alternativen ist.")
+            dafuer.append(message("Switch to passives (T). Other choices may be stronger."))
         else:
-            dafuer.append(f"Aktion '{action}' (Status {hp_state}, Phase {phase}) deterministisch bevorzugt.")
+            dafuer.append(message("Preferred action '{}' (status {}, phase {}).", action, hp_state, phase))
 
         for idx, cs in enumerate(card_scores):
             if idx == chosen_index and action in ("pick", "abstain"):
                 continue
             cname = str(cs.get("name") or f"Option {idx + 1}")
             cscore = cs.get("score")
-            score_txt = f"{float(cscore):.1f} Pkt." if isinstance(cscore, (int, float)) else "unklar"
+            score_txt = message("{} pts", f'{float(cscore):.1f}') if isinstance(cscore, (int, float)) else "unclear"
             warnings = [str(w) for w in (cs.get("warnings") or []) if w]
             reason = str(cs.get("reason") or cs.get("reason_de") or "").strip()
-            detail = warnings[0] if warnings else (reason if reason else "schwächerer Build-Beitrag")
+            detail = warnings[0] if warnings else (reason if reason else message("weaker build contribution"))
             dagegen.append(f"{cname} ({score_txt}): {detail}")
 
         for w in patch_warnings:
@@ -574,12 +580,12 @@ class SoulstoneMCPServer:
                 dagegen.append(w)
         if build_stale:
             dagegen.append(
-                f"Steam-Buildid {active_buildid} weicht von {PINNED_BUILDID} ab — Heuristiken als veraltet markiert."
+                message("Steam build {} differs from {}. Heuristics marked stale.", active_buildid, PINNED_BUILDID)
             )
         if not dagegen:
-            dagegen.append("Keine gravierenden Gegenargumente gegen die gewählte Karte erkannt.")
+            dagegen.append(message("No major drawbacks found for the selected card."))
 
-        summary = f"✓ Dafür: {dafuer[0]}\n⚠ Dagegen: {dagegen[0]}"
+        summary = message("✓ Pro: {}\n⚠ Con: {}", dafuer[0], dagegen[0])
         return dafuer, dagegen, summary
 
     def tool_evaluate_offer(self, args: dict[str, Any]) -> dict[str, Any]:
@@ -631,16 +637,20 @@ class SoulstoneMCPServer:
             win_reason = str(rec.get("headline_de") or "")
             if 0 <= chosen_idx < len(entries):
                 win_reason = str(entries[chosen_idx].get("reason_de") or win_reason)
-            dafuer = [f"Titan '{chosen_name}' passt am besten (Vials {vials}/4, {win_reason})."]
+            dafuer = [message("Titan '{}' fits best ({}/4 vials, {}).", chosen_name, vials, win_reason)]
             dagegen = [
-                f"{e.get('name', nm)} ({float(e.get('score') or 0.0):.1f} Pkt.): geringere Arena-/Material-Synergie."
+                message(
+                    "{} ({} pts) has weaker arena/material synergy.",
+                    e.get('name', nm),
+                    f"{float(e.get('score') or 0.0):.1f}",
+                )
                 for e, nm in ((entries[i] if i < len(entries) else {}, names[i]) for i in range(len(names)))
                 if int(e.get("index", -1)) != chosen_idx
             ]
             if build_stale:
-                dagegen.append(f"Steam-Buildid {bstatus['active_buildid']} ungeprüft (gepinnt: {PINNED_BUILDID}).")
+                dagegen.append(message("Steam build {} unverified (pinned {}).", bstatus['active_buildid'], PINNED_BUILDID))
             if not dagegen:
-                dagegen.append("Keine Gegenargumente im Titan-Vergleich.")
+                dagegen.append(message("No drawbacks found in the Titan comparison."))
             return {
                 "screen_type": screen_type,
                 "action": str(rec.get("action") or "select_titan"),
@@ -653,7 +663,7 @@ class SoulstoneMCPServer:
                 "hp_state": "critical" if hp_percent <= 30 else ("cautious" if hp_percent <= 50 else "healthy"),
                 "dafuer_de": dafuer,
                 "dagegen_de": dagegen,
-                "coach_summary_de": f"✓ Dafür: {dafuer[0]}\n⚠ Dagegen: {dagegen[0]}",
+                "coach_summary_de": message("✓ Pro: {}\n⚠ Con: {}", dafuer[0], dagegen[0]),
                 "card_scores": entries,
                 "ocr_rescues": ocr_rescues,
                 "patch_warnings": list(rec.get("warnings") or []),
@@ -669,15 +679,15 @@ class SoulstoneMCPServer:
             entries = list(rec.get("entries") or [])
             scores_sorted = sorted((float(e.get("score") or 0.0) for e in entries), reverse=True)
             score_delta = round(scores_sorted[0] - scores_sorted[1], 2) if len(scores_sorted) >= 2 else 0.0
-            win_reason = str(rec.get("headline_de") or "Build-Synergie")
-            dafuer = [f"Titanic Power '{chosen_name}' empfohlen: {win_reason}"]
+            win_reason = str(rec.get("headline_de") or message("Build synergy"))
+            dafuer = [message("Recommended Titanic Power '{}': {}", chosen_name, win_reason)]
             dagegen = [
-                f"{e.get('name', nm)} ({float(e.get('score') or 0.0):.1f} Pkt.): schwächere Archetyp-Passung."
+                message("{} ({} pts) is a weaker archetype match.", e.get('name', nm), f"{float(e.get('score') or 0.0):.1f}")
                 for e, nm in ((entries[i] if i < len(entries) else {}, names[i]) for i in range(len(names)))
                 if int(e.get("index", -1)) != chosen_idx
             ]
             if not dagegen:
-                dagegen.append("Hinweis: Numerische Titanic-Power-Werte sind teils heuristisch.")
+                dagegen.append(message("Some Titanic Power values are estimates."))
             return {
                 "screen_type": screen_type,
                 "action": str(rec.get("action") or "pick_titanic_power"),
@@ -690,10 +700,12 @@ class SoulstoneMCPServer:
                 "hp_state": "critical" if hp_percent <= 30 else ("cautious" if hp_percent <= 50 else "healthy"),
                 "dafuer_de": dafuer,
                 "dagegen_de": dagegen,
-                "coach_summary_de": f"✓ Dafür: {dafuer[0]}\n⚠ Dagegen: {dagegen[0]}",
+                "coach_summary_de": message("✓ Pro: {}\n⚠ Con: {}", dafuer[0], dagegen[0]),
                 "card_scores": entries,
                 "ocr_rescues": [],
-                "patch_warnings": list(rec.get("warnings") or []) + ["Einige Titanic-Power-Zuordnungen sind heuristisch (1.5d2)."],
+                "patch_warnings": list(rec.get("warnings") or []) + [message(
+                    "Some Titanic Power mappings are heuristic (1.5d2).",
+                )],
                 "buildid_status": bstatus,
                 "latency_us": round((time.perf_counter() - t0) * 1e6, 2),
             }
@@ -701,8 +713,14 @@ class SoulstoneMCPServer:
         if screen_type == "primordial_portal_choice":
             rec = titan_hunt.recommend_portal_or_continue(vials, hp_percent, goal=goal).to_dict()
             action = str(rec.get("action") or "continue_hunting")
-            dafuer = [f"Empfehlung '{action}' bei {vials}/4 Vials und {hp_percent:.0f} % HP: {rec.get('reason_de') or rec.get('reason') or ''}."]
-            dagegen = ["Bei zu wenig HP oder fehlenden Vials steigt das Risiko eines Abbruchs vor dem Void King."]
+            dafuer = [message(
+                "Recommended action '{}' at {}/4 vials and {}% HP: {}.",
+                action,
+                vials,
+                f'{hp_percent:.0f}',
+                rec.get('reason_de') or rec.get('reason') or '',
+            )]
+            dagegen = [message("Low HP or missing vials increase the risk of ending the run before the Void King.")]
             return {
                 "screen_type": screen_type,
                 "action": action,
@@ -715,7 +733,7 @@ class SoulstoneMCPServer:
                 "hp_state": "critical" if hp_percent <= 30 else ("cautious" if hp_percent <= 50 else "healthy"),
                 "dafuer_de": dafuer,
                 "dagegen_de": dagegen,
-                "coach_summary_de": f"✓ Dafür: {dafuer[0]}\n⚠ Dagegen: {dagegen[0]}",
+                "coach_summary_de": message("✓ Pro: {}\n⚠ Con: {}", dafuer[0], dagegen[0]),
                 "card_scores": [],
                 "ocr_rescues": [],
                 "patch_warnings": [],
@@ -773,7 +791,7 @@ class SoulstoneMCPServer:
         hp_state = str(decision.get("hp_state") or "healthy")
         patch_warnings = [str(w) for w in (scored.get("patch_warnings") or []) if w]
 
-        dafuer, dagegen, summary = self._build_german_bullets(
+        dafuer, dagegen, summary = self._build_bullets(
             action=str(decision.get("action") or "abstain"),
             chosen_index=chosen_idx,
             chosen_name=str(chosen_name) if chosen_name else None,
@@ -856,15 +874,15 @@ class SoulstoneMCPServer:
 
             reason = str(cs.get("reason") or "").strip()
             if cs.get("score") is not None and float(cs["score"]) >= 50:
-                pros.append(f"Hoher deterministischer Wert ({float(cs['score']):.1f} Pkt.).")
+                pros.append(message("High deterministic score ({} pts).", f"{float(cs['score']):.1f}"))
             if affected:
-                pros.append(f"Skaliert {len(affected)} aktive Skills: {', '.join(affected[:4])}.")
+                pros.append(message("Boosts {} active skills: {}.", len(affected), ', '.join(affected[:4])))
             if reason and not cs.get("warnings"):
                 pros.append(reason)
             for w in cs.get("warnings") or []:
                 cons.append(str(w))
             if cs.get("off_build_filler"):
-                cons.append("Off-Build-Füller laut gewähltem Profil.")
+                cons.append(message("Off-build filler for this profile."))
 
             # Tag delta for active cards
             if kind == "active" and cname not in owned_skills and len(owned_skills) < 6:
@@ -898,9 +916,9 @@ class SoulstoneMCPServer:
                         uncertainties.append(unc)
 
             if not pros:
-                pros.append("Keine eindeutigen Synergie-Vorteile festgestellt.")
+                pros.append(message("No clear synergy benefits found."))
             if not cons:
-                cons.append("Keine direkten Konflikte oder toten Scopes erkannt.")
+                cons.append(message("No direct conflicts or inactive scopes found."))
 
             cards_out.append(
                 {
@@ -925,7 +943,7 @@ class SoulstoneMCPServer:
         patch_rows = self.db.conn.execute(
             "SELECT entity_id, warning_de FROM patch_rules WHERE entity_kind IN ('rune', 'mechanic') ORDER BY entity_id"
         ).fetchall()
-        patch_notes = [f"{r['entity_id']}: {r['warning_de']}" for r in patch_rows if r["warning_de"]]
+        patch_notes = [f"{r['entity_id']}: {localize(r['warning_de'])}" for r in patch_rows if r["warning_de"]]
 
         return {
             "build_id": scored.get("build_id"),
@@ -934,19 +952,19 @@ class SoulstoneMCPServer:
             "non_pick_options": {
                 "switch_passive_t": {
                     "available": bool(resources.get("can_switch_passive", False)),
-                    "note": "T wechselt bei voller Leiste zur Passiv-Ansicht und erfordert eine erneute Angebotsprüfung.",
+                    "note": message("T switches a full bar to passives. Recheck the new offer."),
                 },
                 "reroll_r": {
                     "remaining": int(resources.get("rerolls_left", 0)),
-                    "note": "R spart man am besten für schwache Angebote oder fehlende Kernskills.",
+                    "note": message("Save R for weak offers or missing core skills."),
                 },
                 "banish_f": {
                     "remaining": int(resources.get("banishes_left", 0)),
-                    "note": "F lohnt sich vor allem gegen wiederkehrende Nuisance-/Off-Build-Passives.",
+                    "note": message("Use F for recurring unwanted or off-build passives."),
                 },
                 "lock_c": {
                     "remaining": int(resources.get("locks_left", 0)),
-                    "note": "C sichert eine starke Karte für den nächsten Stufenaufstieg.",
+                    "note": message("C saves a strong card for the next level."),
                 },
             },
             "patch_1_5d2_notes": patch_notes,
@@ -1214,15 +1232,23 @@ class SoulstoneMCPServer:
 
         takeaways: list[str] = []
         if not analyzed_ids:
-            takeaways.append("Keine passenden lokalen Run-Journale gefunden.")
+            takeaways.append(message("No matching local run journals found."))
         else:
-            takeaways.append(f"{len(analyzed_ids)} Run(s) mit {offers_seen} Angeboten analysiert (Erkennung {rec_ratio * 100:.1f} %).")
+            takeaways.append(message(
+                "Analyzed {} run(s) with {} offers ({}% recognition).",
+                len(analyzed_ids),
+                offers_seen,
+                f'{rec_ratio * 100:.1f}',
+            ))
             if total_cards > 0 and rec_ratio < 0.90:
-                takeaways.append("OCR-Erkennungsquote unter 90 % — Dual-FTS5-Trigram-Rescue für unbekannte Titel nutzen.")
+                takeaways.append(message("OCR recognition below 90%. Use Dual-FTS5 trigram search for unknown titles."))
             if low_hp_events > 0:
-                takeaways.append(f"{low_hp_events} Angebote bei kritischer/niedriger HP (<= 40 %) registriert.")
+                takeaways.append(message("Recorded {} offers at low or critical HP (<= 40%).", low_hp_events))
             if action_counts["abstentions"] > 0:
-                takeaways.append(f"{action_counts['abstentions']} Enthaltungen — häufig bei unklaren Stat-Deltas oder knappen Tie-Breaks.")
+                takeaways.append(message(
+                    "{} abstentions, often due to uncertain stat changes or close ties.",
+                    action_counts['abstentions'],
+                ))
 
         return {
             "runs_analyzed": len(analyzed_ids),
@@ -1340,7 +1366,7 @@ class SoulstoneMCPServer:
                 {
                     "uri": u,
                     "mimeType": "application/json",
-                    "text": json.dumps(data, ensure_ascii=False),
+                    "text": json.dumps(public_fields(localize(data)), ensure_ascii=False),
                 }
             ]
         }
@@ -1419,6 +1445,10 @@ class SoulstoneMCPServer:
                 if handler is None:
                     raise MCPProtocolError(-32602, f"Unknown tool: {tname}")
                 payload = handler(targs)
+                if tname == "query_15d2_catalog" and not targs.get("sql"):
+                    payload = public_fields(localize(payload))
+                elif tname not in ("get_live_hud_state", "query_15d2_catalog"):
+                    payload = public_fields(payload)
                 result = {
                     "content": [{"type": "text", "text": json.dumps(payload, ensure_ascii=False)}],
                     "structuredContent": payload,
@@ -1525,7 +1555,9 @@ def _main() -> int:
         default=os.getenv("SS_MCP_HUD_OFFLINE", "") == "1",
         help="Skip HTTP HUD requests and return hud_offline immediately",
     )
+    parser.add_argument("--language", choices=("en", "de"), default="en", help="Coaching language (default: en)")
     args = parser.parse_args()
+    configure(args.language)
 
     server = SoulstoneMCPServer(
         db_path=args.db,

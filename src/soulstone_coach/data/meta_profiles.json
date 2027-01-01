@@ -6,7 +6,7 @@
     "build_id": 23712095,
     "balance_patch_build": 23706374,
     "schema_version": 1,
-    "notes": "Deterministische 1.5d2 Build-, Runen-, Meta- und Account-Progress-Profile für Soulstone Survivors."
+    "notes": "Deterministic build, rune, meta and account progression profiles for Soulstone Survivors 1.5d2."
   },
   "account_baseline": {
     "rune_points_max": 9,
@@ -76,25 +76,25 @@
     "generalist": {
       "min_distinct_skill_types": 20,
       "bonus_pct": 80,
-      "warning": "Generalist wirkt in 1.5d2 erst ab >= 20 verschiedenen Skilltypen (+80 %); darunter sperren/aussortieren."
+      "warning": "Generalist grants +80% at 20 or more distinct skill types in 1.5d2. Skip it below that threshold."
     },
     "synchrony": {
       "bonus_per_repeated_type_pct": 1.5,
       "max_bonus_pct": 30.0,
       "max_repeated_types": 20,
-      "note": "Synchrony gibt +1,5 % pro wiederholtem Skilltyp bis maximal +30 %."
+      "note": "Synchrony grants +1.5% per repeated skill type, up to +30%."
     },
     "executioner": {
       "bonus_per_distinct_debuff_pct": 2.5,
       "pre_1_5d_bonus_pct": 4.0,
       "counts_distinct_debuffs_not_stacks": true,
-      "warning": "Executioner gibt in 1.5d2 nur 2,5 % je unterschiedlichem Debuff-Typ (nicht 4 % und nicht pro Blutungsstapel)."
+      "warning": "In 1.5d2 Executioner grants 2.5% per distinct debuff type. The old 4% rate and individual Bleed stacks do not apply."
     },
     "multicast_mastery": {
       "amplification_pct": 17.5,
       "pre_1_5d_amplification_pct": 25.0,
       "regular_casts_only": true,
-      "warning": "Multicast Mastery skaliert in 1.5d2 mit 17,5 % statt 25 % und nur für reguläre Auslösungen."
+      "warning": "Multicast Mastery scales regular casts by 17.5% in 1.5d2, down from 25%."
     },
     "skill_chain": {
       "chances_by_rarity_pct": {
@@ -105,28 +105,28 @@
       "requires_explicit_direction": true,
       "triggered_skills_cannot_multicast": true,
       "over_100_inconsistency_fixed": true,
-      "warning": "Skill Chain braucht immer Richtung (Quelle -> Ziel), bringt 12/16/20 % und ausgelöste Skills können keinen Multicast ausführen."
+      "warning": "Skill Chain requires a direction (source -> target) and grants 12/16/20%. Triggered skills cannot multicast."
     },
     "divine_legacy": {
       "guaranteed_legendary_every_levels": 30,
       "pre_1_5d_levels": 25,
-      "warning": "Divine Legacy garantiert Legendär in 1.5d2 alle 30 Level statt alle 25 Level."
+      "warning": "Divine Legacy guarantees a legendary upgrade every 30 levels in 1.5d2, up from 25."
     },
     "critical_chance_over_100": {
       "multi_crit_enabled": true,
       "separate_from_multicast": true,
-      "note": "Kritchance über 100 % bleibt für Mehrfachkrits wertvoll (z. B. 120 % = sicherer Krit + 20 % auf nächste Stufe); Formel gilt nicht für Multicast."
+      "note": "Crit chance above 100% still enables multiple crits (120% guarantees a crit plus a 20% chance at the next tier). Multicast uses a separate formula."
     }
   },
   "mode_benchmarks": {
     "endless_prestige_per_min": 43000,
     "overlord_prestige_per_min": 89000,
     "titan_hunt_prestige_per_min": 158000,
-    "measurement_rule": "Drei vergleichbare Durchläufe pro Variante; Prestige und Zielmaterial durch gesamte Echtzeit inklusive Fehlversuche teilen."
+    "measurement_rule": "Compare three similar runs per variant. Divide prestige and target materials by total elapsed time including failed attempts."
   },
   "curse_presets": {
     "scorching_valley_44_no_vii": {
-      "name": "Scorching Valley 44 (ohne Stufe VII)",
+      "name": "Scorching Valley 44 (without tier VII)",
       "tiers": [
         7,
         7,
@@ -143,7 +143,7 @@
       "minor_soulstones_bonus_pct": 240
     },
     "optimal_i_to_vii_36": {
-      "name": "Fluch I-VII Mindestwerte 4/4/5/5/6/6/6 (Summe 36)",
+      "name": "Curse I-VII minimums 4/4/5/5/6/6/6 (36 total)",
       "tiers": [
         4,
         4,
@@ -163,40 +163,40 @@
   },
   "progression_goals": {
     "unlock_modes": {
-      "title": "Neue Modi und Klassen freischalten",
+      "title": "Unlock new modes and classes",
       "primary_character": "sentinel",
       "steps": [
         {
           "id": "cathedral_first_ritual",
-          "title": "Unholy Cathedral: 1. Ritual abschließen",
+          "title": "Complete the first Unholy Cathedral ritual",
           "unlocks": [
             "titan_hunt"
           ],
-          "why": "Öffnet Titan Hunt (~158k Prestige/Min Referenz statt ~89k Overlord oder ~43k Endless).",
+          "why": "Unlocks Titan Hunt (~158k prestige/min benchmark vs ~89k Overlord or ~43k Endless).",
           "recommended_character": "sentinel"
         },
         {
           "id": "cathedral_sigil_samurai",
-          "title": "Sigil of Wickedness in Unholy Cathedral aktivieren",
+          "title": "Activate the Sigil of Wickedness in Unholy Cathedral",
           "unlocks": [
             "samurai"
           ],
-          "why": "Schaltet Samurai frei, der auf Lv 41 Arduous Training (+40 % Prestige) liefert.",
+          "why": "Unlocks Samurai, who grants Arduous Training (+40% prestige) at level 41.",
           "recommended_character": "sentinel"
         },
         {
           "id": "last_stand_prestige_5",
-          "title": "Last Stand ab Prestige 5 testen",
+          "title": "Try Last Stand at prestige 5",
           "unlocks": [
             "last_stand"
           ],
-          "why": "Zusätzlicher Endgame-Modus und Erfolgsfortschritt Richtung 483/483.",
+          "why": "Adds an endgame mode and progress toward all 483 achievements.",
           "recommended_character": "sentinel"
         }
       ]
     },
     "unlock_meta_runes": {
-      "title": "Accountweite Meta-Runen effizient freischalten",
+      "title": "Unlock account-wide meta runes efficiently",
       "primary_character": "samurai",
       "steps": [
         {
@@ -206,8 +206,8 @@
           "tree_points_needed": 21,
           "rune_id": "arduous_training",
           "rune_name": "Arduous Training",
-          "benefit": "+40 % Prestige accountweit",
-          "why": "Höchster Hebel vor dem Leveln weiterer Charaktere; beschleunigt jeden nachfolgenden Grind."
+          "benefit": "+40% prestige account-wide",
+          "why": "Best upgrade before leveling other characters. Speeds up every subsequent grind."
         },
         {
           "id": "arcane_weaver_41_efficient_extraction",
@@ -216,8 +216,8 @@
           "tree_points_needed": 21,
           "rune_id": "efficient_extraction",
           "rune_name": "Efficient Extraction",
-          "benefit": "+50 % Material accountweit",
-          "why": "Erste Material-Priorität mit nur 21 Baumpunkten; sofort stark bei Waffenbau."
+          "benefit": "+50% materials account-wide",
+          "why": "First material priority at just 21 tree points. Useful immediately for crafting weapons."
         },
         {
           "id": "legionnaire_61_material_harvest",
@@ -226,8 +226,8 @@
           "tree_points_needed": 41,
           "rune_id": "material_harvest",
           "rune_name": "Material Harvest",
-          "benefit": "Zusätzliche Kartenmaterialien aus großen Seelensteinen",
-          "why": "Aktuell gesperrt (Legionnaire Prestige 1); erst nach Arduous Training und Efficient Extraction effizient."
+          "benefit": "Extra map materials from large soulstones",
+          "why": "Currently locked (Legionnaire prestige 1). Prioritize Arduous Training and Efficient Extraction first."
         },
         {
           "id": "material_trio_47",
@@ -240,57 +240,57 @@
           "target_level": 47,
           "tree_points_needed": 27,
           "rune_id": "material_bonus_trio",
-          "rune_name": "Engineer / Cursed Captain / Machinist Material-Knoten",
-          "benefit": "Je +10 % Material (gesamt +30 %)",
-          "why": "Spätere Material-Optimierung, sobald die drei Haupt-Runen offen sind."
+          "rune_name": "Engineer / Cursed Captain / Machinist material nodes",
+          "benefit": "+10% materials each (+30% total)",
+          "why": "Optimize materials once the three main runes are unlocked."
         }
       ]
     },
     "farm_prestige_stones": {
-      "title": "Prestige und Seelensteine effizient farmen",
+      "title": "Farm prestige and soulstones efficiently",
       "primary_character": "sentinel",
       "steps": [
         {
           "id": "curse_i_to_vii_36",
-          "title": "Fluch I-VII mit 4/4/5/5/6/6/6 (Summe 36) prüfen",
-          "why": "+600 % Prestige (7,0x Basis) und +365 % kleine Seelensteine statt +420 % (5,2x) bei Fluch 44 ohne VII; Lauf darf bis ~35 % länger dauern. Falls VII gesperrt ist, erst den VII-Erfolg holen."
+          "title": "Check Curse I-VII at 4/4/5/5/6/6/6 (36 total)",
+          "why": "+600% prestige (7.0x base) and +365% minor soulstones vs +420% prestige (5.2x) at Curse 44 without VII. Runs can take ~35% longer. Get the tier VII achievement first if locked."
         },
         {
           "id": "overlord_cycle_4_major_stones",
-          "title": "Rotes Overlord-Portal bis Runde 4 für große Seelensteine",
-          "why": "Stabile Ausbeute an großen Seelensteinen ohne Overcommit; Sentinel (Overlord 5) oder Necromancer (Fluch 48 / Overlord 3)."
+          "title": "Take the red Overlord portal through round 4 for large soulstones",
+          "why": "Reliable large soulstone yield at moderate risk with Sentinel (Overlord 5) or Necromancer (Curse 48 / Overlord 3)."
         },
         {
           "id": "titan_hunt_v0_farm",
-          "title": "Titan Hunt V+0 testen sobald freigeschaltet",
-          "why": "Referenz ~158k Prestige/Min plus zufällige Materialien; 3 Durchläufe gegen Echtzeit inkl. Fehlversuche messen."
+          "title": "Try Titan Hunt V+0 once unlocked",
+          "why": "Benchmark ~158k prestige/min plus random materials. Time three runs including failed attempts."
         }
       ]
     },
     "high_curse_push": {
-      "title": "Tiefer Push: High Curse, Overlord, Titan Hunt und Last Stand",
+      "title": "Push high Curse, Overlord, Titan Hunt and Last Stand",
       "primary_character": "sentinel",
       "steps": [
         {
           "id": "push_benchmark_sentinel_vs_necro",
-          "title": "Sentinel (Fluch 44 / Overlord 5) gegen Necromancer (Fluch 48 / Overlord 3) abgleichen",
-          "why": "Profilrekorde sind getrennt; beide mit voll ausgebauten Builds und 9-Punkte-Runenset auf sicherer Stufe testen."
+          "title": "Compare Sentinel (Curse 44 / Overlord 5) with Necromancer (Curse 48 / Overlord 3)",
+          "why": "Profile records are separate. Test both with complete builds and nine rune points at a safe tier."
         },
         {
           "id": "push_titan_hunt_and_last_stand",
-          "title": "Titan Hunt V+0+ und Last Stand (ab Prestige 5) ausbauen",
-          "why": "Hohe Skalierung mit Krit > 100 %, sicheren Defensiv-Layern und geordnetem Rückschritt bei wiederholten Fehlschlägen."
+          "title": "Advance Titan Hunt V+0+ and Last Stand (from prestige 5)",
+          "why": "Scale with crit above 100% and layered defenses. Step down after repeated failures."
         }
       ]
     },
     "titan_hunt_progression": {
-      "title": "Titan Hunt V+0 Effizienz & Account-Meta-Runen ausbauen",
+      "title": "Improve Titan Hunt V+0 efficiency and account-wide meta runes",
       "primary_character": "sentinel",
       "steps": [
         {
           "id": "titan_hunt_v0_efficiency",
-          "title": "Titan Hunt V+0 für Prestige (~158k/Min Ref.) und Titan-Materialien effizient farmen",
-          "why": "Titan Hunt ist bereits offen und liefert den höchsten Prestige/Min-Referenzwert plus gezielte Titan-Materialien."
+          "title": "Farm Titan Hunt V+0 for prestige (~158k/min benchmark) and Titan materials",
+          "why": "Titan Hunt is already open and has the highest prestige/min benchmark plus targeted Titan materials."
         },
         {
           "id": "sigil_samurai_41_arduous_training",
@@ -299,9 +299,9 @@
           "tree_points_needed": 21,
           "rune_id": "arduous_training",
           "rune_name": "Arduous Training",
-          "benefit": "+40 % Prestige accountweit",
-          "title": "Sigil of Wickedness in Unholy Cathedral -> Samurai auf Lv 41 (Arduous Training +40 % Prestige)",
-          "why": "Multipliziert jeden nachfolgenden Prestige- und Titan-Hunt-Lauf accountweit."
+          "benefit": "+40% prestige account-wide",
+          "title": "Sigil of Wickedness in Unholy Cathedral -> Samurai level 41 (Arduous Training +40% prestige)",
+          "why": "Boosts every subsequent prestige and Titan Hunt run across the account."
         },
         {
           "id": "arcane_weaver_41_efficient_extraction",
@@ -310,9 +310,9 @@
           "tree_points_needed": 21,
           "rune_id": "efficient_extraction",
           "rune_name": "Efficient Extraction",
-          "benefit": "+50 % Material accountweit",
-          "title": "Arcane Weaver auf Lv 41 (21 Baumpunkte) -> Efficient Extraction (+50 % Material)",
-          "why": "Erste Material-Priorität mit nur 21 Baumpunkten für Waffenbau und Schmiede."
+          "benefit": "+50% materials account-wide",
+          "title": "Arcane Weaver level 41 (21 tree points) -> Efficient Extraction (+50% materials)",
+          "why": "First material priority for weapon crafting and forging at just 21 tree points."
         },
         {
           "id": "legionnaire_61_material_harvest",
@@ -321,207 +321,207 @@
           "tree_points_needed": 41,
           "rune_id": "material_harvest",
           "rune_name": "Material Harvest",
-          "benefit": "Zusätzliche Kartenmaterialien aus großen Seelensteinen",
-          "title": "Legionnaire auf Lv 61 (41 Baumpunkte) -> Material Harvest",
-          "why": "Schaltet Material Harvest frei (aktuell gesperrt) für nachhaltiges Kartenmaterial-Farming."
+          "benefit": "Extra map materials from large soulstones",
+          "title": "Legionnaire level 61 (41 tree points) -> Material Harvest",
+          "why": "Unlocks Material Harvest (currently locked) for sustained map material farming."
         }
       ]
     }
   },
   "meta_overview_1_5d2": {
-    "patch": "1.5d2 (Build 23712095 / Balance-Basis 23706374)",
+    "patch": "1.5d2 (build 23712095 / balance baseline 23706374)",
     "real_1_5d2_meta": [
-      "Titan Hunt V+0 führt beim Prestige-/Material-Farm (~158k/Min Referenz vs. ~89k Overlord und ~43k Endless).",
-      "Fluch I-VII mit 4/4/5/5/6/6/6 (Summe 36) liefert +600 % Prestige (7,0x) statt +420 % (5,2x) bei Fluch 44 ohne Stufe VII.",
-      "Kritchance über 100 % bleibt durch Mehrfachkrits stark; Multicast skaliert separat.",
-      "Weapon Expert + gezielte 6-Slot-Synergie (z. B. Siege Recurve Crit/Bleed, Noxious Poison/Pestilence) schlägt blinde Off-Build-Füllskills.",
-      "Executioner lohnt nur mit vielen unterschiedlichen Debuff-Typen (2,5 % pro Typ), Synchrony bei gebündelten Skilltypen (+1,5 % bis +30 %).",
-      "Account-Reihenfolge Samurai 41 (Arduous Training) -> Arcane Weaver 41 (Efficient Extraction) -> Legionnaire 61 (Material Harvest) bleibt trotz C-Tier-Clear-Rating des Legionärs zentral."
+      "Titan Hunt V+0 leads prestige/material farming (~158k/min benchmark vs ~89k Overlord and ~43k Endless).",
+      "Curse I-VII at 4/4/5/5/6/6/6 (36 total) gives +600% prestige (7.0x) vs +420% (5.2x) at Curse 44 without tier VII.",
+      "Crit chance above 100% enables multiple crits. Multicast scales separately.",
+      "Pair Weapon Expert with six complementary skills (e.g. Siege Recurve Crit/Bleed or Noxious Poison/Pestilence) and avoid unrelated fillers.",
+      "Executioner needs many distinct debuff types (2.5% each). Synchrony rewards repeated skill types (+1.5% up to +30%).",
+      "Prioritize Samurai 41 (Arduous Training), Arcane Weaver 41 (Efficient Extraction), then Legionnaire 61 (Material Harvest) despite Legionnaire’s C-tier clear rating."
     ],
     "outdated_pre_1_5d_traps": [
-      "Generalist unter 20 verschiedenen Skilltypen einplanen (in 1.5d2 wirkungslos/gesperrt unter 20 Typen).",
-      "Executioner mit alten 4 % oder linear pro Blutungsstapel rechnen (in 1.5d2 2,5 % pro unterschiedlichem Debuff-Typ).",
-      "Multicast Mastery mit 25 % statt 17,5 % oder für durch Skill Chain ausgelöste Skills annehmen.",
-      "Divine Legacy auf Level-25-Schritte planen (in 1.5d2 alle 30 Level).",
-      "Kritchance pauschal bei 100 % kappen oder die Kritformel auf Multicast übertragen.",
-      "Vor-1.0-Tierlisten (z. B. Droid Gamers März 2024: Sentinel C / Death Knight D) auf Linux 1.5d2 anwenden."
+      "Planning on Generalist below 20 distinct skill types (inactive below 20 in 1.5d2).",
+      "Counting Executioner at the old 4% rate or per Bleed stack (2.5% per distinct debuff type in 1.5d2).",
+      "Assuming Multicast Mastery gives 25% instead of 17.5% or applies to skills triggered by Skill Chain.",
+      "Planning Divine Legacy every 25 levels (every 30 in 1.5d2).",
+      "Capping crit chance at 100% or using the crit formula for Multicast.",
+      "Applying pre-1.0 tier lists (e.g. Droid Gamers March 2024, Sentinel C / Death Knight D) to Linux 1.5d2."
     ]
   },
   "runes": {
     "weapon_expert": {
       "name": "Weapon Expert",
       "slot_group": "versatility",
-      "ui_category": "Zahnräder oben",
+      "ui_category": "Gears at the top",
       "ui_index": 1,
       "cost": 0,
       "default_locked": false,
-      "effect": "Startet mit dem zweiten Angriff der ausgewählten Waffe.",
-      "early_warning": "Auf frühen Charakteren mit nur Startwaffe 1 / unvollständigem Waffenbau prüfen, ob der zweite Waffenskill verfügbar und sinnvoll ist."
+      "effect": "Start with the second attack of the selected weapon.",
+      "early_warning": "With only the first starter weapon or incomplete crafting, check whether the second weapon skill is available and useful."
     },
     "reroll_mastery": {
       "name": "Reroll Mastery",
       "slot_group": "versatility",
-      "ui_category": "Zahnräder oben",
+      "ui_category": "Gears at the top",
       "ui_index": 2,
       "cost": 0,
       "default_locked": false,
-      "effect": "Mehr Neuwürfe für saubere 6-Slot-Builds ohne Off-Build-Füllskills."
+      "effect": "Extra rerolls help fill six slots with complementary skills."
     },
     "arduous_training": {
       "name": "Arduous Training",
       "slot_group": "versatility",
-      "ui_category": "Zahnräder oben",
+      "ui_category": "Gears at the top",
       "cost": 0,
       "default_locked": false,
-      "unlock_requirement": "Samurai Lv 41 (21 Baumpunkte)",
-      "effect": "+40 % Prestige-Gewinn accountweit."
+      "unlock_requirement": "Samurai level 41 (21 tree points)",
+      "effect": "+40% prestige gain account-wide."
     },
     "efficient_extraction": {
       "name": "Efficient Extraction",
       "slot_group": "versatility",
-      "ui_category": "Zahnräder oben",
+      "ui_category": "Gears at the top",
       "cost": 0,
       "default_locked": false,
-      "unlock_requirement": "Arcane Weaver Lv 41 (21 Baumpunkte)",
-      "effect": "+50 % Material-Gewinn accountweit."
+      "unlock_requirement": "Arcane Weaver level 41 (21 tree points)",
+      "effect": "+50% material gain account-wide."
     },
     "material_harvest": {
       "name": "Material Harvest",
       "slot_group": "versatility",
-      "ui_category": "Zahnräder oben",
+      "ui_category": "Gears at the top",
       "cost": 0,
       "default_locked": true,
-      "unlock_requirement": "Legionnaire Lv 61 (41 Baumpunkte)",
-      "effect": "Zusätzliche Kartenmaterialien beim Einsammeln grosser Seelensteine."
+      "unlock_requirement": "Legionnaire level 61 (41 tree points)",
+      "effect": "Gain extra map materials when collecting large soulstones."
     },
     "singular_focus": {
       "name": "Singular Focus",
       "slot_group": "versatility",
-      "ui_category": "Zahnräder oben",
+      "ui_category": "Gears at the top",
       "cost": 0,
       "default_locked": false,
-      "effect": "Erlaubt doppelte Kopien desselben Skills (spezialisierte Builds)."
+      "effect": "Allows duplicate copies of a skill for specialized builds."
     },
     "critical_mastery": {
       "name": "Critical Mastery",
       "slot_group": "tenacity",
-      "ui_category": "Faust",
+      "ui_category": "Fist",
       "ui_index": 3,
       "cost": 2,
       "default_locked": false,
-      "effect": "Wandelt Kritchance in zusätzlichen Kritschaden um."
+      "effect": "Converts crit chance into extra critical damage."
     },
     "multi_cast_mastery": {
       "name": "Multi Cast Mastery",
       "slot_group": "tenacity",
-      "ui_category": "Faust",
+      "ui_category": "Fist",
       "ui_index": 2,
       "cost": 2,
       "default_locked": false,
-      "effect": "Verstärkt reguläre Mehrfachauslösungen (1.5d2: 17,5 % statt 25 %).",
+      "effect": "Boosts regular multicasts (17.5% in 1.5d2, down from 25%).",
       "patch_rule": "multicast_mastery"
     },
     "executioner": {
       "name": "Executioner",
       "slot_group": "tenacity",
-      "ui_category": "Grüner Schädel",
+      "ui_category": "Green skull",
       "ui_index": 2,
       "cost": 2,
       "default_locked": false,
-      "effect": "+2,5 % Schaden je unterschiedlichem negativem Effekt am Ziel (1.5d2, nicht pro Stapel).",
+      "effect": "+2.5% damage per distinct negative effect on the target (1.5d2 counts types only).",
       "patch_rule": "executioner"
     },
     "dash_mastery": {
       "name": "Dash Mastery",
       "slot_group": "tenacity",
-      "ui_category": "Blauer Schild",
+      "ui_category": "Blue shield",
       "ui_index": 2,
       "cost": 1,
       "default_locked": false,
-      "effect": "Längerer/sichererer Dash zum Ausweichen bei Bossdruck."
+      "effect": "Longer, safer dashes under boss pressure."
     },
     "generalist": {
       "name": "Generalist",
       "slot_group": "tenacity",
-      "ui_category": "Faust",
+      "ui_category": "Fist",
       "cost": 2,
       "default_locked": false,
-      "effect": "+80 % Schaden erst ab >= 20 verschiedenen Skilltypen (1.5d2).",
+      "effect": "+80% damage at 20 or more distinct skill types (1.5d2).",
       "patch_rule": "generalist"
     },
     "synchrony": {
       "name": "Synchrony",
       "slot_group": "tenacity",
-      "ui_category": "Faust",
+      "ui_category": "Fist",
       "cost": 2,
       "default_locked": false,
-      "effect": "+1,5 % Schaden pro wiederholtem Skilltyp bis +30 % (1.5d2).",
+      "effect": "+1.5% damage per repeated skill type up to +30% (1.5d2).",
       "patch_rule": "synchrony"
     },
     "divine_legacy": {
       "name": "Divine Legacy",
       "slot_group": "tenacity",
-      "ui_category": "Faust",
+      "ui_category": "Fist",
       "cost": 2,
       "default_locked": false,
-      "effect": "Garantiert legendäre Upgrades alle 30 Level (1.5d2 statt 25).",
+      "effect": "Guarantees legendary upgrades every 30 levels (previously 25).",
       "patch_rule": "divine_legacy"
     },
     "endless_refill": {
       "name": "Endless Refill",
       "slot_group": "tenacity",
-      "ui_category": "Blauer Schild",
+      "ui_category": "Blue shield",
       "cost": 1,
       "default_locked": false,
-      "effect": "Zusätzliche Rerolls/Banishes im Lauf."
+      "effect": "Extra rerolls and banishes during the run."
     },
     "surefooted": {
       "name": "Surefooted",
       "slot_group": "tenacity",
-      "ui_category": "Blauer Schild",
+      "ui_category": "Blue shield",
       "cost": 1,
       "default_locked": false,
-      "effect": "Mehr Bewegungstempo und Ausweichsicherheit für frühe oder mobile Runs."
+      "effect": "More movement speed and safer dodges in early or mobile runs."
     },
     "armor_mastery": {
       "name": "Armor Mastery",
       "slot_group": "tenacity",
-      "ui_category": "Blauer Schild",
+      "ui_category": "Blue shield",
       "cost": 2,
       "default_locked": false,
-      "effect": "Mehr Rüstung gegen hohen Fluch- und Bossdruck."
+      "effect": "More armor against high Curse and boss pressure."
     },
     "focused_mind": {
       "name": "Focused Mind",
       "slot_group": "tenacity",
-      "ui_category": "Faust",
+      "ui_category": "Fist",
       "cost": 2,
       "default_locked": false,
-      "effect": "Mehr Ausführungsfrequenz für schnellen Start und sicheren Clear."
+      "effect": "Higher cast frequency for a quick start and safe clears."
     },
     "purity": {
       "name": "Purity",
       "slot_group": "tenacity",
-      "ui_category": "Faust",
+      "ui_category": "Fist",
       "cost": 3,
       "default_locked": false,
-      "effect": "Hoher Direktschaden ohne Debuff-Abhängigkeit (teuer im 9-Punkte-Budget)."
+      "effect": "High direct damage independent of debuffs. Expensive on a nine-point budget."
     },
     "extra_help": {
       "name": "Extra Help",
       "slot_group": "tenacity",
-      "ui_category": "Faust",
+      "ui_category": "Fist",
       "cost": 2,
       "default_locked": false,
-      "effect": "Stärkt beschworene Einheiten (z. B. Necromancer-Summons)."
+      "effect": "Strengthens summoned units such as Necromancer minions."
     },
     "reckless_abandon": {
       "name": "Reckless Abandon",
       "slot_group": "tenacity",
-      "ui_category": "Faust",
+      "ui_category": "Fist",
       "cost": 2,
       "default_locked": false,
-      "effect": "Höherer Schaden auf Kosten von mehr erlittenem Schaden (riskant auf Early/Low-HP)."
+      "effect": "Deal and take more damage. Risky early or at low HP."
     }
   },
   "unholy_cathedral_specials": {
@@ -531,7 +531,7 @@
       "movement_speed_pct": 0,
       "cast_frequency_pct": 0,
       "base_score": 92,
-      "reason": "Unholy Cathedral: +26 % Schaden ohne Rüstungsverlust klar vor Touch of Wrath."
+      "reason": "Unholy Cathedral grants +26% damage with no armor loss, clearly ahead of Touch of Wrath."
     },
     "Touch of Decadence": {
       "damage_modifier_pct": 0,
@@ -539,7 +539,7 @@
       "movement_speed_pct": 40,
       "cast_frequency_pct": 0,
       "base_score": 66,
-      "reason": "Unholy Cathedral: +40 % Bewegungstempo; sicher, aber weniger Schaden als Touch of Evil."
+      "reason": "Unholy Cathedral grants +40% movement speed. Safe but less damage than Touch of Evil."
     },
     "Touch of Wrath": {
       "damage_modifier_pct": 0,
@@ -547,7 +547,7 @@
       "movement_speed_pct": 0,
       "cast_frequency_pct": 30,
       "base_score": 36,
-      "reason": "Unholy Cathedral: -20 Rüstung für +30 % Frequenz ist im hohen Druck riskanter als Touch of Evil."
+      "reason": "Trading 20 armor for +30% cast frequency in Unholy Cathedral is riskier under pressure than Touch of Evil."
     }
   },
   "verified_skill_types": {
@@ -1254,7 +1254,7 @@
       "character": "demon_hunter",
       "stage": "advanced",
       "weapon": "Bloodbane Crossbow",
-      "archetype": "Chaos, Disarray und kritische Treffer",
+      "archetype": "Chaos, Disarray and critical hits",
       "starter_skills": [
         "Uncontrolled Arrows"
       ],
@@ -1352,13 +1352,13 @@
         "crit",
         "multicast"
       ],
-      "notes": "Chaos und kritische Treffer bevorzugen. 9-Punkte-1.5d2-Preset (V=2/3, T=5/7): Weapon Expert + Reroll Mastery + Critical Mastery + Multi Cast Mastery + Executioner + Synchrony + Dash Mastery. Spread Shot ergänzt Dazed und Aptitude bei freiem Platz. Quellen und Grenzen in STRATEGY_SOURCES.md."
+      "notes": "Prioritize Chaos and critical hits. Nine-point 1.5d2 preset (V=2/3, T=5/7) with Weapon Expert, Reroll Mastery, Critical Mastery, Multi Cast Mastery, Executioner, Synchrony and Dash Mastery. Add Spread Shot for Dazed and Aptitude if space allows. See strategy_sources.json for evidence and limits."
     },
     "demon_hunter_early": {
       "character": "demon_hunter",
       "stage": "early",
-      "weapon": "Bloodbane Crossbow (Startwaffe 1)",
-      "archetype": "Früher Chaos-/Disarray-Aufbau ohne Weapon-Expert-Pflicht",
+      "weapon": "Bloodbane Crossbow (starter weapon 1)",
+      "archetype": "Early Chaos/Disarray without Weapon Expert",
       "starter_skills": [
         "Uncontrolled Arrows"
       ],
@@ -1442,13 +1442,13 @@
         "crit",
         "mobility"
       ],
-      "notes": "Früher Demon Hunter ohne Weapon-Expert-Abhängigkeit: Fokus auf Magnetic, Cast Frequency, Multi Cast, Kritchance und Ausweichsicherheit (9/9 Punkte, V=1/3, T=6/7)."
+      "notes": "Early Demon Hunter without Weapon Expert. Prioritize Magnetic, Cast Frequency, Multi Cast, crit chance and safe dodging (9/9 points, V=1/3, T=6/7)."
     },
     "sentinel_early": {
       "character": "sentinel",
       "stage": "early",
-      "weapon": "Huntress Bow (Startwaffe 1)",
-      "archetype": "Sicherer Flächen-Clear & schnelles Leveln",
+      "weapon": "Huntress Bow (starter weapon 1)",
+      "archetype": "Safe area clears and fast leveling",
       "starter_skills": [
         "Shoot"
       ],
@@ -1519,7 +1519,7 @@
         "crit",
         "mobility"
       ],
-      "notes": "Früher Sentinel: sicherer Flächen-Clear, Cast Frequency, frühes Magnetic und Bewegungstempo vor engen Spät-Synergien."
+      "notes": "Early Sentinel favors safe area clears, Cast Frequency, early Magnetic and movement speed before specialized late synergies."
     },
     "sentinel_huntress_bow": {
       "character": "sentinel",
@@ -1597,7 +1597,7 @@
         "bleed",
         "aptitude"
       ],
-      "notes": "Shoot baut Aptitude auf, Rain of Arrows nutzt die Stapel im Flächenschaden; Projectile-Dichte harmonisiert mit Synchrony."
+      "notes": "Shoot builds Aptitude stacks for Rain of Arrows area damage. Repeated Projectile types work well with Synchrony."
     },
     "sentinel_siege_recurve": {
       "character": "sentinel",
@@ -1680,7 +1680,7 @@
         "dazed",
         "burn"
       ],
-      "notes": "Referenz-Sentinel: Explosive Arrows + Cluster Bomb mit Dazed/Aptitude über Split Shot & Frag Shot; keine Off-Build-Füllskills wie Infected Shot oder Build Ballista."
+      "notes": "Reference Sentinel uses Explosive Arrows and Cluster Bomb with Dazed/Aptitude from Split Shot and Frag Shot. Avoid fillers like Infected Shot or Build Ballista."
     },
     "sentinel_miserys_end": {
       "character": "sentinel",
@@ -1755,7 +1755,7 @@
         "weakness",
         "crit"
       ],
-      "notes": "Void Trap (1.5d: 5 s CD, 18 Weakness) zieht Gruppen zusammen; schnelle Projektile skalieren Krit und Executioner-Debuffs."
+      "notes": "Void Trap (1.5d, 5 s cooldown, 18 Weakness) groups enemies. Fast projectiles scale crit and Executioner debuffs."
     },
     "sentinel_noxious_longbow": {
       "character": "sentinel",
@@ -1831,7 +1831,7 @@
         "rot",
         "weakness"
       ],
-      "notes": "Giftstapel schnell über Frequenz und Multicast aufbauen; Pestilence detoniert hohe Giftstapel an Bossen."
+      "notes": "Stack Poison quickly with cast frequency and Multicast. Pestilence detonates high Poison stacks on bosses."
     },
     "sentinel_soulfrost": {
       "character": "sentinel",
@@ -1908,13 +1908,13 @@
         "hypothermia",
         "crit"
       ],
-      "notes": "Frost-Kontrolle gegen Gruppen über Blizzard/Frozen Salvo; Distanz halten für Sniper Shot und Krit-Skalierung."
+      "notes": "Control groups with Blizzard/Frozen Salvo. Keep your distance for Sniper Shot and crit scaling."
     },
     "necromancer_early": {
       "character": "necromancer",
       "stage": "early",
-      "weapon": "Startsense (Waffe 1)",
-      "archetype": "Sicherer Schatten-/Summon-Clear",
+      "weapon": "Starter scythe (weapon 1)",
+      "archetype": "Safe Shadow and summon clears",
       "starter_skills": [
         "Skeletal Archers"
       ],
@@ -1976,12 +1976,12 @@
         "weakness",
         "summon"
       ],
-      "notes": "Früher Necromancer: sichere Schatten-Flächen und Summons als Puffer, Cast Frequency + Magnetic zuerst."
+      "notes": "Early Necromancer uses Shadow area attacks and summons for safety. Take Cast Frequency and Magnetic first."
     },
     "necromancer_shadow_doom": {
       "character": "necromancer",
       "stage": "advanced",
-      "weapon": "Necromancer Endgame-Sense",
+      "weapon": "Necromancer endgame scythe",
       "archetype": "Shadow / Doom / Decay High-Curse Push",
       "starter_skills": [
         "Void",
@@ -2051,13 +2051,13 @@
         "weakness",
         "poison"
       ],
-      "notes": "Necromancer Endgame-Profil: starke Schatten-/Doom-Flächenkontrolle und hohe Executioner-Debuff-Dichte."
+      "notes": "Endgame Necromancer combines strong Shadow/Doom area control with many Executioner debuffs."
     },
     "legionnaire_early": {
       "character": "legionnaire",
       "stage": "early",
-      "weapon": "Light Spear (Startwaffe 1)",
-      "archetype": "Prestige-1-Leveling Richtung Lv 61 (Material Harvest)",
+      "weapon": "Light Spear (starter weapon 1)",
+      "archetype": "Prestige 1 leveling to level 61 (Material Harvest)",
       "starter_skills": [
         "Light Spear"
       ],
@@ -2123,12 +2123,12 @@
         "radiance",
         "mobility"
       ],
-      "notes": "Legionnaire Leveling-Profil (Light Spear): schnelles sicheres Leveling auf Lv 61 für Material Harvest. Magnetic, Cast Frequency, Fläche und Ausweichen haben Vorrang vor Spät-Synergien."
+      "notes": "Level Legionnaire safely to 61 with Light Spear for Material Harvest. Prioritize Magnetic, Cast Frequency, area and dodging before late synergies."
     },
     "legionnaire_spear_bleed": {
       "character": "legionnaire",
       "stage": "advanced",
-      "weapon": "Legionnaire Speer (Waffe 2-5)",
+      "weapon": "Legionnaire spear (weapons 2-5)",
       "archetype": "Thrust / Bleed / Radiance Push",
       "starter_skills": [
         "Light Spear",
@@ -2199,13 +2199,13 @@
         "radiance",
         "shield"
       ],
-      "notes": "Hohe Thrust-Typdichte für Synchrony (+1,5 % pro Wiederholung); Shield Wall + Precision Wave stabilisieren Nahkampf-Bosse."
+      "notes": "Repeated Thrust types boost Synchrony (+1.5% per repeat). Shield Wall and Precision Wave help against melee bosses."
     },
     "samurai_early": {
       "character": "samurai",
       "stage": "early",
-      "weapon": "Start-Katana (Waffe 1)",
-      "archetype": "Schneller Sprint auf Lv 41 (Arduous Training +40 % Prestige)",
+      "weapon": "Starter katana (weapon 1)",
+      "archetype": "Rush level 41 (Arduous Training +40% prestige)",
       "starter_skills": [
         "Slash"
       ],
@@ -2270,12 +2270,12 @@
         "crit",
         "mobility"
       ],
-      "notes": "Samurai-Sprint auf Lv 41 (21 Baumpunkte) schaltet Arduous Training (+40 % Prestige) für den gesamten Account frei."
+      "notes": "Samurai level 41 (21 tree points) unlocks Arduous Training (+40% prestige) account-wide."
     },
     "samurai_blade_crit": {
       "character": "samurai",
       "stage": "advanced",
-      "weapon": "Katana (Waffe 2-5)",
+      "weapon": "Katana (weapons 2-5)",
       "archetype": "Swing / Crit / Burn-Bleed Katana",
       "starter_skills": [
         "Scorching Katana",
@@ -2345,13 +2345,13 @@
         "burn",
         "crit"
       ],
-      "notes": "Hohe Swing-Synergie und Krit-Skalierung (Subdue in 1.5d gestärkt); Vor-Juni-2026-Guides zu Generalist/Executioner nicht blind übernehmen."
+      "notes": "Strong Swing synergy and crit scaling (Subdue buffed in 1.5d). Double-check Generalist and Executioner advice from before June 2026."
     },
     "arcane_weaver_early": {
       "character": "arcane_weaver",
       "stage": "early",
-      "weapon": "Arkaner Startstab (Waffe 1)",
-      "archetype": "Schneller Sprint auf Lv 41 (Efficient Extraction +50 % Material)",
+      "weapon": "Arcane starter staff (weapon 1)",
+      "archetype": "Rush level 41 (Efficient Extraction +50% materials)",
       "starter_skills": [
         "Arcane Beam"
       ],
@@ -2415,12 +2415,12 @@
         "shield",
         "multicast"
       ],
-      "notes": "Arcane Weaver Lv 41 (21 Baumpunkte) liefert Efficient Extraction (+50 % Material); Arcane Shield + Magnetic machen den Start extrem sicher."
+      "notes": "Arcane Weaver level 41 (21 tree points) grants Efficient Extraction (+50% materials). Arcane Shield and Magnetic make the start very safe."
     },
     "arcane_weaver_multicast": {
       "character": "arcane_weaver",
       "stage": "advanced",
-      "weapon": "Arcane Staff (Waffe 2-5)",
+      "weapon": "Arcane Staff (weapons 2-5)",
       "archetype": "S-Tier Arcane Multicast & Power Scaling",
       "starter_skills": [
         "Arcane Beam",
@@ -2489,13 +2489,13 @@
         "multicast",
         "crit"
       ],
-      "notes": "Reine Arcane-Dichte maximiert Synchrony; Arcane Power + Multicast skalieren extrem stark für Overlord und Titan Hunt."
+      "notes": "Stacking Arcane maximizes Synchrony. Arcane Power and Multicast scale especially well in Overlord and Titan Hunt."
     },
     "elementalist_early": {
       "character": "elementalist",
       "stage": "early",
-      "weapon": "Elementar-Startstab (Waffe 1)",
-      "archetype": "Sicherer Elementar-Flächen-Clear",
+      "weapon": "Elemental starter staff (weapon 1)",
+      "archetype": "Safe elemental area clears",
       "starter_skills": [
         "Fire Bolt"
       ],
@@ -2562,12 +2562,12 @@
         "frost",
         "dazed"
       ],
-      "notes": "Früher Elementalist: breite Elementar-Flächen (Blizzard, Call Lightning, Fire Wall) mit Fokus auf Frequenz, Fläche und Magnetic."
+      "notes": "Early Elementalist uses wide elemental attacks (Blizzard, Call Lightning, Fire Wall) with cast frequency, area and Magnetic."
     },
     "elementalist_tri_element": {
       "character": "elementalist",
       "stage": "advanced",
-      "weapon": "Elementalist Endgame-Stab (Waffe 2-5)",
+      "weapon": "Elementalist endgame staff (weapons 2-5)",
       "archetype": "S-Tier Tri-Element Burn / Frost / Dazed",
       "starter_skills": [
         "Meteor Shower",
@@ -2643,13 +2643,13 @@
         "dazed",
         "hypothermia"
       ],
-      "notes": "Tri-Element erzeugt viele verschiedene Debuffs (Burn, Slow/Frost, Dazed -> Lightning Beam 1.5d) für starkes Executioner + Thermal Shock."
+      "notes": "Three elements apply varied debuffs (Burn, Slow/Frost, Dazed from Lightning Beam in 1.5d) for Executioner and Thermal Shock."
     },
     "bloodmage_early": {
       "character": "bloodmage",
       "stage": "early",
-      "weapon": "Bloodmage Startwaffe (Waffe 1)",
-      "archetype": "Bleed & Chaos Aufbau",
+      "weapon": "Bloodmage starter weapon (weapon 1)",
+      "archetype": "Bleed and Chaos setup",
       "starter_skills": [
         "Bloody Saw"
       ],
@@ -2723,7 +2723,7 @@
         "random_debuff",
         "crit"
       ],
-      "notes": "Bloodmage-Aufbau über Blutung und Chaos-Flächen ohne Weapon-Expert-Pflicht (9/9-Preset: V=1/3, T=6/7)."
+      "notes": "Build Bloodmage around Bleed and Chaos area attacks without requiring Weapon Expert (9/9 preset, V=1/3, T=6/7)."
     },
     "bloodmage_blood_chaos": {
       "character": "bloodmage",
@@ -2809,7 +2809,7 @@
         "bleed",
         "crit"
       ],
-      "notes": "Bloodmage Chaos-Ascension (ChaoticVortex, ChaoticPillar, FragmentsOfChaos, Bloodlust, Scent of Blood) mit 9/9-Preset (V=2/3, T=5/7)."
+      "notes": "Bloodmage Chaos Ascension (ChaoticVortex, ChaoticPillar, FragmentsOfChaos, Bloodlust, Scent of Blood) with a 9/9 preset (V=2/3, T=5/7)."
     }
   }
 }

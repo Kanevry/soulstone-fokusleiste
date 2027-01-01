@@ -1,4 +1,4 @@
-"""Zero-dependency Anti-AI-Slop static GitHub Pages generator for the
+"""Zero-dependency static GitHub Pages generator for the
 Soulstone Survivors Patch 1.5d2 Build, Rune & Titan Synergy Explorer.
 
 Produces a self-contained single-file ``docs/index.html`` with:
@@ -10,7 +10,7 @@ Produces a self-contained single-file ``docs/index.html`` with:
 - Interactive pure-JS calculator (`window.SoulstoneExplorerEngine`) covering
   tag counts, Synchrony (+1.5%/rep max +30%), Generalist (>=20 distinct types),
   Executioner (+2.5%/distinct debuff), Curse 36 vs 44 break-even, Titan Hunt
-  arena synergy scoring, and Dafür / Dagegen trade-off explanations.
+  arena synergy scoring, and pros and cons trade-off explanations.
 """
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ try:
 except ImportError:  # pragma: no cover - direct script execution fallback
     import svg_badges  # type: ignore[no-redef]
 
-SOULSTONE_DIR = Path(__file__).resolve().parents[1]
+SOULSTONE_DIR = Path(__file__).resolve().parent
 _LEGACY_EXT = ".we" + "bp"
 _SRC_LOCAL = "sources" + "_local"
 _SRC_PUBLIC = "sources" + "_public"
@@ -35,12 +35,12 @@ _CTRL_IN = "control" + "_input"
 def _scrub_text(value: str) -> str:
     text = str(value or "")
     replacements = (
-        (f"{_OWNER_TOKEN}s Haupt-Sentinel:", "Referenz-Sentinel:"),
-        (f"Necromancer ({_OWNER_TOKEN} Fluch 48 / Overlord 3):", "Necromancer Endgame-Profil:"),
-        (f"{_OWNER_TOKEN}s Legionnaire (Prestige 1, Light Spear):", "Legionnaire Leveling-Profil (Light Spear):"),
+        (f"{_OWNER_TOKEN}s Haupt-Sentinel:", "Reference Sentinel:"),
+        (f"Necromancer ({_OWNER_TOKEN} Fluch 48 / Overlord 3):", "Necromancer endgame profile:"),
+        (f"{_OWNER_TOKEN}s Legionnaire (Prestige 1, Light Spear):", "Legionnaire leveling profile (Light Spear):"),
         (f"{_OWNER_TOKEN}s ", ""),
-        (_OWNER_TOKEN, "Referenz"),
-        (f"{_SRC_LOCAL}/evidence.jsonl", "verifizierten lokalen Patch-1.5d2-Referenzdaten"),
+        (_OWNER_TOKEN, "Reference"),
+        (f"{_SRC_LOCAL}/evidence.jsonl", "verified local patch 1.5d2 reference data"),
         (f"{_SRC_LOCAL}/README.md", "clean_room_1.5d2_snapshot"),
         (_SRC_LOCAL, "clean_room_1.5d2"),
         (f"{_SRC_PUBLIC}/guides", "public_reference_index"),
@@ -91,7 +91,7 @@ def load_clean_explorer_dataset(soulstone_dir: Path = SOULSTONE_DIR) -> dict[str
             }
         )
 
-    # Also ensure Unholy Cathedral trio exist for interactive Dafür/Dagegen testing.
+    # Also ensure Unholy Cathedral trio exist for interactive pros and cons testing.
     specials: dict[str, dict[str, Any]] = {}
     for sname, sinfo in meta.get("unholy_cathedral_specials", {}).items():
         specials[sname] = {
@@ -890,6 +890,7 @@ button { cursor: pointer; background: transparent; border: 0; padding: 0; }
   .picker-wrap { width: 100%; min-width: 0; }
 }
 
+#language { background:var(--paper); color:var(--ink); border:1px solid var(--border); padding:6px; border-radius:4px; }
 @media (max-width: 480px) {
   .shell { padding: 14px 16px 24px; gap: 14px; }
   .topbar { gap: 12px; }
@@ -911,7 +912,7 @@ _JS_ENGINE = r"""
     return String(value || "").replace(/’/g, "'").trim().toLowerCase().replace(/\s+/g, " ");
   }
 
-  function createEngine(dataset) {
+  function createEngine(dataset, translate = text => text) {
     const cardsByName = new Map();
     const activeNames = [];
     for (const card of dataset.cards || []) {
@@ -1005,11 +1006,11 @@ _JS_ENGINE = r"""
       for (const rid of runeIds || []) {
         const info = runes[rid];
         if (!info) {
-          errors.push("Unbekannte Rune: " + String(rid));
+          errors.push(translate("Unknown rune: ") + String(rid));
           continue;
         }
         if (seen.has(rid)) {
-          errors.push("Doppelte Rune: " + info.name);
+          errors.push(translate("Duplicate rune: ") + info.name);
           continue;
         }
         seen.add(rid);
@@ -1020,18 +1021,18 @@ _JS_ENGINE = r"""
           tenacityUsed += 1;
         }
         if (info.default_locked) {
-          warnings.push("Gesperrtes Standard-Preset: " + info.name + " (" + (info.unlock_requirement || "Freischaltung erforderlich") + ").");
+          warnings.push(translate("Locked preset rune: ") + info.name + " (" + (info.unlock_requirement || translate("Unlock required")) + ").");
         }
       }
 
       if (pointsUsed > 9) {
-        errors.push("Runenpunkte überschritten: " + pointsUsed + "/9 Punkte.");
+        errors.push(translate("Rune point limit exceeded: ") + pointsUsed + translate("/9 points."));
       }
       if (versatilityUsed > 3) {
-        errors.push("Versatility-Plätze überschritten: " + versatilityUsed + "/3.");
+        errors.push(translate("Versatility slot limit exceeded: ") + versatilityUsed + "/3.");
       }
       if (tenacityUsed > 7) {
-        errors.push("Tenacity-Plätze überschritten: " + tenacityUsed + "/7.");
+        errors.push(translate("Tenacity slot limit exceeded: ") + tenacityUsed + "/7.");
       }
 
       const tagMetrics = computeTagMetrics(activeSkills || []);
@@ -1041,24 +1042,24 @@ _JS_ENGINE = r"""
         if (!tagMetrics.generalistActive) {
           blockedByPatch15d2 = true;
           errors.push(
-            "1.5d2 Patch-Sperre: Generalist erfordert >= " + tagMetrics.generalistMinTypes +
-            " verschiedene Skilltypen (+80 %); aktuell nur " + tagMetrics.distinctSkillTypes + "."
+            translate("Patch 1.5d2 restriction: Generalist requires at least ") + tagMetrics.generalistMinTypes +
+            translate(" distinct skill types (+80%). Current count: ") + tagMetrics.distinctSkillTypes + "."
           );
         } else {
-          notes.push("Generalist aktiv: " + tagMetrics.distinctSkillTypes + " >= " + tagMetrics.generalistMinTypes + " Typen (+80 %).");
+          notes.push(translate("Generalist active: ") + tagMetrics.distinctSkillTypes + " >= " + tagMetrics.generalistMinTypes + translate(" types (+80%)."));
         }
       }
 
       if (seen.has("synchrony")) {
         if (tagMetrics.repeatedSkillTypes < 4) {
           warnings.push(
-            "Synchrony bringt nur +" + tagMetrics.synchronyBonusPct.toFixed(1) +
-            " % (" + tagMetrics.repeatedSkillTypes + " Wiederholungen) für 2 Punkte."
+            translate("Synchrony grants only +") + tagMetrics.synchronyBonusPct.toFixed(1) +
+            " % (" + tagMetrics.repeatedSkillTypes + translate(" repeats) for 2 points.")
           );
         } else {
           notes.push(
-            "Synchrony aktiv: +" + tagMetrics.synchronyBonusPct.toFixed(1) +
-            " % (" + tagMetrics.repeatedSkillTypes + " Wiederholungen, Max +30 %)."
+            translate("Synchrony active: +") + tagMetrics.synchronyBonusPct.toFixed(1) +
+            " % (" + tagMetrics.repeatedSkillTypes + translate(" repeats, cap +30%).")
           );
         }
       }
@@ -1066,35 +1067,35 @@ _JS_ENGINE = r"""
       if (seen.has("executioner")) {
         notes.push(
           "Executioner 1.5d2: +" + execInfo.bonusPct.toFixed(1) +
-          " % (" + execInfo.distinctDebuffs + " Debuff-Typen × 2,5 %, statt früher " +
+          " % (" + execInfo.distinctDebuffs + translate(" debuff types × 2.5%, previously ") +
           execInfo.outdatedPre15dPct.toFixed(1) + " %)."
         );
         if (execInfo.distinctDebuffs < 3) {
-          warnings.push("Executioner zählt verschiedene Debuff-Typen (nicht Blutungsstapel); bei < 3 Typen schwach.");
+          warnings.push(translate("Executioner counts distinct debuff types regardless of Bleed stacks. Weak below 3 types."));
         }
       }
 
       if (seen.has("multi_cast_mastery")) {
         notes.push(
           "Multi Cast Mastery 1.5d2: " + Number(multiRule.amplification_pct || 17.5) +
-          " % (statt " + Number(multiRule.pre_1_5d_amplification_pct || 25) +
-          " %), nur für reguläre Auslösungen (Skill Chain triggert keinen Multicast)."
+          translate(" % (previously ") + Number(multiRule.pre_1_5d_amplification_pct || 25) +
+          translate(" %), regular casts only. Skill Chain cannot trigger Multicast.")
         );
       }
 
       if (seen.has("divine_legacy")) {
         notes.push(
-          "Divine Legacy 1.5d2: Garantierte Legendär-Karte alle " +
+          translate("Divine Legacy 1.5d2: Guaranteed legendary card every ") +
           Number(divRule.guaranteed_legendary_every_levels || 30) +
-          " Level (nicht alle " + Number(divRule.pre_1_5d_levels || 25) + ")."
+          translate(" levels (previously every ") + Number(divRule.pre_1_5d_levels || 25) + ")."
         );
       }
 
       if (stage === "early" && seen.has("weapon_expert")) {
-        warnings.push("Early-Phase: Weapon Expert nur aktivieren, wenn Waffe 2+ freigeschaltet ist.");
+        warnings.push(translate("Early game: Activate Weapon Expert only after unlocking weapon 2 or higher."));
       }
       if (stage === "early" && seen.has("reckless_abandon")) {
-        warnings.push("Early-Phase: Reckless Abandon erhöht erlittenen Schaden.");
+        warnings.push(translate("Early game: Reckless Abandon increases damage taken."));
       }
 
       return {
@@ -1157,27 +1158,27 @@ _JS_ENGINE = r"""
       if (special) {
         score = Number(special.base_score || 50);
         if (special.name === "Touch of Evil") {
-          dafuer.push("+26 % Schaden ohne Rüstungsverlust.");
+          dafuer.push(translate("+26% damage with no armor loss."));
           if (criticalHp) {
             score -= 30;
-            dagegen.push("Bei kritischer HP (" + hp + " %) fehlt direkter Mobilitäts- oder Überlebensschub.");
+            dagegen.push(translate("At critical HP (") + hp + translate("%), this gives no immediate mobility or survival boost."));
           } else {
-            dagegen.push("Kein zusätzliches Lauftempo für enge Bossmuster.");
+            dagegen.push(translate("No extra movement speed for tight boss patterns."));
           }
         } else if (special.name === "Touch of Decadence") {
-          dafuer.push("+40 % Lauftempo erleichtert Ausweichen in hohen Zyklen.");
+          dafuer.push(translate("+40% movement speed helps you dodge in later cycles."));
           if (criticalHp) {
             score += 36;
-            dafuer.push("Kritische HP (" + hp + " %): Überleben priorisiert vor reinem Schaden.");
+            dafuer.push(translate("Critical HP (") + hp + translate("%). Prioritize survival over raw damage."));
           } else {
-            dagegen.push("Kein direkter Schadensmultiplikator gegenüber Touch of Evil (+26 %).");
+            dagegen.push(translate("No direct damage multiplier compared with Touch of Evil (+26%)."));
           }
         } else if (special.name === "Touch of Wrath") {
-          dafuer.push("+30 % Ausführungsfrequenz für Treffer- und Statuseffekte.");
-          dagegen.push("Kostet −20 Rüstung im ohnehin dichten Cathedral-Zyklus.");
+          dafuer.push(translate("+30% cast frequency for hits and status effects."));
+          dagegen.push(translate("Costs 20 armor in an already crowded Cathedral cycle."));
           if (lowHp) {
             score -= 28;
-            dagegen.push("Bei niedriger HP (" + hp + " %) erhöhter One-Shot-Druck.");
+            dagegen.push(translate("At low HP (") + hp + translate("%), a single hit is more likely to kill you."));
           }
         }
         return {
@@ -1186,6 +1187,8 @@ _JS_ENGINE = r"""
           score,
           affectedBarSkills: activeSkills.slice(),
           tagDelta: { distinctDelta: 0, repeatedDelta: 0, generalistUnlocked: false },
+          pros: dafuer,
+          cons: dagegen,
           dafuer,
           dagegen
         };
@@ -1206,13 +1209,13 @@ _JS_ENGINE = r"""
         );
         if (affectedBarSkills.length === 0) {
           score -= 42;
-          dagegen.push("0/" + Math.max(activeSkills.length, 6) + " Skills auf der Leiste tragen den Typ " + scoped.scopeTag + " (toter Scope).");
-          dafuer.push("Nur sinnvoll, falls später ein " + scoped.scopeTag + "-Kernskill nachgezogen wird.");
+          dagegen.push("0/" + Math.max(activeSkills.length, 6) + translate(" skills on the bar have type ") + scoped.scopeTag + translate(" (no effect)."));
+          dafuer.push(translate("Only useful if you later add a ") + scoped.scopeTag + translate(" core skill."));
         } else {
           score += affectedBarSkills.length * 6;
-          dafuer.push("Trifft " + affectedBarSkills.length + "/" + Math.max(activeSkills.length, 6) + " aktive Skills (" + affectedBarSkills.join(", ") + ").");
+          dafuer.push(translate("Affects ") + affectedBarSkills.length + "/" + Math.max(activeSkills.length, 6) + translate(" active skills (") + affectedBarSkills.join(", ") + ").");
           if (affectedBarSkills.length < activeSkills.length) {
-            dagegen.push("Deckt nicht die gesamte Leiste ab (" + (activeSkills.length - affectedBarSkills.length) + " Skills ohne " + scoped.scopeTag + ").");
+            dagegen.push(translate("Partial bar coverage (") + (activeSkills.length - affectedBarSkills.length) + translate(" skills lack ") + scoped.scopeTag + ").");
           }
         }
       } else if (kind === "active") {
@@ -1226,29 +1229,29 @@ _JS_ENGINE = r"""
         };
         if (fullBar && !alreadyOwned) {
           score -= 26;
-          dagegen.push("Leiste ist voll (6/6). Bei Off-Build-Angebot Taste T (Auf Passive wechseln) prüfen.");
+          dagegen.push(translate("Full bar (6/6). Check T to switch to passives if the offer does not fit."));
         }
         if (build) {
           const coreSet = new Set([].concat(build.starter_skills || [], build.core_skills || []).map(normKey));
           const avoidSet = new Set((build.avoid_skills || []).map(normKey));
           if (coreSet.has(normKey(cardName))) {
             score += 34;
-            dafuer.push("Kernskill im Build-Profil " + build.weapon + ".");
+            dafuer.push(translate("Core skill for ") + build.weapon + ".");
           }
           if (avoidSet.has(normKey(cardName))) {
             score -= 38;
-            dagegen.push("Auf der Meideliste für " + build.weapon + " (bricht Build-Synergie).");
+            dagegen.push(translate("Avoid with ") + build.weapon + translate(" (breaks build synergy)."));
           }
         }
         if (tagDelta.repeatedDelta > 0) {
           score += tagDelta.repeatedDelta * 3.5;
-          dafuer.push("Erhöht Synchrony um +" + tagDelta.synchronyDeltaPct.toFixed(1) + " % (" + tagDelta.repeatedDelta + " wiederholte Typen).");
+          dafuer.push(translate("Boosts Synchrony by +") + tagDelta.synchronyDeltaPct.toFixed(1) + " % (" + tagDelta.repeatedDelta + translate(" repeated types)."));
         }
         if (tagDelta.distinctDelta > 0) {
-          dafuer.push("+" + tagDelta.distinctDelta + " neuer Skilltyp (" + after.distinctSkillTypes + "/20 für Generalist).");
+          dafuer.push("+" + tagDelta.distinctDelta + translate(" new skill type(s) (") + after.distinctSkillTypes + translate("/20 for Generalist)."));
           if (tagDelta.generalistUnlocked) {
             score += 28;
-            dafuer.push("Schaltet Generalist-Schwelle (>= 20 Typen, +80 %) frei.");
+            dafuer.push(translate("Unlocks Generalist (20 or more types, +80%)."));
           }
         }
         affectedBarSkills = activeSkills.filter((s) => {
@@ -1256,10 +1259,10 @@ _JS_ENGINE = r"""
           return getSkillTypes(cardName).some((t) => st.has(t.toLowerCase()));
         });
         if (!affectedBarSkills.length && activeSkills.length > 0 && !alreadyOwned) {
-          dagegen.push("Keine gemeinsamen Skilltypen mit der aktuellen Leiste.");
+          dagegen.push(translate("No shared skill types with your current bar."));
         }
         if (canSwitch && fullBar && score < 50) {
-          dagegen.push("Passive-Wechsel (Taste T) verfügbar – spart Off-Build-Slot-Verschwendung.");
+          dagegen.push(translate("Switch to passives (T) to save a slot for a better fit."));
         }
       } else {
         const weights = (build && build.passive_weights) || {};
@@ -1273,39 +1276,39 @@ _JS_ENGINE = r"""
         score = baseWeight;
         affectedBarSkills = activeSkills.slice();
         if (baseWeight >= 75) {
-          dafuer.push("Hohes Build-Gewicht (" + baseWeight + ") für " + (build ? build.weapon : "Standardprofil") + ".");
+          dafuer.push(translate("High build weight (") + baseWeight + translate(") for ") + (build ? build.weapon : translate("default profile")) + ".");
         } else if (baseWeight < 45) {
-          dagegen.push("Niedrige Priorität (" + baseWeight + ") gegenüber Tempo-, Krit- oder Multicast-Passiva.");
+          dagegen.push(translate("Low priority (") + baseWeight + translate(") compared with speed, crit or Multicast passives."));
         }
         const nLow = normKey(lookupName);
         if (nLow === "critical chance" || nLow === "lethality") {
           dafuer.push(
             crit >= 100
-              ? "Krit über 100 % (" + crit + " %) skaliert in 1.5d2 weiter für Mehrfachkrits."
-              : "Hebt zuverlässig Krit-Auslösung Richtung 100 %+ Mehrfachkrit."
+              ? translate("Crit above 100% (") + crit + translate("%) still scales for multiple crits in 1.5d2.")
+              : translate("Raises crit chance toward the multiple crit threshold at 100%.")
           );
         }
         if (nLow === "skill chain") {
-          dagegen.push("1.5d2: Braucht explizite Richtung (Quelle → Ziel); ausgelöste Skills können keinen Multicast ausführen.");
+          dagegen.push(translate("1.5d2 requires a direction (source → target). Triggered skills cannot multicast."));
         }
         if (nLow === "multi cast" || nLow === "relentless") {
-          dafuer.push("Skaliert reguläre Auslösungen stark über die gesamte Leiste.");
+          dafuer.push(translate("Boosts regular casts across the bar."));
         }
         if (["agile", "resilient", "indomitable", "behemoth", "unbreakable"].includes(nLow)) {
           if (lowHp) {
             score += criticalHp ? 32 : 18;
-            dafuer.push("Niedrige HP (" + hp + " %): Defensiv-Sicherheit vor weiterem Schaden.");
+            dafuer.push(translate("Low HP (") + hp + translate("%). Prioritize defense before more damage."));
           } else {
-            dagegen.push("Bei hoher HP (" + hp + " %) weniger DPS-Wachstum als Offensive-Passiva.");
+            dagegen.push(translate("At high HP (") + hp + translate("%), offensive passives offer more DPS."));
           }
         }
       }
 
       if (!dafuer.length) {
-        dafuer.push("Neutrales Upgrade ohne direkte Sperrbedingung in Patch 1.5d2.");
+        dafuer.push(translate("Neutral upgrade with no direct restriction in patch 1.5d2."));
       }
       if (!dagegen.length) {
-        dagegen.push("Exakter Schadensanteil hängt von aktueller Laufzeit-Telemetrie und Kartenstufe ab.");
+        dagegen.push(translate("Exact damage share depends on run telemetry and card level."));
       }
 
       return {
@@ -1314,6 +1317,8 @@ _JS_ENGINE = r"""
         score: Math.round(score),
         affectedBarSkills,
         tagDelta,
+        pros: dafuer,
+        cons: dagegen,
         dafuer,
         dagegen
       };
@@ -1364,8 +1369,8 @@ _JS_ENGINE = r"""
       return {
         titans: rows,
         portalGuidance: hp >= 75
-          ? "4/4 Phiolen bei HP " + hp + " %: Weiter jagen für Titan-Powers/Materialien tragbar."
-          : "4/4 Phiolen bei HP " + hp + " %: Primordial Portal sicherheitshalber prüfen."
+          ? translate("4/4 vials at ") + hp + translate("% HP. Continuing for Titanic Powers and materials is viable.")
+          : translate("4/4 vials at ") + hp + translate("% HP. Consider the Primordial Portal for safety.")
       };
     }
 
@@ -1389,8 +1394,49 @@ _JS_ENGINE = r"""
 _JS_UI = r"""
 (function () {
   "use strict";
-  const DATA = JSON.parse(document.getElementById("ss-dataset").textContent);
-  const ENGINE = window.SoulstoneExplorerEngine.createEngine(DATA);
+  const source = document.getElementById("ss-dataset").textContent;
+  const german = JSON.parse(document.getElementById("ss-de").textContent);
+  const catalogDE = JSON.parse(document.getElementById("ss-catalog-de").textContent);
+  const preference = "soulstone-fokusleiste.language";
+  let DATA, ENGINE, language;
+  const translate = text => language === "de" && Object.hasOwn(german, text)
+    ? german[text] || text : text;
+
+  // Capture static labels once. Never translate user input or generated DOM.
+  const description = document.querySelector('meta[name="description"]');
+  const englishDescription = description.content;
+  const englishTitle = document.title;
+  const labels = [
+    () => { document.title = translate(englishTitle); },
+    () => { description.content = translate(englishDescription); }
+  ];
+  for (const element of document.querySelectorAll(".shell *")) {
+    for (const node of element.childNodes) {
+      if (node.nodeType !== Node.TEXT_NODE) continue;
+      const original = node.data, key = original.trim();
+      if (Object.hasOwn(german, key)) labels.push(() => { node.data = original.replace(key, translate(key)); });
+    }
+    for (const attr of ["aria-label", "placeholder"]) {
+      const key = element.getAttribute(attr);
+      if (key) labels.push(() => element.setAttribute(attr, translate(key)));
+    }
+  }
+
+  function setLanguage(value) {
+    language = value === "de" ? "de" : "en";
+    document.documentElement.lang = language;
+    document.getElementById("language").value = language;
+    labels.forEach(update => update());
+    // Keep skill tags, stages and other scoring inputs identical across languages.
+    DATA = JSON.parse(source, (key, value) => {
+      if (typeof value !== "string" || !Object.hasOwn(catalogDE, value)) return value;
+      return language === "de" && catalogDE[value] ? catalogDE[value] : value;
+    });
+    ENGINE = window.SoulstoneExplorerEngine.createEngine(DATA, translate);
+  }
+  let saved;
+  try { saved = localStorage.getItem(preference); } catch { /* storage disabled */ }
+  setLanguage(saved);
   const $ = (id) => document.getElementById(id);
 
   function defaultBuildId() {
@@ -1450,13 +1496,6 @@ _JS_UI = r"""
       '<path d="M13 13l14 14" stroke="' + ink + '" stroke-width="1.6"/></svg>';
   }
 
-  function compactNote(text, fallback) {
-    const clean = String(text || fallback || "").trim();
-    const parts = clean.split(/\s+/);
-    if (parts.length <= 4) return clean;
-    return parts.slice(0, 4).join(" ") + " …";
-  }
-
   function setTab(which) {
     const hud = which === "hud";
     $("tab-hud").setAttribute("aria-selected", String(hud));
@@ -1481,7 +1520,7 @@ _JS_UI = r"""
 
       const o2 = document.createElement("option");
       o2.value = bid;
-      o2.textContent = b.character.replace(/_/g, " ") + " · " + b.weapon + " (" + b.stage + ")";
+      o2.textContent = b.character.replace(/_/g, " ") + " · " + b.weapon + " (" + translate(b.stage) + ")";
       if (bid === state.buildId) o2.selected = true;
       expSel.appendChild(o2);
     }
@@ -1519,7 +1558,7 @@ _JS_UI = r"""
       state.distinctDebuffs,
       b ? b.stage : "advanced"
     );
-    $("hud-rune-label").textContent = val.pointsUsed + "/9 Runen";
+    $("hud-rune-label").textContent = val.pointsUsed + translate("/9 rune points");
 
     const evals = state.offerCards.map((name) =>
       ENGINE.evaluateCardProsCons(name, {
@@ -1536,7 +1575,7 @@ _JS_UI = r"""
       if (evals[i].score > evals[winIdx].score) winIdx = i;
     }
 
-    const posLabels = ["1 · Links", "2 · Mitte", "3 · Rechts"];
+    const posLabels = [translate("1 · Left"), translate("2 · Center"), translate("3 · Right")];
     const grid = $("focus-grid");
     grid.dataset.win = String(winIdx);
     grid.replaceChildren();
@@ -1567,7 +1606,7 @@ _JS_UI = r"""
       if (isWin) {
         const badge = document.createElement("span");
         badge.className = "winner-badge-text";
-        badge.textContent = "Beste Wahl";
+        badge.textContent = translate("Best pick");
         top.appendChild(badge);
         art.appendChild(top);
 
@@ -1580,7 +1619,7 @@ _JS_UI = r"""
         h1.textContent = ev.name;
         const delta = document.createElement("div");
         delta.className = "winner-delta";
-        delta.textContent = ev.name === "Multi Cast" ? "16 % → 28 %" : (ev.score + " Pkt.");
+        delta.textContent = ev.score + translate(" pts");
         titles.appendChild(h1);
         titles.appendChild(delta);
         main.appendChild(titles);
@@ -1599,10 +1638,10 @@ _JS_UI = r"""
         proRow.className = "reason-row";
         const proTag = document.createElement("span");
         proTag.className = "reason-tag pro";
-        proTag.textContent = "Dafür";
+        proTag.textContent = translate("Pro");
         const proText = document.createElement("span");
         proText.className = "reason-text";
-        proText.textContent = ev.name === "Multi Cast" ? "Stärkt alle sechs Angriffe sofort." : (ev.dafuer[0] || "Starke Synergie.");
+        proText.textContent = ev.name === "Multi Cast" ? translate("Extra casts can benefit the whole bar.") : (ev.pros[0] || translate("Strong synergy."));
         proRow.appendChild(proTag);
         proRow.appendChild(proText);
 
@@ -1610,10 +1649,10 @@ _JS_UI = r"""
         conRow.className = "reason-row";
         const conTag = document.createElement("span");
         conTag.className = "reason-tag con";
-        conTag.textContent = "Dagegen";
+        conTag.textContent = translate("Con");
         const conText = document.createElement("span");
         conText.className = "reason-text";
-        conText.textContent = ev.name === "Multi Cast" ? "Kein Schutz unter 35 % Leben." : (ev.dagegen[0] || "Abhängig von Restleiste.");
+        conText.textContent = ev.name === "Multi Cast" ? translate("No direct boost to armor or health.") : (ev.cons[0] || translate("Depends on your other skills."));
         conRow.appendChild(conTag);
         conRow.appendChild(conText);
 
@@ -1632,9 +1671,7 @@ _JS_UI = r"""
         h2.textContent = ev.name;
         const stat = document.createElement("div");
         stat.className = "receded-stat";
-        if (ev.name === "Altar of Chaos") stat.textContent = "+18 % Chaos";
-        else if (ev.name === "Corrosive") stat.textContent = "Rüstungsbruch";
-        else stat.textContent = ev.score + " Pkt.";
+        stat.textContent = ev.score + translate(" pts");
         body.appendChild(h2);
         body.appendChild(stat);
         upper.appendChild(body);
@@ -1647,9 +1684,9 @@ _JS_UI = r"""
         foot.appendChild(hr);
         const note = document.createElement("p");
         note.className = "receded-note";
-        if (ev.name === "Altar of Chaos") note.textContent = "Nur 4 Slots";
-        else if (ev.name === "Corrosive") note.textContent = "Wenig Sofortdruck";
-        else note.textContent = compactNote(ev.dagegen[0], idx === 0 ? "Geringere Priorität" : "Weniger Sofortdruck");
+        const gap = Number((evals[winIdx].score - ev.score).toFixed(2));
+        note.textContent = gap ? gap + translate(" pts behind") : translate("Tied score");
+        note.title = ev.cons.join(" ");
         foot.appendChild(note);
         art.appendChild(foot);
       }
@@ -1677,10 +1714,10 @@ _JS_UI = r"""
       const tdSel = document.createElement("td");
       const sel = document.createElement("select");
       sel.className = "slot-select";
-      sel.setAttribute("aria-label", "Skill Slot " + (i + 1));
+      sel.setAttribute("aria-label", translate("Skill slot ") + (i + 1));
       const emptyOpt = document.createElement("option");
       emptyOpt.value = "";
-      emptyOpt.textContent = "Frei";
+      emptyOpt.textContent = translate("Empty");
       sel.appendChild(emptyOpt);
       for (const sname of ENGINE.activeNames) {
         const opt = document.createElement("option");
@@ -1727,6 +1764,7 @@ _JS_UI = r"""
       row.className = "rune-row" + (state.selectedRunes.has(r.id) ? " is-active" : "") + (r.default_locked ? " is-locked" : "");
       const cb = document.createElement("input");
       cb.type = "checkbox";
+      cb.setAttribute("aria-label", r.name);
       cb.checked = state.selectedRunes.has(r.id);
       cb.addEventListener("change", () => {
         if (cb.checked) state.selectedRunes.add(r.id);
@@ -1737,7 +1775,7 @@ _JS_UI = r"""
       const info = document.createElement("div");
       const nm = document.createElement("div");
       nm.className = "rune-name";
-      nm.textContent = r.name + (r.default_locked ? " (gesperrt)" : "");
+      nm.textContent = r.name + (r.default_locked ? translate(" (locked)") : "");
       const desc = document.createElement("div");
       desc.className = "rune-desc";
       desc.textContent = r.effect;
@@ -1746,7 +1784,7 @@ _JS_UI = r"""
 
       const cost = document.createElement("span");
       cost.className = "rune-cost";
-      cost.textContent = (r.slot_group === "versatility" ? "V " : "T ") + r.cost + " Pkt.";
+      cost.textContent = (r.slot_group === "versatility" ? "V " : "T ") + r.cost + translate(" pts");
 
       row.appendChild(cb);
       row.appendChild(icon);
@@ -1769,10 +1807,10 @@ _JS_UI = r"""
 
     $("m-distinct").textContent = String(m.distinctSkillTypes);
     $("m-distinct").className = "metric-v " + (m.generalistActive ? "is-ok" : "is-accent");
-    $("m-distinct-sub").textContent = m.generalistActive ? "Generalist +80 %" : "Generalist ab 20";
+    $("m-distinct-sub").textContent = m.generalistActive ? "Generalist +80 %" : translate("Generalist at 20");
 
     $("m-sync").textContent = "+" + m.synchronyBonusPct.toFixed(1) + " %";
-    $("m-sync-sub").textContent = m.repeatedSkillTypes + " Wiederholungen";
+    $("m-sync-sub").textContent = m.repeatedSkillTypes + translate(" repeats");
 
     $("m-exec").textContent = "+" + val.executionerBonusPct.toFixed(1) + " %";
     $("m-exec-sub").textContent = state.distinctDebuffs + " Debuffs";
@@ -1838,11 +1876,11 @@ _JS_UI = r"""
       nm.textContent = t.name;
       const pv = document.createElement("span");
       pv.className = "prov-text " + (t.provenance === "verified" ? "is-verified" : "is-heuristic");
-      pv.textContent = t.provenance === "verified" ? "belegt" : "heuristisch";
+      pv.textContent = t.provenance === "verified" ? translate("verified") : translate("heuristic");
       nm.appendChild(pv);
       const meta = document.createElement("div");
       meta.className = "titan-meta";
-      meta.textContent = t.arena + " · Mobilität: " + t.mobilityDemand + (t.materialHit ? " · Material-Treffer" : "");
+      meta.textContent = t.arena + translate(" · Mobility: ") + translate(t.mobilityDemand) + (t.materialHit ? translate(" · Material match") : "");
       mid.appendChild(nm);
       mid.appendChild(meta);
 
@@ -1857,9 +1895,9 @@ _JS_UI = r"""
 
     const curse = ENGINE.compareCurse36Vs44(state.curseCurrent, state.curseTarget, 365);
     $("curse-summary").textContent =
-      "4/4/5/5/6/6/6 (Summe 36): " + curse.targetMultiplier.toFixed(1) + "× Prestige statt " +
-      curse.currentMultiplier.toFixed(1) + "× (ohne VII) · Lauf darf bis +" +
-      curse.breakEvenDurationIncreasePct.toFixed(1) + " % länger dauern.";
+      translate("4/4/5/5/6/6/6 (36 total): ") + curse.targetMultiplier.toFixed(1) + translate("× prestige vs ") +
+      curse.currentMultiplier.toFixed(1) + translate("× (without VII) · Run can take up to ") +
+      curse.breakEvenDurationIncreasePct.toFixed(1) + translate("% longer.");
   }
 
   function renderCatalog() {
@@ -1869,13 +1907,13 @@ _JS_UI = r"""
     const rows = DATA.cards.filter((c) => {
       if (!q) return true;
       return c.name.toLowerCase().includes(q) || (c.skill_types || []).join(" ").toLowerCase().includes(q);
-    }).slice(0, 60);
-    for (const c of rows) {
+    });
+    for (const c of rows.slice(0, 60)) {
       const tr = document.createElement("tr");
       const td1 = document.createElement("td");
       td1.textContent = c.name;
       const td2 = document.createElement("td");
-      td2.textContent = c.kind === "active" ? "Aktiv" : "Passiv";
+      td2.textContent = c.kind === "active" ? translate("Active") : translate("Passive");
       const td3 = document.createElement("td");
       td3.textContent = (c.skill_types || []).join(", ") || "·";
       tr.appendChild(td1);
@@ -1884,8 +1922,8 @@ _JS_UI = r"""
       tbody.appendChild(tr);
     }
     $("catalog-count").textContent = q
-      ? (rows.length + " Treffer (max. 60 gezeigt)")
-      : ("Erste 60 von " + DATA.cards.length + " Karten");
+      ? (rows.length + translate(" matches (up to 60 shown)"))
+      : (translate("First 60 of ") + DATA.cards.length + translate(" cards"));
   }
 
   function renderAll() {
@@ -1899,6 +1937,19 @@ _JS_UI = r"""
   }
 
   function bindControls() {
+    $("language").addEventListener("change", event => {
+      setLanguage(event.target.value);
+      try { localStorage.setItem(preference, language); } catch { /* session only */ }
+      renderBuildSelectors();
+      renderAll();
+    });
+    document.querySelector('[role="tablist"]').addEventListener("keydown", event => {
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+      event.preventDefault();
+      const hud = event.key === "Home" || (event.key !== "End" && event.target.id === "tab-builds");
+      setTab(hud ? "hud" : "builds");
+      $(hud ? "tab-hud" : "tab-builds").focus();
+    });
     $("tab-hud").addEventListener("click", () => setTab("hud"));
     $("tab-builds").addEventListener("click", () => setTab("builds"));
     $("btn-goto-builds").addEventListener("click", () => setTab("builds"));
@@ -1993,13 +2044,37 @@ def build_explorer_html(dataset: dict[str, Any]) -> str:
     default_build = dataset["builds"].get("bloodbane_crossbow") or next(iter(dataset["builds"].values()))
     default_weapon = default_build["weapon"]
 
+    counts = dict(cards_count=cards_count, builds_count=builds_count,
+                  runes_count=runes_count, titans_count=titans_count)
+    translations = {k.format(**counts): v.format(**counts)
+                    for k, v in _load_json(Path(__file__).parent / "data/explorer_de.json").items()}
+    # Restrict catalog translations to prose. Canonical card names, tags and
+    # machine-readable fields are also used as scoring inputs.
+    prose = set(dataset["outdatedTraps"])
+    for collection, fields in (
+        ("builds", ("weapon", "archetype", "notes")),
+        ("runes", ("effect", "early_warning", "unlock_requirement", "ui_category")),
+        ("specials", ("reason",)),
+        ("patchRules", ("note", "warning")),
+        ("cursePresets", ("name",)),
+    ):
+        for record in dataset[collection].values():
+            if isinstance(record, dict):
+                prose.update(record[field] for field in fields if field in record)
+    for titan in dataset["titans"].values():
+        prose.update(mat["label"] for mat in titan["arena_materials"])
+    prose.add(dataset["modeBenchmarks"].get("measurement_rule", ""))
+    catalog_de = {
+        key: text for key, text in _load_json(SOULSTONE_DIR / "data/de.json").items()
+        if key in prose
+    }
     return f"""<!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Offline-ready Patch 1.5d2 Build, Rune &amp; Titan Synergy Explorer for Soulstone Survivors (MIT).">
-<title>Soulstone Fokusleiste · Build-Explorer 1.5d2</title>
+<title>Soulstone Fokusleiste · Build Explorer 1.5d2</title>
 <style>
 {_CSS_BLOCK}
 </style>
@@ -2015,7 +2090,11 @@ def build_explorer_html(dataset: dict[str, Any]) -> str:
       </span>
     </div>
     <div class="top-actions">
-      <nav class="nav-switch" role="tablist" aria-label="Ansichten">
+      <select id="language" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="de" lang="de">Deutsch</option>
+      </select>
+      <nav class="nav-switch" role="tablist" aria-label="Views">
         <button id="tab-hud" class="nav-tab" type="button" role="tab" aria-selected="true" aria-controls="view-hud">
           <span>HUD</span>
           <span class="tab-bar" aria-hidden="true"></span>
@@ -2025,13 +2104,13 @@ def build_explorer_html(dataset: dict[str, Any]) -> str:
           <span class="tab-bar" aria-hidden="true"></span>
         </button>
       </nav>
-      <span class="meta-note">{cards_count} Karten · {builds_count} Builds</span>
+      <span class="meta-note">{cards_count} cards · {builds_count} builds</span>
     </div>
   </header>
   <div class="hairline" aria-hidden="true"></div>
 
   <main id="view-hud" role="tabpanel" aria-labelledby="tab-hud" style="display:flex;flex-direction:column;gap:18px">
-    <section class="prerun-rail" aria-label="Build und Ziel">
+    <section class="prerun-rail" aria-label="Build and target">
       <div class="rail-selects">
         <div class="picker-wrap">
           <div class="picker-row">
@@ -2045,7 +2124,7 @@ def build_explorer_html(dataset: dict[str, Any]) -> str:
             <svg class="chevron" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="#8A94A4" stroke-width="1.8" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
           </div>
           <div class="hairline" aria-hidden="true"></div>
-          <select id="hud-build-select" class="picker-overlay" aria-label="Build wählen"></select>
+          <select id="hud-build-select" class="picker-overlay" aria-label="Choose a build"></select>
         </div>
 
         <div class="picker-wrap">
@@ -2066,15 +2145,15 @@ def build_explorer_html(dataset: dict[str, Any]) -> str:
         <svg class="sigil-sm" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A94A4" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
         <svg class="sigil-sm" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E2A23B" stroke-width="1.7" aria-hidden="true"><polygon points="12,2 15,9 22,12 15,15 12,22 9,15 2,12 9,9"/></svg>
         <svg class="sigil-sm" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#39C48E" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="12" r="4.5"/><circle cx="16" cy="12" r="4.5"/></svg>
-        <span id="hud-rune-label">9/9 Runen</span>
+        <span id="hud-rune-label">9/9 rune points</span>
       </button>
     </section>
 
-    <section id="focus-grid" class="focus-grid" data-win="1" aria-label="Drei Karten in Bildschirmreihenfolge">
+    <section id="focus-grid" aria-live="polite" class="focus-grid" data-win="1" aria-label="Three cards in screen order">
       <article class="slot-card is-receded">
         <div>
           <div class="card-top">
-            <span class="slot-key">1 · Links</span>
+            <span class="slot-key">1 · Left</span>
             <svg class="emblem-side" width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
               <path d="M20 7l12 24H8z" stroke="#8A94A4" stroke-width="1.6"/>
               <circle cx="20" cy="23" r="3" stroke="#8A94A4" stroke-width="1.4"/>
@@ -2082,27 +2161,27 @@ def build_explorer_html(dataset: dict[str, Any]) -> str:
           </div>
           <div class="side-body">
             <h2 class="receded-title">Altar of Chaos</h2>
-            <div class="receded-stat">+18 % Chaos</div>
+            <div class="receded-stat">65 pts</div>
           </div>
         </div>
         <div class="side-foot">
           <div class="hairline" aria-hidden="true"></div>
-          <p class="receded-note">Nur 4 Slots</p>
+          <p class="receded-note">24 pts behind</p>
         </div>
       </article>
 
       <article class="slot-card is-winner">
         <div class="card-top">
           <div class="slot-key-group">
-            <span class="slot-key">2 · Mitte</span>
+            <span class="slot-key">2 · Center</span>
             <span class="glyph-ok" style="color:#E2A23B;font-size:15px">✓</span>
           </div>
-          <span class="winner-badge-text">Beste Wahl</span>
+          <span class="winner-badge-text">Best pick</span>
         </div>
         <div class="winner-main">
           <div class="winner-titles">
             <h1 class="winner-title">Multi Cast</h1>
-            <div class="winner-delta">16 % → 28 %</div>
+            <div class="winner-delta">89 pts</div>
           </div>
           <svg class="emblem-winner" width="68" height="68" viewBox="0 0 72 72" fill="none" aria-hidden="true">
             <polygon points="36,4 64,20 64,52 36,68 8,52 8,20" stroke="#E2A23B" stroke-width="2"/>
@@ -2114,12 +2193,12 @@ def build_explorer_html(dataset: dict[str, Any]) -> str:
           <div class="hairline" aria-hidden="true"></div>
           <div class="winner-reasons">
             <div class="reason-row">
-              <span class="reason-tag pro">Dafür</span>
-              <span class="reason-text">Stärkt alle sechs Angriffe sofort.</span>
+              <span class="reason-tag pro">Pro</span>
+              <span class="reason-text">Extra casts can benefit the whole bar.</span>
             </div>
             <div class="reason-row">
-              <span class="reason-tag con">Dagegen</span>
-              <span class="reason-text">Kein Schutz unter 35 % Leben.</span>
+              <span class="reason-tag con">Con</span>
+              <span class="reason-text">No direct boost to armor or health.</span>
             </div>
           </div>
         </div>
@@ -2128,7 +2207,7 @@ def build_explorer_html(dataset: dict[str, Any]) -> str:
       <article class="slot-card is-receded">
         <div>
           <div class="card-top">
-            <span class="slot-key">3 · Rechts</span>
+            <span class="slot-key">3 · Right</span>
             <svg class="emblem-side" width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
               <polygon points="20,6 32,13 32,27 20,34 8,27 8,13" stroke="#8A94A4" stroke-width="1.6"/>
               <path d="M13 13l14 14" stroke="#8A94A4" stroke-width="1.6"/>
@@ -2136,12 +2215,12 @@ def build_explorer_html(dataset: dict[str, Any]) -> str:
           </div>
           <div class="side-body">
             <h2 class="receded-title">Corrosive</h2>
-            <div class="receded-stat">Rüstungsbruch</div>
+            <div class="receded-stat">50 pts</div>
           </div>
         </div>
         <div class="side-foot">
           <div class="hairline" aria-hidden="true"></div>
-          <p class="receded-note">Wenig Sofortdruck</p>
+          <p class="receded-note">39 pts behind</p>
         </div>
       </article>
     </section>
@@ -2150,42 +2229,42 @@ def build_explorer_html(dataset: dict[str, Any]) -> str:
       <div class="hairline" aria-hidden="true"></div>
       <details class="auto-drawer">
         <summary>
-          <span>Karten &amp; Werte anpassen</span>
+          <span>Edit cards &amp; stats</span>
           <span>Optional</span>
         </summary>
         <div class="drawer-content">
           <datalist id="card-datalist"></datalist>
           <div class="field-row">
             <div class="field">
-              <label for="card-slot-0">Karte 1 (Links)</label>
+              <label for="card-slot-0">Card 1 (left)</label>
               <input id="card-slot-0" type="search" list="card-datalist">
             </div>
             <div class="field">
-              <label for="card-slot-1">Karte 2 (Mitte)</label>
+              <label for="card-slot-1">Card 2 (center)</label>
               <input id="card-slot-1" type="search" list="card-datalist">
             </div>
             <div class="field">
-              <label for="card-slot-2">Karte 3 (Rechts)</label>
+              <label for="card-slot-2">Card 3 (right)</label>
               <input id="card-slot-2" type="search" list="card-datalist">
             </div>
           </div>
           <div class="field-row">
             <div class="field">
-              <label for="hp-input">Aktuelle HP: <span id="hp-label">85 %</span></label>
+              <label for="hp-input">Current HP: <span id="hp-label">85 %</span></label>
               <input id="hp-input" type="range" min="10" max="100" step="5">
             </div>
             <div class="field">
-              <label for="crit-input">Kritchance (%)</label>
+              <label for="crit-input">Crit chance (%)</label>
               <input id="crit-input" type="number" min="0" max="300" step="5">
             </div>
             <div class="field">
-              <label for="debuff-input">Debuff-Typen (Executioner)</label>
+              <label for="debuff-input">Debuff types (Executioner)</label>
               <input id="debuff-input" type="number" min="0" max="20" step="1">
             </div>
           </div>
           <div style="display:flex;align-items:center;justify-content:flex-end;gap:16px">
-            <button type="button" class="text-btn" id="btn-preset-generalist">Generalist prüfen</button>
-            <button type="button" class="btn-primary" id="btn-preset-reset">Preset zurücksetzen</button>
+            <button type="button" class="text-btn" id="btn-preset-generalist">Check Generalist</button>
+            <button type="button" class="btn-primary" id="btn-preset-reset">Reset preset</button>
           </div>
         </div>
       </details>
@@ -2195,40 +2274,40 @@ def build_explorer_html(dataset: dict[str, Any]) -> str:
   <section id="view-builds" class="explorer-view" hidden role="tabpanel" aria-labelledby="tab-builds">
     <div class="exp-top">
       <div>
-        <h1>Build-Explorer · 1.5d2</h1>
-        <p>{builds_count} Builds, {runes_count} Runen, {titans_count} Titanen und {cards_count} Karten lokal.</p>
+        <h1>Build Explorer · 1.5d2</h1>
+        <p>{builds_count} builds, {runes_count} runes, {titans_count} Titans and {cards_count} cards available offline.</p>
       </div>
       <div class="field" style="min-width:260px">
-        <label for="build-select">Referenz-Build</label>
+        <label for="build-select">Reference build</label>
         <select id="build-select"></select>
       </div>
     </div>
 
     <div class="exp-grid">
       <div class="exp-panel">
-        <h2>6-Slot-Leiste &amp; Synergie-Matrix</h2>
+        <h2>Six-slot bar &amp; synergy matrix</h2>
         <div class="build-banner">
           <span class="emblem-box" id="build-emblem"></span>
           <div>
             <h3 id="build-title">Build</h3>
-            <p id="build-notes">Hinweise</p>
+            <p id="build-notes">Notes</p>
           </div>
         </div>
-        <table class="slot-table" aria-label="Aktive 6-Slot-Leiste">
-          <thead><tr><th>#</th><th>Aktiver Skill</th><th>Skilltypen</th></tr></thead>
+        <table class="slot-table" aria-label="Active six-slot bar">
+          <thead><tr><th>#</th><th>Active skill</th><th>Skill types</th></tr></thead>
           <tbody id="slot-body"></tbody>
         </table>
         <div class="metric-line">
-          <div><div class="metric-k">Skilltypen</div><div class="metric-v" id="m-distinct">0</div><div class="metric-sub" id="m-distinct-sub"></div></div>
+          <div><div class="metric-k">Skill types</div><div class="metric-v" id="m-distinct">0</div><div class="metric-sub" id="m-distinct-sub"></div></div>
           <div><div class="metric-k">Synchrony</div><div class="metric-v is-accent" id="m-sync">+0.0 %</div><div class="metric-sub" id="m-sync-sub"></div></div>
           <div><div class="metric-k">Executioner</div><div class="metric-v" id="m-exec">+0.0 %</div><div class="metric-sub" id="m-exec-sub"></div></div>
-          <div><div class="metric-k">Runenpunkte</div><div class="metric-v" id="m-points">0/9</div><div class="metric-sub" id="m-points-sub"></div></div>
+          <div><div class="metric-k">Rune points</div><div class="metric-v" id="m-points">0/9</div><div class="metric-sub" id="m-points-sub"></div></div>
         </div>
         <div class="tag-matrix" id="tag-matrix"></div>
       </div>
 
       <div class="exp-panel">
-        <h2>Runen-Validator (9 Punkte)</h2>
+        <h2>Rune validation (9 points)</h2>
         <ul class="verdict-list" id="rune-verdicts" aria-live="polite"></ul>
         <div class="rune-list" id="rune-list"></div>
       </div>
@@ -2236,24 +2315,24 @@ def build_explorer_html(dataset: dict[str, Any]) -> str:
 
     <div class="exp-grid">
       <div class="exp-panel">
-        <h2>Titan-Hunt-Arenen</h2>
+        <h2>Titan Hunt arenas</h2>
         <div class="field">
-          <label for="material-input">Zielmaterial filtern</label>
-          <input id="material-input" type="search" placeholder="z. B. vial_of_titan_blood">
+          <label for="material-input">Filter by target material</label>
+          <input id="material-input" type="search" placeholder="e.g. vial_of_titan_blood">
         </div>
         <p id="portal-note" style="margin:0;color:var(--muted);font-size:13px"></p>
         <div id="titan-list"></div>
       </div>
 
       <div class="exp-panel">
-        <h2>Fluch 36 vs. 44 Break-Even</h2>
+        <h2>Curse 36 vs. 44 break-even</h2>
         <div class="field-row" style="grid-template-columns:repeat(2,minmax(0,1fr))">
           <div class="field">
-            <label for="curse-cur">Aktuell ohne VII (+%)</label>
+            <label for="curse-cur">Current without VII (+%)</label>
             <input id="curse-cur" type="number" min="0" max="2000" step="10">
           </div>
           <div class="field">
-            <label for="curse-tgt">Ziel 4/4/5/5/6/6/6 (+%)</label>
+            <label for="curse-tgt">Target 4/4/5/5/6/6/6 (+%)</label>
             <input id="curse-tgt" type="number" min="0" max="2000" step="10">
           </div>
         </div>
@@ -2263,13 +2342,13 @@ def build_explorer_html(dataset: dict[str, Any]) -> str:
 
     <div class="exp-panel">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
-        <h2>Kartenkatalog ({cards_count} Karten)</h2>
-        <input id="catalog-search" type="search" aria-label="Katalog filtern" placeholder="Karte oder Tag filtern …" style="background:var(--paper);border:1px solid var(--border);border-radius:4px;padding:7px 10px;color:var(--ink);font-size:14px;min-width:220px">
+        <h2>Card catalog ({cards_count} cards)</h2>
+        <input id="catalog-search" type="search" aria-label="Filter catalog" placeholder="Filter by card or tag …" style="background:var(--paper);border:1px solid var(--border);border-radius:4px;padding:7px 10px;color:var(--ink);font-size:14px;min-width:220px">
       </div>
       <p id="catalog-count" style="margin:0;color:var(--muted);font-size:13px"></p>
       <div class="table-scroll">
         <table class="exp-table">
-          <thead><tr><th>Karte</th><th>Typ</th><th>Skilltypen</th></tr></thead>
+          <thead><tr><th>Card</th><th>Type</th><th>Skill types</th></tr></thead>
           <tbody id="catalog-tbody"></tbody>
         </table>
       </div>
@@ -2278,11 +2357,13 @@ def build_explorer_html(dataset: dict[str, Any]) -> str:
 
   <div class="hairline" aria-hidden="true"></div>
   <footer class="footer-line">
-    <span>Inoffizielles MIT-Werkzeug · Keine Verbindung zu Game Smithing Ltd.</span>
-    <span>Lokal &amp; ohne Tracking</span>
+    <span>Unofficial MIT tool · Unaffiliated with Game Smithing Ltd.</span>
+    <span>Local &amp; tracking-free</span>
   </footer>
 </div>
 
+<script id="ss-de" type="application/json">{_safe_json_for_script(translations)}</script>
+<script id="ss-catalog-de" type="application/json">{_safe_json_for_script(catalog_de)}</script>
 <script id="ss-dataset" type="application/json">{payload}</script>
 <script>
 {_JS_ENGINE}

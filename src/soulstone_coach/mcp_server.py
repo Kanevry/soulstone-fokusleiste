@@ -6,6 +6,7 @@ and recommend_titan. Zero input injection, zero network, zero writes.
 """
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 import sys
@@ -15,6 +16,7 @@ PKG_DIR = Path(__file__).resolve().parent
 if str(PKG_DIR) not in sys.path:
     sys.path.insert(0, str(PKG_DIR))
 
+from coach_language import configure, public_fields  # noqa: E402
 import progression_advisor  # noqa: E402
 import run_strategy  # noqa: E402
 import titan_hunt  # noqa: E402
@@ -48,7 +50,7 @@ TOOLS: tuple[dict[str, Any], ...] = (
     },
     {
         "name": "explain_pros_cons",
-        "description": "Return structured pros and cons (Dafuer / Dagegen) for offered cards.",
+        "description": "Return structured pros and cons for offered cards.",
         "annotations": READ_ONLY_ANNOTATIONS,
         "inputSchema": {
             "type": "object",
@@ -214,12 +216,10 @@ class CleanRoomMcpServer:
         if name == "recommend_titan":
             return titan_hunt.recommend_titan(
                 list(args.get("offered_titans") or ()),
-                build_id=str(args.get("build_id") or "sentinel_siege_recurve"),
-                hp_percent=float(args.get("hp_percent", 100.0)),
-                goal=str(args.get("goal") or "farm_prestige_stones"),
+                build_profile=str(args.get("build_id") or "sentinel_siege_recurve"),
+                hp_pct=float(args.get("hp_percent", 100.0)),
                 target_materials=list(args.get("target_materials") or ()),
-                catalog=self.titan_catalog,
-            )
+            ).to_dict()
 
         raise KeyError(f"Unknown tool: {name}")
 
@@ -274,7 +274,7 @@ class CleanRoomMcpServer:
             tname = str(params.get("name") or "")
             targs = params.get("arguments") or {}
             try:
-                out = self._call_tool(tname, targs)
+                out = public_fields(self._call_tool(tname, targs))
                 return {
                     "jsonrpc": "2.0",
                     "id": req_id,
@@ -297,6 +297,9 @@ class CleanRoomMcpServer:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--language", choices=("en", "de"), default="en")
+    configure(parser.parse_args().language)
     server = CleanRoomMcpServer()
     for line in sys.stdin:
         raw = line.strip()

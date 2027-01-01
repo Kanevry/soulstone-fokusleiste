@@ -1,68 +1,68 @@
 id,name,alias,kind,target,tags,weight,effect,source
-explosive_arrows,Explosive Arrows,Explosive Arrows,active,bar,bomb,0,Aktiver Skill,clean_room_1.5d2
-cluster_bomb,Cluster Bomb,Cluster Bomb,active,bar,bomb,0,Aktiver Skill,clean_room_1.5d2
-ricochet_shot,Ricochet Shot,Ricochet Shot,active,bar,projectile,0,Aktiver Skill,clean_room_1.5d2
-frag_shot,Frag Shot,Frag Shot,active,bar,projectile,0,Aktiver Skill,clean_room_1.5d2
-bladed_chakram,Bladed Chakram,Bladed Chakram,active,bar,projectile,0,Aktiver Skill,clean_room_1.5d2
-split_shot,Split Shot,Split Shot,active,bar,projectile,0,Aktiver Skill,clean_room_1.5d2
-sniper_shot,Sniper Shot,Sniper Shot,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-arcane_explosion,Arcane Explosion,Arcane Explosion,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-demolish,Demolish,Demolish,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-fire_wall,Fire Wall,Fire Wall,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-shockwave_totem,Shockwave Totem,Shockwave Totem,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-arctic_shot,Arctic Shot,Arctic Shot,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-blizzard,Blizzard,Blizzard,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-frost_bolt,Frost Bolt,Frost Bolt,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-frozen_salvo,Frozen Salvo,Frozen Salvo,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-noxious_shot,Noxious Shot,Noxious Shot,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-obscure_arrow,Obscure Arrow,Obscure Arrow,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-pestilence,Pestilence,Pestilence,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-poison_bolt,Poison Bolt,Poison Bolt,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-poison_cloud,Poison Cloud,Poison Cloud,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-rain_of_arrows,Rain of Arrows,Rain of Arrows,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-shoot,Shoot,Shoot,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-spread_shot,Spread Shot,Spread Shot,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-venomous_volley,Venomous Volley,Venomous Volley,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-void,Void,Void,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-void_trap,Void Trap,Void Trap,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-chromatic_bolt,Chromatic Bolt,Chromatic Bolt,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-subdue,Subdue,Subdue,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-storm_of_arrows,Storm of Arrows,Storm of Arrows,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-shadow_orb,Shadow Orb,Shadow Orb,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-bladestorm,Bladestorm,Bladestorm,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-chaos_totem,Chaos Totem,Chaos Totem,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-call_lightning,Call Lightning,Call Lightning,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-chaos_bolt,Chaos Bolt,Chaos Bolt,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-rupture,Rupture,Rupture,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-death_vortex,Death Vortex,Death Vortex,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-chaotic_missile,Chaotic Missile,Chaotic Missile,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-shadow_nova,Shadow Nova,Shadow Nova,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-lightning_bolt,Lightning Bolt,Lightning Bolt,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-sinister_strike,Sinister Strike,Sinister Strike,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-skeletal_archers,Skeletal Archers,Skeletal Archers,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-putrid_hounds,Putrid Hounds,Putrid Hounds,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-flamethrower,Flamethrower,Flamethrower,active,bar,active,0,Aktiver Skill,clean_room_1.5d2
-smoke_bomb,Smoke Bomb,Smokebomb,active,bar,shadow bomb lasting frontal physical,0,Disoriented +20% Kritschaden · Ambush im Bereich · 6 s · CD 6 s,clean_room_1.5d2
-lethality,Lethality,Lethality,passive,global,crit,81,Mehr kritische Treffer mit allen Angriffen,clean_room_1.5d2
-critical_chance,Critical Chance,Critical Chance,passive,global,crit,81,Mehr kritische Treffer,clean_room_1.5d2
-multi_cast,Multi Cast,Multicast,passive,either,passive,79,Zusätzliche Treffer ohne längere Wartezeit,clean_room_1.5d2
-magnetic,Magnetic,Magnetic,passive,global,passive,76,Mehr Erfahrung bringt früher neue Stufen,clean_room_1.5d2
-attack_speed,Attack Speed,Attack Speed,passive,skills,passive,68,Häufigere Treffer mit dem Zielskill,clean_room_1.5d2
-relentless,Relentless,Relentless,passive,global,passive,71,Kürzere Pausen zwischen Angriffen,clean_room_1.5d2
-cast_frequency,Cast Frequency,Cast Frequency,passive,global,passive,71,Häufiger angreifen,clean_room_1.5d2
-critical_damage,Critical Damage,Critical Damage,passive,global,crit,60,Stärkere kritische Treffer,clean_room_1.5d2
-merciless,Merciless,Merciless,passive,global,crit,60,Stärkere kritische Treffer,clean_room_1.5d2
-damage_increase,Damage Increase,Damage Increase,passive,skills,passive,57,Mehr Schaden mit dem Zielskill,clean_room_1.5d2
-infused_gunpowder,Infused Gunpowder,Infused Gunpowder,passive,skills,passive,58,Stärkt Angriffe ohne Bomben,clean_room_1.5d2
-reinforced_projectiles,Reinforced Projectiles,Reinforced Projectiles,passive,skills,passive,52,Stärkt Angriffe ohne Projektiltyp,clean_room_1.5d2
-powerful_strikes,Powerful Strikes,Powerful Strikes,passive,global,passive,49,Mehr Schaden für alle Angriffe,clean_room_1.5d2
-area_of_effect,Area of Effect,Area of Effect,passive,skills,passive,53,Größere Trefferfläche mit dem Zielskill,clean_room_1.5d2
-agile,Agile,Agile,passive,global,mobility,45,Mehr Tempo zum Ausweichen,clean_room_1.5d2
-expansive,Expansive,Expansive,passive,global,passive,54,Größere Projektile treffen mehr Gegner,clean_room_1.5d2
-leviathan,Leviathan,Leviathan,passive,global,mobility,31,Mehr Schaden kostet Bewegungstempo,clean_room_1.5d2
-behemoth,Behemoth,Behemoth,passive,global,passive,32,Mehr maximale Lebenspunkte,clean_room_1.5d2
-resilient,Resilient,Resilient,passive,global,passive,34,Mehr Schutz bei Treffern,clean_room_1.5d2
-indomitable,Indomitable,Indomitable,passive,global,passive,28,Blocken schützt bei einzelnen Treffern,clean_room_1.5d2
-bloodshed,Bloodshed,Bloodshed,passive,global,passive,25,Blutung ist hier zweitrangig,clean_room_1.5d2
-nature_s_guardian,Nature's Guardian,Nature's Guardian,passive,global,passive,15,Schneller zähmen hilft dem Bogen wenig,clean_room_1.5d2
-skill_chain,Skill Chain,Skillchain,passive,direction,passive,70,Auslöser aktiviert den Zielskill,clean_room_1.5d2
+explosive_arrows,Explosive Arrows,Explosive Arrows,active,bar,bomb,0,Active skill,clean_room_1.5d2
+cluster_bomb,Cluster Bomb,Cluster Bomb,active,bar,bomb,0,Active skill,clean_room_1.5d2
+ricochet_shot,Ricochet Shot,Ricochet Shot,active,bar,projectile,0,Active skill,clean_room_1.5d2
+frag_shot,Frag Shot,Frag Shot,active,bar,projectile,0,Active skill,clean_room_1.5d2
+bladed_chakram,Bladed Chakram,Bladed Chakram,active,bar,projectile,0,Active skill,clean_room_1.5d2
+split_shot,Split Shot,Split Shot,active,bar,projectile,0,Active skill,clean_room_1.5d2
+sniper_shot,Sniper Shot,Sniper Shot,active,bar,active,0,Active skill,clean_room_1.5d2
+arcane_explosion,Arcane Explosion,Arcane Explosion,active,bar,active,0,Active skill,clean_room_1.5d2
+demolish,Demolish,Demolish,active,bar,active,0,Active skill,clean_room_1.5d2
+fire_wall,Fire Wall,Fire Wall,active,bar,active,0,Active skill,clean_room_1.5d2
+shockwave_totem,Shockwave Totem,Shockwave Totem,active,bar,active,0,Active skill,clean_room_1.5d2
+arctic_shot,Arctic Shot,Arctic Shot,active,bar,active,0,Active skill,clean_room_1.5d2
+blizzard,Blizzard,Blizzard,active,bar,active,0,Active skill,clean_room_1.5d2
+frost_bolt,Frost Bolt,Frost Bolt,active,bar,active,0,Active skill,clean_room_1.5d2
+frozen_salvo,Frozen Salvo,Frozen Salvo,active,bar,active,0,Active skill,clean_room_1.5d2
+noxious_shot,Noxious Shot,Noxious Shot,active,bar,active,0,Active skill,clean_room_1.5d2
+obscure_arrow,Obscure Arrow,Obscure Arrow,active,bar,active,0,Active skill,clean_room_1.5d2
+pestilence,Pestilence,Pestilence,active,bar,active,0,Active skill,clean_room_1.5d2
+poison_bolt,Poison Bolt,Poison Bolt,active,bar,active,0,Active skill,clean_room_1.5d2
+poison_cloud,Poison Cloud,Poison Cloud,active,bar,active,0,Active skill,clean_room_1.5d2
+rain_of_arrows,Rain of Arrows,Rain of Arrows,active,bar,active,0,Active skill,clean_room_1.5d2
+shoot,Shoot,Shoot,active,bar,active,0,Active skill,clean_room_1.5d2
+spread_shot,Spread Shot,Spread Shot,active,bar,active,0,Active skill,clean_room_1.5d2
+venomous_volley,Venomous Volley,Venomous Volley,active,bar,active,0,Active skill,clean_room_1.5d2
+void,Void,Void,active,bar,active,0,Active skill,clean_room_1.5d2
+void_trap,Void Trap,Void Trap,active,bar,active,0,Active skill,clean_room_1.5d2
+chromatic_bolt,Chromatic Bolt,Chromatic Bolt,active,bar,active,0,Active skill,clean_room_1.5d2
+subdue,Subdue,Subdue,active,bar,active,0,Active skill,clean_room_1.5d2
+storm_of_arrows,Storm of Arrows,Storm of Arrows,active,bar,active,0,Active skill,clean_room_1.5d2
+shadow_orb,Shadow Orb,Shadow Orb,active,bar,active,0,Active skill,clean_room_1.5d2
+bladestorm,Bladestorm,Bladestorm,active,bar,active,0,Active skill,clean_room_1.5d2
+chaos_totem,Chaos Totem,Chaos Totem,active,bar,active,0,Active skill,clean_room_1.5d2
+call_lightning,Call Lightning,Call Lightning,active,bar,active,0,Active skill,clean_room_1.5d2
+chaos_bolt,Chaos Bolt,Chaos Bolt,active,bar,active,0,Active skill,clean_room_1.5d2
+rupture,Rupture,Rupture,active,bar,active,0,Active skill,clean_room_1.5d2
+death_vortex,Death Vortex,Death Vortex,active,bar,active,0,Active skill,clean_room_1.5d2
+chaotic_missile,Chaotic Missile,Chaotic Missile,active,bar,active,0,Active skill,clean_room_1.5d2
+shadow_nova,Shadow Nova,Shadow Nova,active,bar,active,0,Active skill,clean_room_1.5d2
+lightning_bolt,Lightning Bolt,Lightning Bolt,active,bar,active,0,Active skill,clean_room_1.5d2
+sinister_strike,Sinister Strike,Sinister Strike,active,bar,active,0,Active skill,clean_room_1.5d2
+skeletal_archers,Skeletal Archers,Skeletal Archers,active,bar,active,0,Active skill,clean_room_1.5d2
+putrid_hounds,Putrid Hounds,Putrid Hounds,active,bar,active,0,Active skill,clean_room_1.5d2
+flamethrower,Flamethrower,Flamethrower,active,bar,active,0,Active skill,clean_room_1.5d2
+smoke_bomb,Smoke Bomb,Smokebomb,active,bar,shadow bomb lasting frontal physical,0,Disoriented +20% critical damage · Ambush in area · 6 s · CD 6 s,clean_room_1.5d2
+lethality,Lethality,Lethality,passive,global,crit,81,More critical hits with all attacks,clean_room_1.5d2
+critical_chance,Critical Chance,Critical Chance,passive,global,crit,81,More critical hits,clean_room_1.5d2
+multi_cast,Multi Cast,Multicast,passive,either,passive,79,Extra hits without extra wait time,clean_room_1.5d2
+magnetic,Magnetic,Magnetic,passive,global,passive,76,More experience for faster leveling,clean_room_1.5d2
+attack_speed,Attack Speed,Attack Speed,passive,skills,passive,68,More frequent hits with the target skill,clean_room_1.5d2
+relentless,Relentless,Relentless,passive,global,passive,71,Shorter gaps between attacks,clean_room_1.5d2
+cast_frequency,Cast Frequency,Cast Frequency,passive,global,passive,71,Attack more often,clean_room_1.5d2
+critical_damage,Critical Damage,Critical Damage,passive,global,crit,60,Stronger critical hits,clean_room_1.5d2
+merciless,Merciless,Merciless,passive,global,crit,60,Stronger critical hits,clean_room_1.5d2
+damage_increase,Damage Increase,Damage Increase,passive,skills,passive,57,More damage with the target skill,clean_room_1.5d2
+infused_gunpowder,Infused Gunpowder,Infused Gunpowder,passive,skills,passive,58,Boosts non-Bomb attacks,clean_room_1.5d2
+reinforced_projectiles,Reinforced Projectiles,Reinforced Projectiles,passive,skills,passive,52,Boosts non-Projectile attacks,clean_room_1.5d2
+powerful_strikes,Powerful Strikes,Powerful Strikes,passive,global,passive,49,More damage for all attacks,clean_room_1.5d2
+area_of_effect,Area of Effect,Area of Effect,passive,skills,passive,53,Larger hit area for the target skill,clean_room_1.5d2
+agile,Agile,Agile,passive,global,mobility,45,More speed for dodging,clean_room_1.5d2
+expansive,Expansive,Expansive,passive,global,passive,54,Larger projectiles hit more enemies,clean_room_1.5d2
+leviathan,Leviathan,Leviathan,passive,global,mobility,31,Trade movement speed for damage,clean_room_1.5d2
+behemoth,Behemoth,Behemoth,passive,global,passive,32,More maximum HP,clean_room_1.5d2
+resilient,Resilient,Resilient,passive,global,passive,34,Better protection when hit,clean_room_1.5d2
+indomitable,Indomitable,Indomitable,passive,global,passive,28,Block protects against individual hits,clean_room_1.5d2
+bloodshed,Bloodshed,Bloodshed,passive,global,passive,25,Bleed is secondary here,clean_room_1.5d2
+nature_s_guardian,Nature's Guardian,Nature's Guardian,passive,global,passive,15,Faster taming offers little for this bow,clean_room_1.5d2
+skill_chain,Skill Chain,Skillchain,passive,direction,passive,70,Source triggers the target skill,clean_room_1.5d2

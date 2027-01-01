@@ -10,6 +10,8 @@ Designed for microsecond latency (< 100 us p50) with zero disk/SQLite I/O on the
 """
 from __future__ import annotations
 
+from coach_language import message
+
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Iterator
@@ -365,8 +367,10 @@ class RunStrategyEngine:
                         penalty = 6.0 * min(3, cycle_num - 1)
                         score -= penalty
                         reason = (
-                            f"Kathedrale Zyklus {cycle_num}: Touch of Wrath (-20 Rüstung) "
-                            "skaliert gegen hohen Zyklusschaden sehr riskant."
+                            message(
+                                "Cathedral cycle {}: Touch of Wrath (-20 armor) is risky against high cycle damage.",
+                                cycle_num,
+                            )
                         )
                     elif cname == "Touch of Evil" and cycle_num >= 2 and hp_state == "healthy":
                         score += 2.0
@@ -392,7 +396,7 @@ class RunStrategyEngine:
 
                 if is_banished:
                     score = -100.0
-                    reason = f"{cname} ist bereits gebannt und wird übersprungen."
+                    reason = message("{} is already banished and will be skipped.", cname)
 
                 score = round(score, 2)
 
@@ -405,22 +409,27 @@ class RunStrategyEngine:
                 or base_name in bidx["avoid"]
             )
 
-            # Build concise German learning hint for every offered card
+            # Build concise learning hint for every offered card
             if is_banished:
-                tip = f"{cname}: Bereits gebannt – ignorieren."
+                tip = message("{} is already banished. Ignore it.", cname)
             elif kind == "unknown" or score is None:
-                tip = f"{cname}: Erkennung oder Richtung unklar – nicht blind wählen."
+                tip = message("{} has uncertain recognition or direction. Check manually.", cname)
             elif kind == "special":
                 tip = f"{cname}: {reason}"
             elif kind == "active":
                 if base_name in bidx["starter"] or base_name in bidx["core_rank"]:
-                    tip = f"{cname} ({', '.join(archetypes[:2])}): Kern-Skill für {build['weapon']}."
+                    tip = message("{} ({}) is a core skill for {}.", cname, ', '.join(archetypes[:2]), build['weapon'])
                 elif off_build:
-                    tip = f"{cname} ({', '.join(archetypes[:2])}): Off-Build-Füllskill für {build['weapon']} – meiden/bannen."
+                    tip = message(
+                        "{} ({}) is filler for {}. Avoid or banish.",
+                        cname,
+                        ', '.join(archetypes[:2]),
+                        build['weapon'],
+                    )
                 else:
                     tip = f"{cname} ({', '.join(archetypes[:2])}): {reason}"
             else:
-                tip = f"{cname} ({', '.join(archetypes[:2]) or 'Passiv'}): {reason}"
+                tip = f"{cname} ({', '.join(archetypes[:2]) or message('Passive')}): {reason}"
 
             scope = cs.get("scope_type", "").title()
             hit_count = len(set(cs.get("affected_skills", ())).intersection(owned_canonical))
@@ -432,7 +441,7 @@ class RunStrategyEngine:
             if rule and rule["id"] == "touch_evil" and hp_state != "healthy":
                 rule = None
             if scope and hit_count:
-                reason = f"{scope} erreicht {hit_count} bekannte Skills." if hit_count != 1 else f"{scope} erreicht einen bekannten Skill."
+                reason = message("{} affects {} known skills.", scope, hit_count) if hit_count != 1 else message("{} affects one known skill.", scope)
             card_tips.append(tip)
             alternatives.append({
                 "index": idx,
@@ -473,7 +482,7 @@ class RunStrategyEngine:
                 first, other = nuisance_candidates[:2]
                 if first["is_avoid"] == other["is_avoid"] and first["score"] == other["score"]:
                     action, card_index, confidence = "abstain", -1, 0.0
-                    reason_de = "Mehrere gleich bewertete Störkarten – kein eindeutiges F-Ziel."
+                    reason_de = message("Several unwanted cards tied. No clear F target.")
             checks = set(facts)
             if action == "reroll" and rerolls_left > 0 and all(
                     a["score"] is not None and a["score"] < (OFF_BUILD_MIN_SCORE
@@ -490,7 +499,7 @@ class RunStrategyEngine:
             applied = strategy_rules.match(rules, action, phase.value, goal, checks)
             if action == "pick" and alternatives[card_index]["priority"] == "avoid":
                 action, card_index, confidence = "abstain", -1, 0.0
-                reason_de = "Wenig Leben · Rüstungsverlust vermeiden."
+                reason_de = message("Low health · avoid armor loss.")
             if action == "pick":
                 budgets["rule_id"] = alternatives[card_index]["rule_id"]
             elif applied:
@@ -519,7 +528,7 @@ class RunStrategyEngine:
                 -1,
                 0.20,
                 0.0,
-                warnings[0] if warnings else "Keine sicher bewertbare Karte erkannt – manuell prüfen.",
+                warnings[0] if warnings else message("No reliable card score. Review manually."),
             )
 
         ranked = sorted(valid_alts, key=lambda a: (-a["score"],
@@ -549,7 +558,7 @@ class RunStrategyEngine:
                     -1,
                     0.96,
                     0.0,
-                    "Alle 6 Skillplätze belegt – mit T direkt zu Passiven wechseln und Würfe sparen.",
+                    message("All six slots are full. Press T for passives to save rerolls."),
                 )
             if rerolls_left > 0:
                 return make_decision(
@@ -557,7 +566,7 @@ class RunStrategyEngine:
                     -1,
                     0.88,
                     0.0,
-                    f"Leiste 6/6 voll und nur aktive Skills angeboten – Reroll ({rerolls_left} frei) statt blindem Tausch.",
+                    message("Full bar (6/6) with only active offers. Reroll ({} left) to avoid a risky swap.", rerolls_left),
                 )
             if banishes_left > 0 and nuisance_candidates:
                 target = nuisance_candidates[0]
@@ -566,14 +575,14 @@ class RunStrategyEngine:
                     target["index"],
                     0.84,
                     target["score"],
-                    f"Leiste 6/6 voll ohne Reroll: Störkarte {target['name']} bannen ({banishes_left} frei).",
+                    message("Full bar (6/6) without rerolls. Banish {} ({} left).", target['name'], banishes_left),
                 )
             return make_decision(
                 "abstain",
                 -1,
                 0.55,
                 0.0,
-                "Alle 6 Skillplätze belegt und kein Wechsel/Reroll frei – keinen Skill blind tauschen.",
+                message("All six slots are full with no switch or reroll available. Review before swapping."),
             )
 
         # ------------------------------------------------------------------
@@ -604,8 +613,13 @@ class RunStrategyEngine:
                     0.90,
                     target["score"],
                     (
-                        f"Off-Build-Schutz ({build['weapon']}): Hochfrequente Störkarte {target['name']} "
-                        f"bannen ({banishes_left} frei) statt {off_names} blind zu wählen."
+                        message(
+                            "For {}, banish frequent unwanted card {} ({} left) and skip {}.",
+                            build['weapon'],
+                            target['name'],
+                            banishes_left,
+                            off_names,
+                        )
                     ),
                 )
             if rerolls_left > 0:
@@ -615,8 +629,12 @@ class RunStrategyEngine:
                     0.92,
                     best["score"],
                     (
-                        f"Off-Build-Schutz ({build['weapon']}): Nur Füllskills ({off_names}) im EARLY_FILL – "
-                        f"Reroll nutzen ({rerolls_left} frei) statt freien Platz zu verschenken."
+                        message(
+                            "For {}, only fillers ({}) in EARLY_FILL. Reroll ({} left) to save the slot.",
+                            build['weapon'],
+                            off_names,
+                            rerolls_left,
+                        )
                     ),
                 )
             if can_switch_passive:
@@ -626,13 +644,16 @@ class RunStrategyEngine:
                     0.85,
                     best["score"],
                     (
-                        f"Off-Build-Schutz ({build['weapon']}): Kein Reroll frei – mit T auf Passive wechseln "
-                        f"statt {off_names} zu nehmen."
+                        message(
+                            "For {}, no rerolls remain. Press T to switch to passives and skip {}.",
+                            build['weapon'],
+                            off_names,
+                        )
                     ),
                 )
             if second and best["score"] == second["score"]:
                 return make_decision("abstain", -1, 0.0, best["score"],
-                                     "Gleichstand – kein eindeutiger Ersatzskill.")
+                                     message("Tie. No clear replacement skill."))
             # No reroll, no banish, no passive switch: pick ONLY a genuine on-synergy non-avoid fallback
             if (
                 not best["is_avoid"]
@@ -645,8 +666,11 @@ class RunStrategyEngine:
                     0.66,
                     best["score"],
                     (
-                        f"Kein Reroll/Banish frei: Beste verbleibende Synergie-Option {best['name']} "
-                        f"(Score {best['score']:.0f}) statt Off-Build-Füllskill."
+                        message(
+                            "No rerolls or banishes left. Best remaining synergy is {} (score {}).",
+                            best['name'],
+                            f"{best['score']:.0f}",
+                        )
                     ),
                 )
             # Also allow genuine positive synergy non-avoid card even if slightly below 45
@@ -661,8 +685,11 @@ class RunStrategyEngine:
                     0.62,
                     best["score"],
                     (
-                        f"Kein Reroll/Banish frei: {best['name']} bringt zumindest Tag-/Archetyp-Synergie "
-                        f"(Synergie {best['synergy_score']:.0f}) statt blinder Notfall-Liste."
+                        message(
+                            "No rerolls or banishes left. {} provides some tag/archetype synergy (score {}).",
+                            best['name'],
+                            f"{best['synergy_score']:.0f}",
+                        )
                     ),
                 )
             return make_decision(
@@ -671,8 +698,11 @@ class RunStrategyEngine:
                 0.70,
                 best["score"],
                 (
-                    f"Off-Build-Schutz ({build['weapon']}): Nur schwache Füllskills ({off_names}) ohne "
-                    "Reroll/Banish/T – freien Platz nicht blind belegen."
+                    message(
+                        "For {}, only weak fillers ({}) remain with no reroll, banish or T. Keep the slot open.",
+                        build['weapon'],
+                        off_names,
+                    )
                 ),
             )
 
@@ -688,8 +718,7 @@ class RunStrategyEngine:
                     0.86,
                     target["score"],
                     (
-                        f"Schwaches Passiv-Angebot: Störkarte {target['name']} aus dem Pool bannen "
-                        f"({banishes_left} frei)."
+                        message("Weak passive offer. Banish {} from the pool ({} left).", target['name'], banishes_left)
                     ),
                 )
             if rerolls_left > 0:
@@ -698,7 +727,11 @@ class RunStrategyEngine:
                     -1,
                     0.84,
                     best["score"],
-                    f"Nur schwache Passive angeboten (max. {best['score']:.0f}) – Reroll ({rerolls_left} frei) für Multiplikatoren.",
+                    message(
+                        "Only weak passives offered (max {}). Reroll ({} left) for multipliers.",
+                        f"{best['score']:.0f}",
+                        rerolls_left,
+                    ),
                 )
             if best["score"] <= 0.0:
                 return make_decision(
@@ -706,7 +739,7 @@ class RunStrategyEngine:
                     -1,
                     0.72,
                     best["score"],
-                    f"Alle angebotenen Passive sind riskant (beste Karte {best['name']} = {best['score']:.0f}) – Enthaltung.",
+                    message("All passives are risky (best card {} = {}). Abstain.", best['name'], f"{best['score']:.0f}"),
                 )
 
         # ------------------------------------------------------------------
@@ -730,8 +763,13 @@ class RunStrategyEngine:
                     0.89,
                     second["score"],
                     (
-                        f"LOW_HP_SURVIVAL ({hp_pct:.0f} % HP): Erst {second['name']} sperren (Lock, {locks_left} frei), "
-                        f"dann sofort {best['name']} zur Rettung wählen."
+                        message(
+                            "LOW_HP_SURVIVAL ({}% HP). Lock {} ({} left), then immediately pick {} for survival.",
+                            f'{hp_pct:.0f}',
+                            second['name'],
+                            locks_left,
+                            best['name'],
+                        )
                     ),
                 )
 
@@ -749,8 +787,12 @@ class RunStrategyEngine:
                     0.91,
                     second["score"],
                     (
-                        f"Doppelter Kern-Treffer im EARLY_FILL: {second['name']} sperren (Lock, {locks_left} frei), "
-                        f"danach {best['name']} nehmen – beide Kern-Skills gesichert."
+                        message(
+                            "Two core skills in EARLY_FILL. Lock {} ({} left), then take {} to secure both.",
+                            second['name'],
+                            locks_left,
+                            best['name'],
+                        )
                     ),
                 )
 
@@ -771,8 +813,14 @@ class RunStrategyEngine:
                     0.87,
                     second["score"],
                     (
-                        f"Zwei Top-Multiplikatoren ({best['name']} & {second['name']}): "
-                        f"{second['name']} sperren (Lock, {locks_left} frei), dann {best['name']} wählen."
+                        message(
+                            "Two top multipliers ({} and {}). Lock {} ({} left), then pick {}.",
+                            best['name'],
+                            second['name'],
+                            second['name'],
+                            locks_left,
+                            best['name'],
+                        )
                     ),
                 )
 
@@ -786,17 +834,20 @@ class RunStrategyEngine:
             if (best["priority"] in ("high", "medium") and not best["off_build_filler"]
                     and len({a["canonical_id"] for a in top_ties}) == len(top_ties)
                     and all(a["source"] != "unknown" for a in top_ties)):
-                criterion = "Katalog-ID" if best["priority"] == second["priority"] else "Profilregel"
+                criterion = message("catalog ID") if best["priority"] == second["priority"] else message("profile rule")
                 return make_decision("pick", best["index"], 0.5, best["score"],
-                                     f"Gleichstand · {criterion} · {best['reason_de']}")
+                                     message("Tie · {} · {}", criterion, best['reason_de']))
             return make_decision(
                 "abstain",
                 -1,
                 0.50,
                 best["score"],
                 (
-                    f"Gleichstand zwischen {', '.join(a['name'] for a in top_ties)} "
-                    f"(je {best['score']:.1f}) – nach Boss-/Gegnerlage wählen."
+                    message(
+                        "Tie between {} ({} each). Choose based on current enemies.",
+                        ', '.join((a['name'] for a in top_ties)),
+                        f"{best['score']:.1f}",
+                    )
                 ),
             )
 
@@ -804,9 +855,9 @@ class RunStrategyEngine:
         confidence = _compute_pick_confidence(best["score"], second_score, best["source"] != "unknown")
         reason = best["reason_de"]
         if phase == RunPhase.LOW_HP_SURVIVAL and hp_state == "critical":
-            reason = f"[Kritische HP {hp_pct:.0f} %] {reason}"
+            reason = message("[Critical HP {}%] {}", f'{hp_pct:.0f}', reason)
         elif phase == RunPhase.CATHEDRAL_CYCLE and cycle_num:
-            reason = f"[Kathedrale Zyklus {cycle_num}] {reason}"
+            reason = message("[Cathedral cycle {}] {}", cycle_num, reason)
 
         return make_decision(
             "pick",

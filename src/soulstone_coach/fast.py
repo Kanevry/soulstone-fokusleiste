@@ -33,7 +33,7 @@ def decisive(pick,titles,details):
             return True
         tail=detail.rsplit(":",1)[-1]
         return bool(re.fullmatch(r"\s*[+]\d+%?\s+\?\s+[+]\d+%?\s*",tail))
-    return (len(titles)==3 and all(titles) and pick!="Keine Empfehlung"
+    return (len(titles)==3 and all(titles) and pick not in ("No recommendation", "Keine Empfehlung")
             and all(clear(s) for s in details))
 
 

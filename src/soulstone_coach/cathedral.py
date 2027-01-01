@@ -228,7 +228,7 @@ class CathedralEngine(Engine):
         self.active.add(name)
         self.aliases[name.casefold()]=name
         self.cards[ident]=self.by_name[name]=dict(id=ident,name=name,kind="active",
-                tags="active",target="bar",effect="Aktiver Skill")
+                tags="active",target="bar",effect="Active skill")
         return name
 
     def _resolve_tracked(self,name,desc,build):
@@ -256,7 +256,7 @@ class CathedralEngine(Engine):
         if resolved is None:
             return None
         prev,delta=resolved
-        suffix=" Pkt." if unit else ""
+        suffix=" pts" if unit else ""
         effect=f"{prev} → {observed_new}{unit} ({delta:+}{suffix})"
         return Card(self.by_name[name]["id"],"passive",targets,delta,effect)
 
@@ -264,7 +264,7 @@ class CathedralEngine(Engine):
         from initial_values import parse_initial
         extra=parse_initial(name,desc) if name in self.rules else None
         if name=="Nature's Guardian" and desc=="Common Power Reduces the time necessary to tame panthers. Time: -10%":
-            return Card("nature_s_guardian","passive",delta=-10,effect="Zähmzeit −10%")
+            return Card("nature_s_guardian","passive",delta=-10,effect="Taming time −10%")
         if name in self.rules:
             is_initial=isinstance(desc,InitialStat)
             numbers=re.findall(r"[+−-]\d+%?",desc)
@@ -301,11 +301,11 @@ class CathedralEngine(Engine):
 
     def rank(self,names,details,texts,passive=False,low=False):
         if len(names)==3 and set(names)=={"Touch of Wrath","Touch of Decadence","Touch of Evil"}:
-            values={"Touch of Wrath":(-20,"−20 Rüstung, +30% Frequenz"),
-                    "Touch of Decadence":(40,"+40% Bewegung"),
-                    "Touch of Evil":(26,"+26% Schaden")}
+            values={"Touch of Wrath":(-20,"−20 armor, +30% cast frequency"),
+                    "Touch of Decadence":(40,"+40% movement"),
+                    "Touch of Evil":(26,"+26% damage")}
             rows=[dict(name=n,target="",active=False,delta=values[n][0],effect=values[n][1],
-                       score=1 if n=="Touch of Evil" else 0,why="Schaden ohne Rüstungsverlust") for n in names]
+                       score=1 if n=="Touch of Evil" else 0,why="Damage without armor loss") for n in names]
             idx=names.index("Touch of Evil")
             return POS[idx]+" · Touch of Evil",idx,rows[idx]["why"],list(names),rows
         result=super().rank(names,details,texts,passive,low)
@@ -324,7 +324,7 @@ class CathedralEngine(Engine):
         for ident in order:
             for i,card in enumerate(cards):
                 if card.id==ident:
-                    rows[i].update(score=96,why="Freier Platz · Bogenpriorität")
+                    rows[i].update(score=96,why="Open slot · bow priority")
                     return POS[i]+" · "+labels[i],i,rows[i]["why"],labels,rows
         return result
 

@@ -14,7 +14,7 @@ STATES = {"proposal","choice","outcome","observation","review","tooltip"}
 
 def require(ok):
     if not ok:
-        raise ValueError("Ungültiger Sentinel-Datensatz")
+        raise ValueError("Invalid Sentinel record")
 
 
 def validate(run, cards):
@@ -120,7 +120,7 @@ def save_reviews(entries):
         with closing(sqlite3.connect(DB.as_uri()+"?mode=rw",uri=True,timeout=.1)) as db, db:
             db.executemany("INSERT INTO review(observed_at,category) VALUES (?,?)",entries)
     except sqlite3.Error:
-        print("Prüfhinweise nicht gespeichert")
+        print("Review notes could not be saved")
 
 
 # Only these stat lines can be re-read as a single number or a single pair.

@@ -9,7 +9,7 @@ Provides:
 - ``sanitize_cathedral_cycle`` to prevent vial counters from misfiring Cathedral logic.
 - ``recommend_titan`` to score the 3 offered Titans deterministically in screen order
   with build synergy, target materials, low-HP adjustment, ``∞`` Reroll R threshold,
-  and German ``SOUL.md`` headline + table formatting.
+  and localized headline + table formatting.
 - ``recommend_portal_or_continue`` for ``4/4`` Primordial Portal vs. continue hunting.
 - ``recommend_titanic_power`` for post-boss Titanic Power draft scoring.
 
@@ -17,6 +17,11 @@ Strictly offline pure-Python stdlib module: zero X11, zero capture, zero input, 
 """
 
 from __future__ import annotations
+
+if __package__:
+    from .coach_language import localize, message
+else:
+    from coach_language import localize, message
 
 from dataclasses import dataclass
 import json
@@ -31,6 +36,7 @@ META_PROFILES_PATH = (Path(__file__).resolve().parent / "data" / "meta_profiles.
 VALID_PROVENANCE = frozenset({"verified", "heuristic"})
 REQUIRED_TITAN_IDS = frozenset({"faydum", "fellipox", "underson", "aynixle", "hecthoor", "mhyzahet", "midorahk"})
 POSITIONS_DE = ("Links", "Mitte", "Rechts")
+POSITION_LABELS = ("Left", "Middle", "Right")
 
 LOW_HP_CAUTIOUS_PCT = 40.0
 LOW_HP_CRITICAL_PCT = 30.0
@@ -153,8 +159,8 @@ def _slug(text: str) -> str:
 def _position_label(index: int) -> tuple[int, str]:
     pos = index + 1
     if 0 <= index < len(POSITIONS_DE):
-        return pos, POSITIONS_DE[index]
-    return pos, f"Platz {pos}"
+        return pos, message(POSITION_LABELS[index])
+    return pos, message("Slot {}", pos)
 
 
 def _clamp_hp(hp_pct: float | int) -> float:
@@ -493,7 +499,7 @@ def load_titan_catalog(path: Path | None = None) -> dict[str, Any]:
     cached = _CATALOG_CACHE.get(resolved)
     if cached is not None:
         return cached
-    data = json.loads(resolved.read_text(encoding="utf-8"))
+    data = localize(json.loads(resolved.read_text(encoding="utf-8")))
     errors = validate_titan_catalog(data)
     if errors:
         raise ValueError(f"Invalid titan catalog ({resolved}): {'; '.join(errors)}")
@@ -508,7 +514,7 @@ def _load_meta_builds() -> dict[str, dict[str, Any]]:
     loaded: dict[str, dict[str, Any]] = {}
     if META_PROFILES_PATH.is_file():
         try:
-            raw = json.loads(META_PROFILES_PATH.read_text(encoding="utf-8"))
+            raw = localize(json.loads(META_PROFILES_PATH.read_text(encoding="utf-8")))
             for bid, entry in raw.get("builds", {}).items():
                 if not isinstance(entry, dict):
                     continue
@@ -957,9 +963,9 @@ def _score_titan_for_build(
             35.0,
             (),
             (),
-            "Unbekannter Titan / keine Katalogdaten",
-            "Nicht im 1.5d2-Katalog erkannt",
-            "Tooltip prüfen; bei ∞ Reroll neu würfeln erwägen.",
+            message("Unknown Titan / no catalog data"),
+            message("Missing from the 1.5d2 catalog"),
+            message("Check the tooltip. Consider rerolling if unlimited."),
         )
 
     bid = build["build_id"]
@@ -1059,44 +1065,44 @@ def _score_titan_for_build(
     if matched_mats:
         mat_note = ", ".join(matched_mats)
         if heuristic_mat_hit:
-            effect_de += f" · Material: {mat_note} (heuristisch)"
+            effect_de += message(" · Material: {} (heuristic)", mat_note)
         else:
             effect_de += f" · Material: {mat_note}"
 
     if matched_mats:
         reason_de = (
-            f"Zielmaterial {matched_mats[0]}"
-            + (" (Material-Zuordnung heuristisch)" if heuristic_mat_hit else "")
-            + f" + {arch_text} fuer {build['label']}"
+            message("Target material {}", matched_mats[0])
+            + (message(" (estimated material mapping)") if heuristic_mat_hit else "")
+            + message(" + {} for {}", arch_text, build['label'])
         )
     elif final_score >= 82.0:
-        reason_de = f"{arch_text} passen stark zu {build['label']}"
+        reason_de = message("{} works well with {}", arch_text, build['label'])
     elif final_score >= 65.0:
-        reason_de = f"Solide Option ({arch_text}) fuer {build['label']}"
+        reason_de = message("Solid option ({}) for {}", arch_text, build['label'])
     else:
-        reason_de = f"Schwache Synergie ({arch_text}) fuer {build['label']}"
+        reason_de = message("Weak synergy ({}) for {}", arch_text, build['label'])
 
     if hp_state == "critical" and combat.get("mobility_demand") == "high":
-        hint_de = "Hoher Ausweichdruck bei kritischen HP – sicher positionieren."
+        hint_de = message("High dodge pressure at critical HP. Position safely.")
     elif matched_mats and heuristic_mat_hit:
-        hint_de = "Material-Tag heuristisch (1.5d2); Drop-Vorschau im Spiel pruefen."
+        hint_de = message("Estimated material tag (1.5d2). Check the in-game drop preview.")
     elif any(aid in ("underson_skill_chain", "ice_area_skill_chain") for aid in titan.get("power_archetypes", ())):
-        hint_de = "1.5d2: Skill-Chain-Treffer koennen keinen Multicast ausloesen."
+        hint_de = message("Skill Chain hits cannot trigger Multicast in 1.5d2.")
     elif titan.get("provenance") == "heuristic":
-        hint_de = "Titan-Eintrag heuristisch; Arena/Powers im Spiel gegenpruefen."
+        hint_de = message("Estimated Titan entry. Check arena and powers in the game.")
     elif final_score >= 82.0:
-        hint_de = f"Kern-Synergie: {arch_text}."
+        hint_de = message("Core synergy: {}.", arch_text)
     elif final_score >= 65.0:
-        hint_de = f"Brauchbare Ausweichwahl bei {vials_collected}/4 Vials."
+        hint_de = message("Useful fallback at {}/4 vials.", vials_collected)
     else:
-        hint_de = "Unter Synergie-Ideal – bei ∞ Reroll (R) neu wuerfeln."
+        hint_de = message("Below ideal synergy. Use R if rerolls are unlimited.")
 
     return final_score, top_arch_names, tuple(matched_mats), effect_de, reason_de, hint_de
 
 
 def _format_soul_table(entries: Iterable[TitanCardEntry]) -> str:
     lines = [
-        "| Pos | Titan | Arena & Effekt / Synergie | Punkte | Lernhinweis | Wahl |",
+        message("| Slot | Titan | Arena and effect / synergy | Points | Tip | Pick |"),
         "| --- | --- | --- | ---: | --- | :---: |",
     ]
     for e in entries:
@@ -1139,7 +1145,7 @@ def recommend_titan(
 
     offered_list = list(offered_titans or ())[:3]
     if not offered_list:
-        headline = "**Keine Empfehlung** — Keine Titanen im Angebot erkannt."
+        headline = message("**No recommendation** — No Titans recognized.")
         table = _format_soul_table(())
         return TitanRecommendation(
             action="abstain",
@@ -1159,7 +1165,7 @@ def recommend_titan(
             table_de=table,
             formatted_de=f"{headline}\n\n{table}",
             entries=(),
-            warnings=("Kein Titanen-Angebot uebergeben.",),
+            warnings=(message("No Titan offer supplied."),),
         )
 
     scored_rows: list[dict[str, Any]] = []
@@ -1177,11 +1183,11 @@ def recommend_titan(
             hp_pct=hp_value,
         )
         if titan is None:
-            warnings.append(f"Unbekannter Titan an Platz {idx + 1}: {raw_name or '?'}")
+            warnings.append(message("Unknown Titan in slot {}: {}", idx + 1, raw_name or '?'))
         elif titan.get("provenance") == "heuristic":
-            warnings.append(f"{titan['name']}: Katalogeintrag heuristisch (Patch {PATCH_VERSION}).")
+            warnings.append(message("{}: Heuristic catalog entry (patch {}).", titan['name'], PATCH_VERSION))
         if matched_mats:
-            warnings.append(f"Material-Abgleich fuer {', '.join(matched_mats)} pruefen (teils heuristisch).")
+            warnings.append(message("Check material match for {} (partly heuristic).", ', '.join(matched_mats)))
 
         pos_num, pos_de = _position_label(idx)
         scored_rows.append({
@@ -1190,8 +1196,8 @@ def recommend_titan(
             "position_de": pos_de,
             "key": str(pos_num),
             "titan_id": tid,
-            "name": titan["name"] if titan else (raw_name or "Unbekannt"),
-            "arena": titan["arena"] if titan else (raw_arena or "Unbekannte Arena"),
+            "name": titan["name"] if titan else (raw_name or message("Unknown")),
+            "arena": titan["arena"] if titan else (raw_arena or message("Unknown arena")),
             "score": score,
             "recognized": titan is not None,
             "provenance": titan["provenance"] if titan else "heuristic",
@@ -1243,9 +1249,13 @@ def recommend_titan(
     table_de = _format_soul_table(entries)
     if should_reroll:
         headline_de = (
-            f"**Taste R · ∞ Reroll (Kostenloser Neuwurf) ✓** — "
-            f"Beste Option {best['name']} ({best['score']:.1f} Pkt.) liegt unter der "
-            f"Synergie-Schwelle ({threshold:.1f} Pkt.) fuer {build['label']}."
+            message(
+                "**Press R · ∞ free reroll ✓** — Best option {} ({} pts) falls below the synergy threshold ({} pts) for {}.",
+                best['name'],
+                f"{best['score']:.1f}",
+                f'{threshold:.1f}',
+                build['label'],
+            )
         )
         return TitanRecommendation(
             action="reroll_free_r",
@@ -1269,8 +1279,15 @@ def recommend_titan(
         )
 
     headline_de = (
-        f"**{best['position_de']} ({best['position']} / E) · {best['name']} ✓** — "
-        f"{best['reason_de']} ({best['score']:.1f} Pkt., Vial {vials}/4)."
+        message(
+            "**{} ({} / E) · {} ✓** — {} ({} pts, vial {}/4).",
+            best['position_de'],
+            best['position'],
+            best['name'],
+            best['reason_de'],
+            f"{best['score']:.1f}",
+            vials,
+        )
     )
     return TitanRecommendation(
         action="select_titan",
@@ -1308,18 +1325,24 @@ def recommend_portal_or_continue(
 
     if vials < VIALS_FOR_PORTAL:
         hp_note = ""
-        hint = f"Fehlende Vials sammeln ({VIALS_FOR_PORTAL - vials} offen), danach oeffnet das Primordial Portal."
+        hint = message("Collect the remaining vials ({} left) to open the Primordial Portal.", VIALS_FOR_PORTAL - vials)
         if hp_state == "critical":
-            hp_note = f" Kritische HP ({hp_value:.0f} %) — Defensive priorisieren!"
-            hint = "Bei <= 30 % HP erst Ausweichen/Survival-Passives nehmen bevor der naechste Titan gestartet wird."
+            hp_note = message(" Critical HP ({}%). Prioritize defense.", f'{hp_value:.0f}')
+            hint = message("At 30% HP or lower, take dodge or survival passives before the next Titan.")
         elif hp_state == "cautious":
-            hp_note = f" Vorsichtige HP ({hp_value:.0f} %) — sicher spielen."
-            hint = "Bei <= 40 % HP sichere Arena und Defensiv-Upgrades bevorzugen."
+            hp_note = message(" Low HP ({}%). Play safely.", f'{hp_value:.0f}')
+            hint = message("At 40% HP or lower, favor a safe arena and defensive upgrades.")
         reason_de = (
-            f"Erst {vials}/{VIALS_FOR_PORTAL} Vial of Titan Blood gesammelt — "
-            f"das Primordial Portal oeffnet erst ab {VIALS_FOR_PORTAL}/{VIALS_FOR_PORTAL}.{hp_note}"
+            message(
+                "Collected {}/{} vials of Titan Blood. The Primordial Portal opens at {}/{}.{}",
+                vials,
+                VIALS_FOR_PORTAL,
+                VIALS_FOR_PORTAL,
+                VIALS_FOR_PORTAL,
+                hp_note,
+            )
         )
-        headline_de = f"**Weiter jagen ({vials}/4) ✓** — {reason_de}"
+        headline_de = message("**Keep hunting ({}/4) ✓** — {}", vials, reason_de)
         return PortalDecision(
             action="hunt_next_titan",
             portal_ready=False,
@@ -1337,36 +1360,46 @@ def recommend_portal_or_continue(
     # 4/4 vials collected -> Primordial Portal is unlocked
     if goal_category == "farming" and hp_value >= CONTINUE_FARM_MIN_HP_PCT:
         reason_de = (
-            f"4/4 Vials voll und sichere HP ({hp_value:.0f} % >= {CONTINUE_FARM_MIN_HP_PCT:.0f} %) "
-            f"beim Farm-Ziel ({goal}) — ein weiterer Titan bringt zusaetzliche Materialien und Titanic Powers."
+            message(
+                "4/4 vials and safe HP ({}% >= {}%) while farming ({}). Another Titan gives extra materials and Titanic Powers.",
+                f'{hp_value:.0f}',
+                f'{CONTINUE_FARM_MIN_HP_PCT:.0f}',
+                goal,
+            )
         )
-        headline_de = "**Weiter jagen (Material-Farm) ✓** — " + reason_de
-        hint = "Beute vor jedem weiteren Titan gegen Echtzeit abwaegen; sobald HP unter 75 % fallen, Portal sichern."
+        headline_de = message("**Keep hunting for materials ✓** — ") + reason_de
+        hint = message("Weigh loot against elapsed time before each Titan. Take the portal below 75% HP.")
         action = "continue_hunting"
     elif goal_category == "farming":
         reason_de = (
-            f"4/4 Vials voll, aber HP ({hp_value:.0f} % < {CONTINUE_FARM_MIN_HP_PCT:.0f} %) "
-            f"unter dem sicheren Farm-Puffer — ins Primordial Portal gehen und Loot/Prestige sichern."
+            message(
+                "4/4 vials but HP ({}% < {}%) is below the safe farming threshold. Enter the Primordial Portal to secure loot and prestige.",
+                f'{hp_value:.0f}',
+                f'{CONTINUE_FARM_MIN_HP_PCT:.0f}',
+            )
         )
-        headline_de = "**Primordial Portal betreten ✓** — " + reason_de
-        hint = "Kein Overcommit bei unter 75 % HP: gesicherter Clear schlaegt einen Wipe nach Zusatz-Titan."
+        headline_de = message("**Enter the Primordial Portal ✓** — ") + reason_de
+        hint = message("Below 75% HP, secure the clear to avoid losing the run to another Titan.")
         action = "enter_primordial_portal"
     else:
         hp_note = (
-            f" Kritische HP ({hp_value:.0f} %) — Bosskampf sauber ausspielen."
+            message(" Critical HP ({}%). Take care in the boss fight.", f'{hp_value:.0f}')
             if hp_state == "critical"
             else (
-                f" Vorsichtige HP ({hp_value:.0f} %) — defensiv positionieren."
+                message(" Low HP ({}%). Position defensively.", f'{hp_value:.0f}')
                 if hp_state == "cautious"
-                else f" Gesunde HP ({hp_value:.0f} %)."
+                else message(" Healthy HP ({}%).", f'{hp_value:.0f}')
             )
         )
         reason_de = (
-            f"4/4 Vials voll beim Progress-Ziel ({goal}) — direkt ins Primordial Portal "
-            f"zum Void King, ohne unnoetiges Risiko.{hp_note}"
+            message(
+                "4/4 vials with a progression goal ({}). Go directly through the Primordial Portal to the Void King to limit risk.{}",
+                goal,
+                hp_note,
+            )
         )
-        headline_de = "**Primordial Portal betreten ✓** — " + reason_de
-        hint = "Für Progress/Unlocks bringt ein sicherer Void-King-Abschluss mehr als weiteres Skalieren."
+        headline_de = message("**Enter the Primordial Portal ✓** — ") + reason_de
+        hint = message("For progression and unlocks, prioritize a safe Void King clear over further scaling.")
         action = "enter_primordial_portal"
 
     return PortalDecision(
@@ -1429,7 +1462,7 @@ def _match_power_archetype(text: str, catalog: dict[str, Any]) -> tuple[dict[str
     for kw, aid in keyword_map:
         if kw in norm_text and aid in archetypes:
             return archetypes[aid], text.strip() or archetypes[aid]["name"]
-    return None, text.strip() or "Unbekannt"
+    return None, text.strip() or message("Unknown")
 
 
 def recommend_titanic_power(
@@ -1446,8 +1479,10 @@ def recommend_titanic_power(
 
     powers_list = list(offered_powers or ())[:3]
     if not powers_list:
-        headline = "**Keine Empfehlung** — Keine Titanic Powers erkannt."
-        table = "| Pos | Titanic Power | Effekt / Archetyp | Punkte | Lernhinweis | Wahl |\n| --- | --- | --- | ---: | --- | :---: |"
+        headline = message("**No recommendation** — No Titanic Powers recognized.")
+        table = message(
+            "| Slot | Titanic Power | Effect / archetype | Points | Tip | Pick |\n| --- | --- | --- | ---: | --- | :---: |",
+        )
         return TitanicPowerRecommendation(
             action="abstain",
             recommended_index=-1,
@@ -1460,7 +1495,7 @@ def recommend_titanic_power(
             table_de=table,
             formatted_de=f"{headline}\n\n{table}",
             entries=(),
-            warnings=("Keine Titanic Powers uebergeben.",),
+            warnings=(message("No Titanic Powers supplied."),),
         )
 
     rows: list[dict[str, Any]] = []
@@ -1477,18 +1512,18 @@ def recommend_titanic_power(
             display_name = raw_label
         if arch is None:
             score = 45.0
-            effect_de = "Unbekannte Titanic Power (keine 1.5d2-Zuordnung)"
-            hint_de = "Tooltip direkt gegen aktuelle 6 Skills pruefen."
-            warnings.append(f"Unbekannte Titanic Power an Platz {idx + 1}: {display_name}")
+            effect_de = message("Unknown Titanic Power (no 1.5d2 mapping)")
+            hint_de = message("Compare the tooltip with your six current skills.")
+            warnings.append(message("Unknown Titanic Power in slot {}: {}", idx + 1, display_name))
         else:
             aff = arch.get("build_affinities", {})
             score = float(aff.get(bid, aff.get("generic", 60.0)))
             if hp_state in ("cautious", "critical") and arch["id"] in ("bulwark_damage", "armor_fortification", "purity_resilience", "flame_of_the_undying"):
                 score = min(100.0, score + 8.0)
             effect_de = f"{arch['name']} — {arch['summary_de']}"
-            hint_de = arch.get("patch_note_de") or "Zahlenwerte direkt aus dem Live-Tooltip pruefen."
+            hint_de = arch.get("patch_note_de") or message("Check values directly on the live tooltip.")
             if arch["id"] in ("underson_skill_chain", "void_king_hybrid_chain", "ice_area_skill_chain"):
-                warnings.append("1.5d2: Durch Skill Chain ausgeloeste Skills fuehren keinen Multicast aus.")
+                warnings.append(message("Skills triggered by Skill Chain cannot multicast in patch 1.5d2."))
 
         pos_num, pos_de = _position_label(idx)
         rows.append({
@@ -1506,7 +1541,7 @@ def recommend_titanic_power(
 
     best = min(rows, key=lambda r: (-r["score"], r["index"], r["name"]))
     lines = [
-        "| Pos | Titanic Power | Effekt / Archetyp | Punkte | Lernhinweis | Wahl |",
+        message("| Slot | Titanic Power | Effect / archetype | Points | Tip | Pick |"),
         "| --- | --- | --- | ---: | --- | :---: |",
     ]
     out_entries: list[dict[str, Any]] = []
@@ -1520,8 +1555,14 @@ def recommend_titanic_power(
         )
     table_de = "\n".join(lines)
     headline_de = (
-        f"**{best['position_de']} ({best['position']} / E) · {best['name']} ✓** — "
-        f"Beste heuristische Synergie fuer {build['label']} ({best['score']:.1f} Pkt.)."
+        message(
+            "**{} ({} / E) · {} ✓** — Best estimated synergy for {} ({} pts).",
+            best['position_de'],
+            best['position'],
+            best['name'],
+            build['label'],
+            f"{best['score']:.1f}",
+        )
     )
     return TitanicPowerRecommendation(
         action="pick_titanic_power",

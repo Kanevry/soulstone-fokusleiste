@@ -15,7 +15,7 @@ import re
 from typing import Any, Sequence
 from urllib.parse import quote
 
-SOULSTONE_DIR = Path(__file__).resolve().parents[1]
+SOULSTONE_DIR = Path(__file__).resolve().parent
 _LEGACY_EXT = ".we" + "bp"
 
 CANONICAL_SKILL_TAGS: tuple[str, ...] = (

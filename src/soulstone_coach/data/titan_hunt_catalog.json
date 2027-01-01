@@ -8,10 +8,10 @@
     "build_id": 23712095,
     "provenance": "verified",
     "provenance_policy": {
-      "verified": "Belegt durch die lokale 1.5d2-Installation (clean_room_1.5d2_reference, rarity_code == 6) oder die dokumentierte 1.5d2-Titan-Hunt-Freischaltung vom 01.01.2027.",
-      "heuristic": "Heuristische Zuordnung oder unbestaetigte Referenzangabe (z. B. Boss-zu-Asset-Ordner, Arenamaterial-Tags, noch nicht live erfasste Bosse, oeffentliche Listen mit version=unknown). Numerische Werte bleiben null, solange sie nicht lokal fuer 1.5d2 verifiziert sind."
+      "verified": "Supported by the local 1.5d2 installation (clean_room_1.5d2_reference, rarity_code == 6) or the documented Titan Hunt unlock on 1 January 2027.",
+      "heuristic": "Heuristic mapping or unconfirmed reference (boss asset folders, arena material tags, unobserved bosses, public lists with version=unknown). Numeric values stay null until locally verified for 1.5d2."
     },
-    "notes": "Reiner Offline-Katalog fuer Patch 1.5d2. Keine erfundenen numerischen Prozent- oder Schadenswerte als verified markiert."
+    "notes": "Offline catalog for patch 1.5d2. Only confirmed percentages or damage values are marked verified."
   },
   "mode_markers": {
     "patch": "1.5d2",
@@ -109,14 +109,14 @@
         {
           "id": "mineral_ore",
           "tag": "mineral_ore",
-          "label": "Arena-Erz (heuristisch)",
+          "label": "Arena ore (heuristic)",
           "provenance": "heuristic",
           "patch": "1.5d2"
         },
         {
           "id": "bone_trophy",
           "tag": "bone_trophy",
-          "label": "Knochentrophaee (heuristisch)",
+          "label": "Bone trophy (heuristic)",
           "provenance": "heuristic",
           "patch": "1.5d2"
         }
@@ -278,14 +278,14 @@
         {
           "id": "fungal_spore",
           "tag": "fungal_spore",
-          "label": "Pilzspore (heuristisch)",
+          "label": "Mushroom spore (heuristic)",
           "provenance": "heuristic",
           "patch": "1.5d2"
         },
         {
           "id": "nature_flora",
           "tag": "nature_flora",
-          "label": "Naturflora (heuristisch)",
+          "label": "Wild flora (heuristic)",
           "provenance": "heuristic",
           "patch": "1.5d2"
         }
@@ -447,14 +447,14 @@
         {
           "id": "cursed_bone",
           "tag": "cursed_bone",
-          "label": "Verfluchter Knochen (heuristisch)",
+          "label": "Cursed bone (heuristic)",
           "provenance": "heuristic",
           "patch": "1.5d2"
         },
         {
           "id": "necrotic_essence",
           "tag": "necrotic_essence",
-          "label": "Nekrotische Essenz (heuristisch)",
+          "label": "Necrotic essence (heuristic)",
           "provenance": "heuristic",
           "patch": "1.5d2"
         }
@@ -604,28 +604,28 @@
         {
           "id": "scorpion_pit",
           "tag": "scorpion_pit",
-          "label": "Scorpion Pit (heuristisch)",
+          "label": "Scorpion Pit (heuristic)",
           "provenance": "heuristic",
           "patch": "1.5d2"
         },
         {
           "id": "desert_chitin",
           "tag": "desert_chitin",
-          "label": "Wuestenchitin (heuristisch)",
+          "label": "Desert chitin (heuristic)",
           "provenance": "heuristic",
           "patch": "1.5d2"
         },
         {
           "id": "venom_gland",
           "tag": "venom_gland",
-          "label": "Giftdruese (heuristisch)",
+          "label": "Venom gland (heuristic)",
           "provenance": "heuristic",
           "patch": "1.5d2"
         },
         {
           "id": "sand_crystal",
           "tag": "sand_crystal",
-          "label": "Sandkristall (heuristisch)",
+          "label": "Sand crystal (heuristic)",
           "provenance": "heuristic",
           "patch": "1.5d2"
         }
@@ -776,28 +776,28 @@
         {
           "id": "tomb_of_the_sun_god",
           "tag": "tomb_of_the_sun_god",
-          "label": "Tomb of the Sun God (heuristisch)",
+          "label": "Tomb of the Sun God (heuristic)",
           "provenance": "heuristic",
           "patch": "1.5d2"
         },
         {
           "id": "sandscale_hide",
           "tag": "sandscale_hide",
-          "label": "Sandschuppenhaut (heuristisch)",
+          "label": "Sandscale hide (heuristic)",
           "provenance": "heuristic",
           "patch": "1.5d2"
         },
         {
           "id": "sunstone_shard",
           "tag": "sunstone_shard",
-          "label": "Sonnensteinsplitter (heuristisch)",
+          "label": "Sunstone shard (heuristic)",
           "provenance": "heuristic",
           "patch": "1.5d2"
         },
         {
           "id": "desert_metal",
           "tag": "desert_metal",
-          "label": "Wuestenmetall (heuristisch)",
+          "label": "Desert metal (heuristic)",
           "provenance": "heuristic",
           "patch": "1.5d2"
         }
@@ -940,7 +940,7 @@
         {
           "id": "chitin_shell",
           "tag": "chitin_shell",
-          "label": "Chitinpanzer (heuristisch)",
+          "label": "Chitin shell (heuristic)",
           "provenance": "heuristic",
           "patch": "1.5d2"
         }
@@ -1081,14 +1081,14 @@
         {
           "id": "broodmothers_lair",
           "tag": "broodmothers_lair",
-          "label": "Broodmother's Lair (heuristisch)",
+          "label": "Broodmother's Lair (heuristic)",
           "provenance": "heuristic",
           "patch": "1.5d2"
         },
         {
           "id": "venom_silk",
           "tag": "venom_silk",
-          "label": "Giftseide (heuristisch)",
+          "label": "Venom silk (heuristic)",
           "provenance": "heuristic",
           "patch": "1.5d2"
         }
@@ -1234,14 +1234,14 @@
         {
           "id": "hollowfang_arena",
           "tag": "hollowfang_arena",
-          "label": "Hollowfang Arena (heuristisch)",
+          "label": "Hollowfang Arena (heuristic)",
           "provenance": "heuristic",
           "patch": "1.5d2"
         },
         {
           "id": "kobold_scrap",
           "tag": "kobold_scrap",
-          "label": "Kobold-Schrott (heuristisch)",
+          "label": "Kobold scrap (heuristic)",
           "provenance": "heuristic",
           "patch": "1.5d2"
         }
@@ -1387,7 +1387,7 @@
         {
           "id": "frost_shard",
           "tag": "frost_shard",
-          "label": "Frostsplitter (heuristisch)",
+          "label": "Frost shard (heuristic)",
           "provenance": "heuristic",
           "patch": "1.5d2"
         }
@@ -1544,14 +1544,14 @@
         {
           "id": "carrion_feather",
           "tag": "carrion_feather",
-          "label": "Aasfeder (heuristisch)",
+          "label": "Carrion feather (heuristic)",
           "provenance": "heuristic",
           "patch": "1.5d2"
         },
         {
           "id": "glacial_plume",
           "tag": "glacial_plume",
-          "label": "Gletscherfeder (heuristisch)",
+          "label": "Glacier feather (heuristic)",
           "provenance": "heuristic",
           "patch": "1.5d2"
         }
@@ -1691,7 +1691,7 @@
         {
           "id": "void_essence",
           "tag": "void_essence",
-          "label": "Leerenessenz (heuristisch)",
+          "label": "Void essence (heuristic)",
           "provenance": "heuristic",
           "patch": "1.5d2"
         }
@@ -1817,7 +1817,7 @@
         {
           "id": "primordial_essence",
           "tag": "primordial_essence",
-          "label": "Uressenz (heuristisch)",
+          "label": "Primordial essence (heuristic)",
           "provenance": "heuristic",
           "patch": "1.5d2"
         }
@@ -1918,7 +1918,7 @@
     "multicast_to_finesse": {
       "id": "multicast_to_finesse",
       "name": "Multicast -> Finesse",
-      "summary_de": "Baut bei Multicast-Ausloesungen Finesse-Buffs fuer mehr Krit- und Treffertempo auf.",
+      "summary_de": "Multicasts grant Finesse buffs for faster hits and more crits.",
       "associated_titans": [
         "faydum"
       ],
@@ -1950,15 +1950,15 @@
         "legionnaire_spear_bleed": 82,
         "generic": 80
       },
-      "patch_note_de": "1.5d2: Reguläre Multicasts skalieren; durch Skill Chain ausgeloeste Skills fuehren keinen Multicast aus.",
+      "patch_note_de": "Regular multicasts scale in 1.5d2. Skill Chain triggers cannot multicast.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
     },
     "cast_frequency_bleed_scaling": {
       "id": "cast_frequency_bleed_scaling",
-      "name": "Cast-Frequency / Bleed-Skalierung",
-      "summary_de": "Staerkere Blutung und hoehere Frequenz fuer schnelle Treffer-Builds.",
+      "name": "Cast frequency / Bleed scaling",
+      "summary_de": "Stronger Bleed and higher frequency for rapid-hit builds.",
       "associated_titans": [
         "faydum",
         "aynixle"
@@ -1992,15 +1992,15 @@
         "legionnaire_spear_bleed": 90,
         "generic": 74
       },
-      "patch_note_de": "Zahlenwerte nur direkt von der Live-Karte ablesen.",
+      "patch_note_de": "Read values directly from the live card.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
     },
     "slam_scaling": {
       "id": "slam_scaling",
-      "name": "Slam-Skalierung",
-      "summary_de": "Verstaerkt wuchtige Slam-/Flächenschlaege (heuristisch Faydum/Skullcrusher).",
+      "name": "Slam scaling",
+      "summary_de": "Improves heavy Slam and area attacks (Faydum/Skullcrusher estimate).",
       "associated_titans": [
         "faydum"
       ],
@@ -2027,15 +2027,15 @@
         "legionnaire_spear_bleed": 66,
         "generic": 58
       },
-      "patch_note_de": "Kein verifizierter 1.5d2-Prozentwert hinterlegt.",
+      "patch_note_de": "No verified 1.5d2 percentage available.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
     },
     "burn_frequency": {
       "id": "burn_frequency",
-      "name": "Burn-Frequenz",
-      "summary_de": "Erhoeht die Tick-Frequenz von Verbrennung (Burn).",
+      "name": "Burn frequency",
+      "summary_de": "Increases Burn tick frequency.",
       "associated_titans": [
         "faydum"
       ],
@@ -2060,15 +2060,15 @@
         "legionnaire_spear_bleed": 56,
         "generic": 64
       },
-      "patch_note_de": "Zahlenwerte nur direkt aus dem Spiel uebernehmen.",
+      "patch_note_de": "Use only values shown in the game.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
     },
     "ancestry_summons": {
       "id": "ancestry_summons",
-      "name": "Ancestry-Beschwoerungen",
-      "summary_de": "Erhoeht Beschwoerungsmenge ueber Ancestry-Buffs.",
+      "name": "Ancestry summons",
+      "summary_de": "Increases summon count via Ancestry buffs.",
       "associated_titans": [
         "faydum"
       ],
@@ -2091,7 +2091,7 @@
         "legionnaire_spear_bleed": 46,
         "generic": 56
       },
-      "patch_note_de": "Primaer fuer Summon-Builds stark.",
+      "patch_note_de": "Best for summon builds.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
@@ -2099,7 +2099,7 @@
     "ammunition_extra_cast": {
       "id": "ammunition_extra_cast",
       "name": "Ammunition Extra-Cast",
-      "summary_de": "Zusaetzliche Ausloesung ueber Ammunition-Buffs fuer Projektil- und Armbrust-Builds.",
+      "summary_de": "Extra casts via Ammunition buffs for projectile and crossbow builds.",
       "associated_titans": [
         "faydum",
         "kobold_twins"
@@ -2129,15 +2129,15 @@
         "legionnaire_spear_bleed": 56,
         "generic": 72
       },
-      "patch_note_de": "Heuristische Bewertung ohne feste 1.5d2-Prozentwerte.",
+      "patch_note_de": "Heuristic assessment without fixed 1.5d2 percentages.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
     },
     "on_hit_damage": {
       "id": "on_hit_damage",
-      "name": "On-Hit Schadensskalierung",
-      "summary_de": "Baut bei Treffern zusaetzlichen Schaden auf.",
+      "name": "On-hit damage scaling",
+      "summary_de": "Builds extra damage on hit.",
       "associated_titans": [
         "faydum",
         "hecthoor",
@@ -2170,7 +2170,7 @@
         "legionnaire_spear_bleed": 78,
         "generic": 78
       },
-      "patch_note_de": "Solide generische Basis-Skalierung.",
+      "patch_note_de": "Solid general base scaling.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
@@ -2178,7 +2178,7 @@
     "bleed_to_exposed": {
       "id": "bleed_to_exposed",
       "name": "Bleed -> Exposed",
-      "summary_de": "Verbindet Blutung mit Exposed-Debuffs fuer zusaetzlichen Gesamtschaden.",
+      "summary_de": "Combines Bleed with Exposed for more total damage.",
       "associated_titans": [
         "fellipox"
       ],
@@ -2208,15 +2208,15 @@
         "legionnaire_spear_bleed": 95,
         "generic": 70
       },
-      "patch_note_de": "Stark mit verifizierten Blutungsquellen (z. B. Explosive Arrows, Rupture).",
+      "patch_note_de": "Strong with confirmed Bleed sources such as Explosive Arrows or Rupture.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
     },
     "impactful_augmentation": {
       "id": "impactful_augmentation",
-      "name": "Impactful-Augmentierung",
-      "summary_de": "Modifiziert Skills mit dem Impactful-Schluesselwort.",
+      "name": "Impactful enhancement",
+      "summary_de": "Modifies skills with the Impactful keyword.",
       "associated_titans": [
         "fellipox"
       ],
@@ -2244,15 +2244,15 @@
         "legionnaire_spear_bleed": 82,
         "generic": 68
       },
-      "patch_note_de": "Effektstaerke auf der Karte gegen aktive Skills pruefen.",
+      "patch_note_de": "Compare the card effect with active skills.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
     },
     "aptitude_scaling": {
       "id": "aptitude_scaling",
-      "name": "Aptitude-Skalierung",
-      "summary_de": "Verstaerkt Aptitude-Buff-Anwendung bzw. Schaden pro Aptitude-Stapel.",
+      "name": "Aptitude scaling",
+      "summary_de": "Improves Aptitude application or damage per Aptitude stack.",
       "associated_titans": [
         "fellipox",
         "underson",
@@ -2285,7 +2285,7 @@
         "legionnaire_spear_bleed": 72,
         "generic": 76
       },
-      "patch_note_de": "Mit Spread Shot / Aptitude-Quellen besonders relevant.",
+      "patch_note_de": "Particularly useful with Spread Shot or other Aptitude sources.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
@@ -2293,7 +2293,7 @@
     "chaotic_modifiers": {
       "id": "chaotic_modifiers",
       "name": "Chaotic Modifiers",
-      "summary_de": "Skaliert chaotische Effekte und Debuff-Dichte.",
+      "summary_de": "Scales Chaos effects and debuff density.",
       "associated_titans": [
         "fellipox",
         "kobold_twins"
@@ -2322,15 +2322,15 @@
         "legionnaire_spear_bleed": 56,
         "generic": 64
       },
-      "patch_note_de": "Hohe Affinitaet zu Bloodbane Crossbow (Chaos/Disarray).",
+      "patch_note_de": "Strong match for Bloodbane Crossbow (Chaos/Disarray).",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
     },
     "distance_crit_chance": {
       "id": "distance_crit_chance",
-      "name": "Distanz-Kritchance",
-      "summary_de": "Kritchance abhaengig von der Entfernung zum Ziel; gut fuer Fernkampf.",
+      "name": "Ranged crit chance",
+      "summary_de": "Crit chance depends on distance to target. Good at range.",
       "associated_titans": [
         "fellipox"
       ],
@@ -2355,15 +2355,15 @@
         "legionnaire_spear_bleed": 60,
         "generic": 74
       },
-      "patch_note_de": "1.5d2: Kritchance ueber 100 % bleibt fuer Mehrfachkrits wertvoll.",
+      "patch_note_de": "Crit chance above 100% still enables multiple crits in 1.5d2.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
     },
     "bulwark_damage": {
       "id": "bulwark_damage",
-      "name": "Bulwark-Schadensskalierung",
-      "summary_de": "Skaliert Schaden mit defensiven Bulwark-Buffs.",
+      "name": "Bulwark damage scaling",
+      "summary_de": "Scales damage with defensive Bulwark buffs.",
       "associated_titans": [
         "fellipox"
       ],
@@ -2388,7 +2388,7 @@
         "legionnaire_spear_bleed": 86,
         "generic": 64
       },
-      "patch_note_de": "Unterstuetzt defensive Nahkampf- und Low-HP-Setups.",
+      "patch_note_de": "Supports defensive melee and low-HP setups.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
@@ -2396,7 +2396,7 @@
     "on_hit_cast_frequency": {
       "id": "on_hit_cast_frequency",
       "name": "On-Hit Cast-Frequency",
-      "summary_de": "Baut bei Treffern zusaetzliche Ausfuehrungsfrequenz auf.",
+      "summary_de": "Builds additional cast frequency on hit.",
       "associated_titans": [
         "fellipox",
         "spider_queen"
@@ -2428,15 +2428,15 @@
         "legionnaire_spear_bleed": 80,
         "generic": 80
       },
-      "patch_note_de": "Starkes universelles Tempo-Scaling.",
+      "patch_note_de": "Strong speed scaling across builds.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
     },
     "minion_scaling": {
       "id": "minion_scaling",
-      "name": "Minion- / Summon-Skalierung",
-      "summary_de": "Erhoeht Stats je nach beschworenen Einheiten und Summon-Schaden.",
+      "name": "Minion / summon scaling",
+      "summary_de": "Increases stats based on summoned units and summon damage.",
       "associated_titans": [
         "underson"
       ],
@@ -2462,7 +2462,7 @@
         "legionnaire_spear_bleed": 44,
         "generic": 54
       },
-      "patch_note_de": "Top-Wahl fuer Necromancer und Summon-Kompositionen.",
+      "patch_note_de": "Top pick for Necromancer and summon compositions.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
@@ -2470,7 +2470,7 @@
     "flame_of_the_undying": {
       "id": "flame_of_the_undying",
       "name": "Flame of the Undying",
-      "summary_de": "Referenz-Power mit Special/Titanic-Kontext (Ueberleben/Untoten-Thema, lokal ohne 1.5d2-Zahlen).",
+      "summary_de": "Reference power in a Special/Titanic context (survival/undead theme, no local 1.5d2 values).",
       "associated_titans": [
         "underson"
       ],
@@ -2495,7 +2495,7 @@
         "legionnaire_spear_bleed": 60,
         "generic": 64
       },
-      "patch_note_de": "Quelle public_reference_index (version=unknown); nicht als verified markiert.",
+      "patch_note_de": "Unverified source public_reference_index (version=unknown).",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
@@ -2503,7 +2503,7 @@
     "underson_skill_chain": {
       "id": "underson_skill_chain",
       "name": "Underson Skill Chain (Frontal -> Shadow)",
-      "summary_de": "Gerichtete Skill Chain (Frontal -> Shadow) aus dem SkeletonKing/Underson-Pool.",
+      "summary_de": "Directed Skill Chain (Frontal -> Shadow) from the SkeletonKing/Underson pool.",
       "associated_titans": [
         "underson"
       ],
@@ -2530,15 +2530,15 @@
         "legionnaire_spear_bleed": 48,
         "generic": 62
       },
-      "patch_note_de": "1.5d2-Warnung: Skill Chain braucht immer Quelle -> Ziel; ausgeloeste Skills koennen keinen Multicast ausfuehren.",
+      "patch_note_de": "In 1.5d2 Skill Chain requires source -> target. Triggered skills cannot multicast.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
     },
     "doom_area_scaling": {
       "id": "doom_area_scaling",
-      "name": "Doom-Flächenskalierung",
-      "summary_de": "Skaliert Doom-Effekte und Flächenschaden fuer Schatten-Builds.",
+      "name": "Doom area scaling",
+      "summary_de": "Scales Doom effects and area damage for Shadow builds.",
       "associated_titans": [
         "underson",
         "spider_queen"
@@ -2567,7 +2567,7 @@
         "legionnaire_spear_bleed": 42,
         "generic": 58
       },
-      "patch_note_de": "Nur stark bei aktiver Doom-Quelle (z. B. Necromancer Shadow/Doom).",
+      "patch_note_de": "Requires an active Doom source such as Necromancer Shadow/Doom.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
@@ -2575,7 +2575,7 @@
     "cursed_modifiers": {
       "id": "cursed_modifiers",
       "name": "Cursed Buff Modifiers",
-      "summary_de": "Modifiziert verfluchte Buffs fuer dunkle/Shadow-Synergien.",
+      "summary_de": "Modifies cursed buffs for dark/Shadow synergies.",
       "associated_titans": [
         "underson"
       ],
@@ -2600,15 +2600,15 @@
         "legionnaire_spear_bleed": 48,
         "generic": 58
       },
-      "patch_note_de": "Zahlenwerte nur direkt auf der Karte pruefen.",
+      "patch_note_de": "Check values directly on the card.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
     },
     "unique_debuff_swing_scaling": {
       "id": "unique_debuff_swing_scaling",
-      "name": "Unique-Debuff Swing-Skalierung",
-      "summary_de": "Skaliert Swing-Skills nach unterschiedlichen negativen Statuseffekten am Ziel.",
+      "name": "Swing scaling per distinct debuff",
+      "summary_de": "Scales Swing skills with distinct negative effects on the target.",
       "associated_titans": [
         "underson"
       ],
@@ -2634,15 +2634,15 @@
         "legionnaire_spear_bleed": 52,
         "generic": 52
       },
-      "patch_note_de": "1.5d2: Unterschiedliche Debuff-Typen zaehlen, nicht blosse Stapelanzahl.",
+      "patch_note_de": "Count distinct debuff types in 1.5d2 regardless of stack count.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
     },
     "bleed_stack_scaling": {
       "id": "bleed_stack_scaling",
-      "name": "Bleed-Stapelskalierung",
-      "summary_de": "Zusatzschaden basierend auf Blutungsstapeln am Gegner.",
+      "name": "Bleed stack scaling",
+      "summary_de": "Extra damage based on enemy Bleed stacks.",
       "associated_titans": [
         "mhyzahet",
         "aynixle"
@@ -2672,15 +2672,15 @@
         "legionnaire_spear_bleed": 90,
         "generic": 66
       },
-      "patch_note_de": "Nicht mit Executioner (2,5 % je Debuff-Typ) verwechseln.",
+      "patch_note_de": "Executioner uses a different rule (2.5% per debuff type).",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
     },
     "poison_toxin_scaling": {
       "id": "poison_toxin_scaling",
-      "name": "Gift- / Toxin-Skalierung",
-      "summary_de": "Erhoeht Giftfrequenz, Giftschaden oder Giftverbreitung.",
+      "name": "Poison / Toxin scaling",
+      "summary_de": "Increases Poison frequency, damage or spread.",
       "associated_titans": [
         "mhyzahet",
         "beetle_queen",
@@ -2712,7 +2712,7 @@
         "legionnaire_spear_bleed": 50,
         "generic": 60
       },
-      "patch_note_de": "Stark auf Poison/Decay-Builds; schwach ohne Giftquelle.",
+      "patch_note_de": "Strong with Poison/Decay and weak without a Poison source.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
@@ -2720,7 +2720,7 @@
     "exposed_on_hit": {
       "id": "exposed_on_hit",
       "name": "Exposed On-Hit",
-      "summary_de": "Traegt bei Treffern den Debuff Exposed auf.",
+      "summary_de": "Applies Exposed on hit.",
       "associated_titans": [
         "mhyzahet"
       ],
@@ -2749,15 +2749,15 @@
         "legionnaire_spear_bleed": 84,
         "generic": 74
       },
-      "patch_note_de": "Zusaetzlicher Debuff-Typ unterstuetzt Executioner (1.5d2: 2,5 % je Typ).",
+      "patch_note_de": "An extra debuff type helps Executioner (2.5% per type in 1.5d2).",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
     },
     "sandstorm_proc": {
       "id": "sandstorm_proc",
-      "name": "Sandstorm-Ausloesung",
-      "summary_de": "Loest Sandstorm beim Anwenden von Buffs aus.",
+      "name": "Sandstorm trigger",
+      "summary_de": "Triggers Sandstorm when applying buffs.",
       "associated_titans": [
         "mhyzahet"
       ],
@@ -2783,15 +2783,15 @@
         "legionnaire_spear_bleed": 66,
         "generic": 64
       },
-      "patch_note_de": "Nicht mit dem normalen aktiven Skill Sandstorm verwechseln.",
+      "patch_note_de": "Separate from the regular Sandstorm active skill.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
     },
     "weakness_synergy": {
       "id": "weakness_synergy",
-      "name": "Weakness-Synergie",
-      "summary_de": "Verstaerkt Effekte in Verbindung mit dem Debuff Weakness.",
+      "name": "Weakness synergy",
+      "summary_de": "Improves effects associated with Weakness.",
       "associated_titans": [
         "mhyzahet"
       ],
@@ -2819,15 +2819,15 @@
         "legionnaire_spear_bleed": 68,
         "generic": 68
       },
-      "patch_note_de": "Kein verifizierter 1.5d2-Zahlenwert hinterlegt.",
+      "patch_note_de": "No verified 1.5d2 value available.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
     },
     "prowess_scaling": {
       "id": "prowess_scaling",
-      "name": "Prowess-Skalierung",
-      "summary_de": "Erhoeht die Ausbeute von Prowess-Buffs.",
+      "name": "Prowess scaling",
+      "summary_de": "Increases gains from Prowess buffs.",
       "associated_titans": [
         "mhyzahet",
         "midorahk"
@@ -2857,15 +2857,15 @@
         "legionnaire_spear_bleed": 78,
         "generic": 74
       },
-      "patch_note_de": "Heuristische Einordnung ohne Prozentangaben.",
+      "patch_note_de": "Heuristic classification without percentages.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
     },
     "armor_fortification": {
       "id": "armor_fortification",
-      "name": "Ruestungsverstaerkung",
-      "summary_de": "Direkte Ruestungssteigerung fuer Ueberleben in tiefen Vials.",
+      "name": "Armor boost",
+      "summary_de": "Direct armor boost for survival at high vial counts.",
       "associated_titans": [
         "mhyzahet"
       ],
@@ -2890,15 +2890,15 @@
         "legionnaire_spear_bleed": 76,
         "generic": 64
       },
-      "patch_note_de": "Bei Low-HP hoeher zu gewichten.",
+      "patch_note_de": "Give more weight at low HP.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
     },
     "burn_scaling": {
       "id": "burn_scaling",
-      "name": "Burn-Modifikator",
-      "summary_de": "Verstaerkt Verbrennungsschaden und -interaktion.",
+      "name": "Burn modifier",
+      "summary_de": "Improves Burn damage and interactions.",
       "associated_titans": [
         "midorahk"
       ],
@@ -2923,7 +2923,7 @@
         "legionnaire_spear_bleed": 52,
         "generic": 60
       },
-      "patch_note_de": "Zahlenwerte nur aus dem Live-Tooltip lesen.",
+      "patch_note_de": "Read values directly from the live tooltip.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
@@ -2931,7 +2931,7 @@
     "shattered_on_hit": {
       "id": "shattered_on_hit",
       "name": "Shattered On-Hit",
-      "summary_de": "Traegt Shattered bei Treffern auf (zusaetzlicher Debuff-Typ).",
+      "summary_de": "Applies Shattered on hit (additional debuff type).",
       "associated_titans": [
         "midorahk"
       ],
@@ -2958,15 +2958,15 @@
         "legionnaire_spear_bleed": 74,
         "generic": 68
       },
-      "patch_note_de": "Unterstuetzt Debuff-Vielfalt fuer Executioner.",
+      "patch_note_de": "Adds debuff variety for Executioner.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
     },
     "brutal_augmentation": {
       "id": "brutal_augmentation",
-      "name": "Brutal-Augmentierung",
-      "summary_de": "Modifiziert Skills mit dem Brutal-Schluesselwort.",
+      "name": "Brutal enhancement",
+      "summary_de": "Modifies skills with the Brutal keyword.",
       "associated_titans": [
         "midorahk"
       ],
@@ -2992,7 +2992,7 @@
         "legionnaire_spear_bleed": 76,
         "generic": 66
       },
-      "patch_note_de": "Pruefen, welche aktiven Skills das Keyword tragen.",
+      "patch_note_de": "Check which active skills have this keyword.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
@@ -3000,7 +3000,7 @@
     "purity_resilience": {
       "id": "purity_resilience",
       "name": "Purity & Resilience",
-      "summary_de": "Defensiv/Purity-Synergie mit Resilience-Ausloesung.",
+      "summary_de": "Defense and Purity synergy with Resilience trigger.",
       "associated_titans": [
         "midorahk"
       ],
@@ -3026,15 +3026,15 @@
         "legionnaire_spear_bleed": 74,
         "generic": 66
       },
-      "patch_note_de": "Heuristische Bewertung ohne feste Werte.",
+      "patch_note_de": "Heuristic assessment without fixed values.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
     },
     "distance_crit_potency": {
       "id": "distance_crit_potency",
-      "name": "Distanz-Kritschaden",
-      "summary_de": "Erhoeht kritischen Schaden abhaengig von der Entfernung zum Ziel.",
+      "name": "Ranged critical damage",
+      "summary_de": "Increases critical damage based on distance to target.",
       "associated_titans": [
         "midorahk"
       ],
@@ -3059,15 +3059,15 @@
         "legionnaire_spear_bleed": 56,
         "generic": 70
       },
-      "patch_note_de": "Setzt hohe Kritchance voraus.",
+      "patch_note_de": "Requires high crit chance.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
     },
     "demolition_bomb_scaling": {
       "id": "demolition_bomb_scaling",
-      "name": "Demolition / Bomben-Skalierung",
-      "summary_de": "Heuristische Einordnung fuer Demolition Expert / Bomben-Fokus.",
+      "name": "Demolition / Bomb scaling",
+      "summary_de": "Heuristic assessment for Demolition Expert / Bomb builds.",
       "associated_titans": [
         "kobold_twins",
         "faydum"
@@ -3092,7 +3092,7 @@
         "legionnaire_spear_bleed": 46,
         "generic": 62
       },
-      "patch_note_de": "Aus public_reference_index (version=unknown).",
+      "patch_note_de": "From public_reference_index (version=unknown).",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
@@ -3100,7 +3100,7 @@
     "void_king_hybrid_chain": {
       "id": "void_king_hybrid_chain",
       "name": "Void King Hybrid Skill Chain",
-      "summary_de": "Gerichtete Ketten Magical <-> Physical aus dem VoidKing-Pool.",
+      "summary_de": "Directed Magical <-> Physical chains from the VoidKing pool.",
       "associated_titans": [
         "void_king"
       ],
@@ -3129,15 +3129,15 @@
         "legionnaire_spear_bleed": 72,
         "generic": 78
       },
-      "patch_note_de": "1.5d2: Ausgeloeste Ketten-Skills fuehren keinen Multicast aus.",
+      "patch_note_de": "Chain-triggered skills cannot multicast in 1.5d2.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
     },
     "frostfeather_multicast_speed": {
       "id": "frostfeather_multicast_speed",
-      "name": "Frostfeather (Multicast + Bewegungstempo)",
-      "summary_de": "Kombiniert Multicast und Bewegungstempo (Aynixle / Vulture-Pool, heuristische Bezeichnung).",
+      "name": "Frostfeather (Multicast + movement speed)",
+      "summary_de": "Combines Multicast and movement speed (Aynixle / Vulture pool, provisional name).",
       "associated_titans": [
         "aynixle"
       ],
@@ -3166,15 +3166,15 @@
         "legionnaire_spear_bleed": 82,
         "generic": 80
       },
-      "patch_note_de": "Keine verifizierten 1.5d2-Prozentwerte hinterlegt.",
+      "patch_note_de": "No verified 1.5d2 percentages available.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
     },
     "glacial_slow_frost_scaling": {
       "id": "glacial_slow_frost_scaling",
-      "name": "Slow- / Frost-Skalierung",
-      "summary_de": "Verstaerkt Schaden gegen verlangsamte Ziele und Icy-Veins-Buffs.",
+      "name": "Slow / Frost scaling",
+      "summary_de": "Increases damage against slowed targets and improves Icy Veins buffs.",
       "associated_titans": [
         "aynixle"
       ],
@@ -3202,15 +3202,15 @@
         "legionnaire_spear_bleed": 62,
         "generic": 66
       },
-      "patch_note_de": "Keine verifizierten 1.5d2-Prozentwerte hinterlegt.",
+      "patch_note_de": "No verified 1.5d2 percentages available.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
     },
     "biting_cold_bleed": {
       "id": "biting_cold_bleed",
-      "name": "Biting Cold (Bleed-Skalierung)",
-      "summary_de": "Verstaerkt Blutungseffekte aus dem Aynixle-/Vulture-Pool.",
+      "name": "Biting Cold (Bleed scaling)",
+      "summary_de": "Improves Bleed effects from the Aynixle / Vulture pool.",
       "associated_titans": [
         "aynixle"
       ],
@@ -3238,15 +3238,15 @@
         "legionnaire_spear_bleed": 90,
         "generic": 68
       },
-      "patch_note_de": "Keine verifizierten 1.5d2-Prozentwerte hinterlegt.",
+      "patch_note_de": "No verified 1.5d2 percentages available.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
     },
     "negative_effect_type_scaling": {
       "id": "negative_effect_type_scaling",
-      "name": "Schaden je negativem Statuseffekt",
-      "summary_de": "Skaliert Schaden nach unterschiedlichen negativen Statuseffekten am Ziel.",
+      "name": "Damage per negative status effect",
+      "summary_de": "Scales damage with distinct negative effects on the target.",
       "associated_titans": [
         "aynixle",
         "hecthoor"
@@ -3280,15 +3280,15 @@
         "legionnaire_spear_bleed": 86,
         "generic": 76
       },
-      "patch_note_de": "1.5d2: Unterschiedliche Debuff-Typen zaehlen, nicht Stapelanzahl.",
+      "patch_note_de": "Count distinct debuff types in 1.5d2, ignoring stack count.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
     },
     "unique_buff_crit_damage": {
       "id": "unique_buff_crit_damage",
-      "name": "Kritschaden je aktivem Buff-Typ",
-      "summary_de": "Baut kritischen Schaden pro einzigartigem Buff am Charakter auf.",
+      "name": "Critical damage per active buff type",
+      "summary_de": "Builds critical damage for each unique buff on the character.",
       "associated_titans": [
         "hecthoor"
       ],
@@ -3316,15 +3316,15 @@
         "legionnaire_spear_bleed": 78,
         "generic": 76
       },
-      "patch_note_de": "Setzt hohe Kritchance voraus; Zahlenwerte nur direkt im Spiel pruefen.",
+      "patch_note_de": "Requires high crit chance. Check values in the game.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
     },
     "max_hp_crit_package": {
       "id": "max_hp_crit_package",
-      "name": "Max-HP / Schaden / Kritschaden-Paket",
-      "summary_de": "Kombiniertes Stat-Paket fuer Ueberleben und kritischen Schaden.",
+      "name": "Max HP / damage / critical damage bundle",
+      "summary_de": "Combines survival and critical damage stats.",
       "associated_titans": [
         "hecthoor"
       ],
@@ -3351,7 +3351,7 @@
         "legionnaire_spear_bleed": 80,
         "generic": 78
       },
-      "patch_note_de": "Keine verifizierten 1.5d2-Prozentwerte hinterlegt.",
+      "patch_note_de": "No verified 1.5d2 percentages available.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
@@ -3359,7 +3359,7 @@
     "weakness_on_hit": {
       "id": "weakness_on_hit",
       "name": "Weakness On-Hit",
-      "summary_de": "Traegt bei Treffern den Debuff Weakness auf.",
+      "summary_de": "Applies Weakness on hit.",
       "associated_titans": [
         "hecthoor"
       ],
@@ -3387,7 +3387,7 @@
         "legionnaire_spear_bleed": 74,
         "generic": 74
       },
-      "patch_note_de": "Zusaetzlicher Debuff-Typ unterstuetzt Executioner (1.5d2: 2,5 % je Typ).",
+      "patch_note_de": "An extra debuff type helps Executioner (2.5% per type in 1.5d2).",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
@@ -3395,7 +3395,7 @@
     "ice_area_skill_chain": {
       "id": "ice_area_skill_chain",
       "name": "Area -> Ice Skill Chain",
-      "summary_de": "Gerichtete Skill Chain (Area -> Ice) aus dem Hecthoor-/Frostborn-Pool.",
+      "summary_de": "Directed Skill Chain (Area -> Ice) from the Hecthoor/Frostborn pool.",
       "associated_titans": [
         "hecthoor"
       ],
@@ -3422,7 +3422,7 @@
         "legionnaire_spear_bleed": 46,
         "generic": 58
       },
-      "patch_note_de": "1.5d2-Warnung: Skill Chain braucht immer Quelle -> Ziel; ausgeloeste Skills koennen keinen Multicast ausfuehren.",
+      "patch_note_de": "In 1.5d2 Skill Chain requires source -> target. Triggered skills cannot multicast.",
       "numeric_values": null,
       "patch": "1.5d2",
       "provenance": "heuristic"
