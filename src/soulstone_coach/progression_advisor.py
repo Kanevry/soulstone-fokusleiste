@@ -5,6 +5,8 @@ Designed for < 0.5 ms per evaluation with direct O(1) RAM integration into the
 """
 from __future__ import annotations
 
+from coach_language import localize, message
+
 from contextlib import closing
 import csv
 import json
@@ -31,6 +33,7 @@ SENTINEL_HTML_PATH = ROOT / "__disabled__.html"
 
 POSITIONS = ("left", "middle", "right")
 POSITIONS_DE = ("Links", "Mitte", "Rechts")
+POSITION_LABELS = ("Left", "Middle", "Right")
 VALID_GOALS = (
     "unlock_modes",
     "unlock_meta_runes",
@@ -765,7 +768,7 @@ class ProgressionAdvisor:
         synergy_overlay_path: Path = OVERLAY_JSON_PATH,
     ) -> None:
         self.profiles_path = Path(profiles_path)
-        self.data: dict[str, Any] = json.loads(self.profiles_path.read_text(encoding="utf-8"))
+        self.data: dict[str, Any] = localize(json.loads(self.profiles_path.read_text(encoding="utf-8")))
         self.patch_rules: dict[str, Any] = self.data["patch_rules_1_5d2"]
         self.account_baseline: dict[str, Any] = self.data["account_baseline"]
         self.runes: dict[str, dict[str, Any]] = self.data["runes"]
@@ -1074,16 +1077,16 @@ class ProgressionAdvisor:
         active_skills: tuple[str, ...] = (),
     ) -> tuple[str, dict[str, Any]]:
         if character_stage not in VALID_STAGES:
-            raise ValueError(f"Unbekannter character_stage: {character_stage!r}")
+            raise ValueError(message("Unknown character_stage: {}", f'{character_stage!r}'))
         if build_id:
             if build_id not in self.builds:
-                raise ValueError(f"Unbekannte build_id: {build_id!r}")
+                raise ValueError(message("Unknown build_id: {}", f'{build_id!r}'))
             if self.builds[build_id]["character"] != norm(character).replace(" ", "_"):
-                raise ValueError("Charakter und Waffe passen nicht zusammen")
+                raise ValueError(message("Character and weapon do not match"))
             return build_id, self.builds[build_id]
         chosen_id = _default_build_for_character(character, character_stage, active_skills)
         if chosen_id not in self.builds:
-            raise ValueError(f"Kein Build für {character!r}")
+            raise ValueError(message("No build for {}", f'{character!r}'))
         return chosen_id, self.builds[chosen_id]
 
     def _merge_account(self, account_state: dict[str, Any] | None) -> dict[str, Any]:
@@ -1132,7 +1135,7 @@ class ProgressionAdvisor:
         return self.rune_lookup.get(norm(rune_name_or_id))
 
     # ------------------------------------------------------------------
-    # 1. Account Progression Planner ("Bester nächster Schritt")
+    # 1. Account Progression Planner
     # ------------------------------------------------------------------
     def compare_curse_setup(
         self,
@@ -1151,10 +1154,15 @@ class ProgressionAdvisor:
             "recommended_curse_sum": 36,
             "max_profitable_time_increase_pct": gain_pct,
             "summary_de": (
-                f"Fluch I-VII (4/4/5/5/6/6/6 = Summe 36) liefert {target_mult:.1f}x Prestige "
-                f"(+{target_bonus_pct:.0f} %, +{target_minor_stones_pct:.0f} % kleine Seelensteine) "
-                f"statt {current_mult:.1f}x (+{current_bonus_pct:.0f} % ohne VII): "
-                f"Der Lauf darf bis ca. +{gain_pct:.1f} % länger dauern."
+                message(
+                    "Curse I-VII (4/4/5/5/6/6/6 = 36 total) yields {}x prestige (+{}%, +{}% minor soulstones) vs {}x (+{}% without VII). Runs can take about {}% longer.",
+                    f'{target_mult:.1f}',
+                    f'{target_bonus_pct:.0f}',
+                    f'{target_minor_stones_pct:.0f}',
+                    f'{current_mult:.1f}',
+                    f'{current_bonus_pct:.0f}',
+                    f'{gain_pct:.1f}',
+                )
             ),
         }
 
@@ -1173,33 +1181,35 @@ class ProgressionAdvisor:
             {
                 "rune_id": "arduous_training",
                 "action": (
-                    "Samurai auf Lv 41 (21 Baumpunkte) -> Arduous Training (+40 % Prestige)"
+                    message("Samurai level 41 (21 tree points) -> Arduous Training (+40% prestige)")
                     if samurai_unlocked
-                    else "Sigil of Wickedness in Unholy Cathedral -> Samurai auf Lv 41 (Arduous Training +40 % Prestige)"
+                    else message("Sigil of Wickedness in Unholy Cathedral -> Samurai level 41 (Arduous Training +40% prestige)")
                 ),
                 "character": "samurai",
                 "character_stage": chars.get("samurai", {}).get("stage", "early"),
                 "build_id": _default_build_for_character("samurai", chars.get("samurai", {}).get("stage", "early"), ()),
                 "unlocks": ["arduous_training"] + ([] if samurai_unlocked else ["samurai"]),
-                "why": "Größter accountweiter Prestige-Multiplikator (+40 % Prestige auf jeden Titan-Hunt-Lauf).",
+                "why": message("Largest account-wide prestige multiplier (+40% prestige on every Titan Hunt run)."),
             },
             {
                 "rune_id": "efficient_extraction",
-                "action": "Arcane Weaver auf Lv 41 (21 Baumpunkte) -> Efficient Extraction (+50 % Material)",
+                "action": message("Arcane Weaver level 41 (21 tree points) -> Efficient Extraction (+50% materials)"),
                 "character": "arcane_weaver",
                 "character_stage": chars.get("arcane_weaver", {}).get("stage", "early"),
                 "build_id": _default_build_for_character("arcane_weaver", chars.get("arcane_weaver", {}).get("stage", "early"), ()),
                 "unlocks": ["efficient_extraction"],
-                "why": "Erste Material-Priorität mit nur 21 Baumpunkten für Waffenbau und Schmiede.",
+                "why": message("First material priority for weapon crafting and forging at just 21 tree points."),
             },
             {
                 "rune_id": "material_harvest",
-                "action": "Legionnaire auf Lv 61 (41 Baumpunkte) -> Material Harvest (Kartenmaterialien aus großen Seelensteinen)",
+                "action": message(
+                    "Legionnaire level 61 (41 tree points) -> Material Harvest (map materials from large soulstones)",
+                ),
                 "character": "legionnaire",
                 "character_stage": chars.get("legionnaire", {}).get("stage", "early"),
                 "build_id": _default_build_for_character("legionnaire", chars.get("legionnaire", {}).get("stage", "early"), ()),
                 "unlocks": ["material_harvest"],
-                "why": "Schaltet Material Harvest (aktuell gesperrt) für Kartenmaterialien aus großen Seelensteinen frei.",
+                "why": message("Unlocks Material Harvest (currently locked) for map materials from large soulstones."),
             },
         ]
         if material_need:
@@ -1239,7 +1249,7 @@ class ProgressionAdvisor:
         mode: str | None = None,
     ) -> dict[str, Any]:
         if goal not in VALID_GOALS:
-            raise ValueError(f"Unbekanntes Ziel {goal!r}. Erlaubt: {VALID_GOALS}")
+            raise ValueError(message("Unknown goal {}. Allowed: {}", f'{goal!r}', VALID_GOALS))
         acc = self._merge_account(account_state)
         modes = acc["modes_unlocked"]
         chars = acc["characters"]
@@ -1259,17 +1269,22 @@ class ProgressionAdvisor:
                 {
                     "priority": 1,
                     "action": (
-                        f"Titan Hunt V+0 für Prestige (~{benchmarks['titan_hunt_prestige_per_min'] // 1000}k/Min Ref.) "
-                        "und Titan-Materialien effizient farmen"
+                        message(
+                            "Farm Titan Hunt V+0 for prestige (~{}k/min benchmark) and Titan materials",
+                            benchmarks['titan_hunt_prestige_per_min'] // 1000,
+                        )
                     ),
                     "character": "sentinel",
                     "character_stage": "advanced",
                     "build_id": "sentinel_siege_recurve",
                     "unlocks": [],
                     "why": (
-                        f"Titan Hunt ist freigeschaltet (~{benchmarks['titan_hunt_prestige_per_min'] // 1000}k Prestige/Min "
-                        f"Ref. vs. ~{benchmarks['overlord_prestige_per_min'] // 1000}k Overlord und "
-                        f"~{benchmarks['endless_prestige_per_min'] // 1000}k Endless)."
+                        message(
+                            "Titan Hunt unlocked (~{}k prestige/min benchmark vs ~{}k Overlord and ~{}k Endless).",
+                            benchmarks['titan_hunt_prestige_per_min'] // 1000,
+                            benchmarks['overlord_prestige_per_min'] // 1000,
+                            benchmarks['endless_prestige_per_min'] // 1000,
+                        )
                     ),
                 }
             ]
@@ -1277,12 +1292,12 @@ class ProgressionAdvisor:
             if not modes.get("last_stand"):
                 roadmap.append({
                     "priority": len(roadmap) + 1,
-                    "action": "Last Stand ab Prestige 5 testen",
+                    "action": message("Try Last Stand at prestige 5"),
                     "character": "sentinel",
                     "character_stage": "advanced",
                     "build_id": "sentinel_siege_recurve",
                     "unlocks": ["last_stand"],
-                    "why": "Neuer Modus und Erfolgsfortschritt ab Prestige 5.",
+                    "why": message("New mode and achievement progress from prestige 5."),
                 })
             best = roadmap[0]
             return self._attach_next_best_step(
@@ -1300,8 +1315,13 @@ class ProgressionAdvisor:
                         "achievements": acc["achievements"],
                     },
                     "summary_de": (
-                        f"Bester nächster Schritt ({goal}): {best['action']} mit {best['character'].title()}. "
-                        f"{best['why']}"
+                        message(
+                            "Best next step ({}): {} with {}. {}",
+                            goal,
+                            best['action'],
+                            best['character'].title(),
+                            best['why'],
+                        )
                     ),
                 },
                 is_titan_hunt=True,
@@ -1312,46 +1332,49 @@ class ProgressionAdvisor:
             if not modes.get("titan_hunt"):
                 roadmap.append({
                     "priority": 1,
-                    "action": "Unholy Cathedral: 1. Ritual abschließen",
+                    "action": message("Complete the first Unholy Cathedral ritual"),
                     "character": "sentinel",
                     "character_stage": "advanced",
                     "build_id": "sentinel_siege_recurve",
                     "unlocks": ["titan_hunt"],
                     "why": (
-                        f"Öffnet Titan Hunt (~{benchmarks['titan_hunt_prestige_per_min'] // 1000}k Prestige/Min "
-                        f"Referenz vs. ~{benchmarks['overlord_prestige_per_min'] // 1000}k Overlord "
-                        f"und ~{benchmarks['endless_prestige_per_min'] // 1000}k Endless)."
+                        message(
+                            "Unlocks Titan Hunt (~{}k prestige/min benchmark vs ~{}k Overlord and ~{}k Endless).",
+                            benchmarks['titan_hunt_prestige_per_min'] // 1000,
+                            benchmarks['overlord_prestige_per_min'] // 1000,
+                            benchmarks['endless_prestige_per_min'] // 1000,
+                        )
                     ),
                 })
             if not chars.get("samurai", {}).get("unlocked", False):
                 roadmap.append({
                     "priority": len(roadmap) + 1,
-                    "action": "Sigil of Wickedness in Unholy Cathedral aktivieren (Samurai freischalten)",
+                    "action": message("Activate the Sigil of Wickedness in Unholy Cathedral (unlock Samurai)"),
                     "character": "sentinel",
                     "character_stage": "advanced",
                     "build_id": "sentinel_siege_recurve",
                     "unlocks": ["samurai"],
-                    "why": "Samurai liefert auf Lv 41 (21 Baumpunkte) Arduous Training (+40 % Prestige).",
+                    "why": message("Samurai grants Arduous Training (+40% prestige) at level 41 (21 tree points)."),
                 })
             if not modes.get("last_stand"):
                 roadmap.append({
                     "priority": len(roadmap) + 1,
-                    "action": "Last Stand ab Prestige 5 testen",
+                    "action": message("Try Last Stand at prestige 5"),
                     "character": "sentinel",
                     "character_stage": "advanced",
                     "build_id": "sentinel_siege_recurve",
                     "unlocks": ["last_stand"],
-                    "why": "Neuer Modus und Erfolgsfortschritt ab Prestige 5.",
+                    "why": message("New mode and achievement progress from prestige 5."),
                 })
             if not roadmap:
                 roadmap.append({
                     "priority": 1,
-                    "action": "Titan Hunt V+0 und Erfolge (133/483) ausbauen",
+                    "action": message("Advance Titan Hunt V+0 and achievements (133/483)"),
                     "character": "sentinel",
                     "character_stage": "advanced",
                     "build_id": "sentinel_siege_recurve",
                     "unlocks": [],
-                    "why": "Alle Kernmodi sind offen; nächster Hebel sind Meta-Runen und Titan Hunt.",
+                    "why": message("All core modes are open. Focus next on meta runes and Titan Hunt."),
                 })
             best = roadmap[0]
             return self._attach_next_best_step(
@@ -1369,8 +1392,13 @@ class ProgressionAdvisor:
                         "achievements": acc["achievements"],
                     },
                     "summary_de": (
-                        f"Bester nächster Schritt ({goal}): {best['action']} mit {best['character'].title()}. "
-                        f"{best['why']}"
+                        message(
+                            "Best next step ({}): {} with {}. {}",
+                            goal,
+                            best['action'],
+                            best['character'].title(),
+                            best['why'],
+                        )
                     ),
                 },
                 is_titan_hunt=False,
@@ -1395,7 +1423,7 @@ class ProgressionAdvisor:
                 stage = char_info.get("stage", "early")
                 prereq = None
                 if char == "samurai" and not char_info.get("unlocked", False):
-                    prereq = "Falls Samurai noch gesperrt: zuerst Sigil of Wickedness in Unholy Cathedral aktivieren."
+                    prereq = message("If Samurai is still locked, activate the Sigil of Wickedness in Unholy Cathedral first.")
                 build_id = _default_build_for_character(char, stage, ())
                 roadmap.append({
                     "priority": len(roadmap) + 1,
@@ -1415,19 +1443,27 @@ class ProgressionAdvisor:
                 return self._attach_next_best_step(
                     {
                         "goal": goal,
-                        "best_next_step": "Alle priorisierten Meta-Runen sind freigeschaltet",
+                        "best_next_step": message("All priority meta runes unlocked"),
                         "recommended_character": "sentinel",
                         "recommended_stage": "advanced",
                         "recommended_build_id": "sentinel_siege_recurve",
                         "roadmap": [],
-                        "summary_de": "Alle Kern-Meta-Runen (Arduous Training, Efficient Extraction, Material Harvest, +30 % Trio) sind aktiv.",
+                        "summary_de": message(
+                            "All core meta runes (Arduous Training, Efficient Extraction, Material Harvest, +30% trio) are active.",
+                        ),
                     },
                     is_titan_hunt=is_titan_hunt,
                 )
             best = roadmap[0]
             action = (
-                f"{best['character'].replace('_', ' ').title()} auf Lv {best['target_level']} "
-                f"({best['tree_points_needed']} Baumpunkte) -> {best['rune_name']} ({best['benefit']})"
+                message(
+                    "{} level {} ({} tree points) -> {} ({})",
+                    best['character'].replace('_', ' ').title(),
+                    best['target_level'],
+                    best['tree_points_needed'],
+                    best['rune_name'],
+                    best['benefit'],
+                )
             )
             return self._attach_next_best_step(
                 {
@@ -1439,7 +1475,7 @@ class ProgressionAdvisor:
                     "roadmap": roadmap,
                     "locked_runes": sorted(acc["locked_runes"]),
                     "summary_de": (
-                        f"Optimaler Meta-Runen-Schritt: {action}. "
+                        message("Best meta rune step: {}. ", action)
                         + (f"{best['prerequisite']} " if best["prerequisite"] else "")
                         + best["why"]
                     ),
@@ -1454,16 +1490,16 @@ class ProgressionAdvisor:
             if modes.get("titan_hunt"):
                 roadmap.append({
                     "priority": 1,
-                    "action": "Titan Hunt V+0 für Prestige (~158k/Min Ref.) und zufällige Materialien farmen",
+                    "action": message("Farm Titan Hunt V+0 for prestige (~158k/min benchmark) and random materials"),
                     "character": "sentinel",
                     "character_stage": "advanced",
                     "build_id": "sentinel_siege_recurve",
-                    "why": "Höchster Prestige/Min-Referenzwert; 3 Durchläufe gegen gesamte Echtzeit inkl. Fehlversuche messen.",
+                    "why": message("Highest prestige/min benchmark. Time three runs including failures."),
                 })
             if tier7 is False:
                 roadmap.append({
                     "priority": len(roadmap) + 1,
-                    "action": "Erfolg für Fluch-Stufe VII freischalten, danach 4/4/5/5/6/6/6 (Summe 36) setzen",
+                    "action": message("Unlock the Curse tier VII achievement, then set 4/4/5/5/6/6/6 (36 total)"),
                     "character": "sentinel",
                     "character_stage": "advanced",
                     "build_id": "sentinel_siege_recurve",
@@ -1472,19 +1508,21 @@ class ProgressionAdvisor:
             else:
                 roadmap.append({
                     "priority": len(roadmap) + 1,
-                    "action": "Fluch I-VII mit 4/4/5/5/6/6/6 (Summe 36) für +600 % Prestige / +365 % kleine Seelensteine testen",
+                    "action": message(
+                        "Test Curse I-VII at 4/4/5/5/6/6/6 (36 total) for +600% prestige and +365% minor soulstones",
+                    ),
                     "character": "sentinel",
                     "character_stage": "advanced",
                     "build_id": "sentinel_siege_recurve",
-                    "why": curse_cmp["summary_de"] + " Falls VII im Menü noch gesperrt ist, zuerst deren Erfolg holen.",
+                    "why": curse_cmp["summary_de"] + message(" Get the achievement first if VII is still locked in the menu."),
                 })
             roadmap.append({
                 "priority": len(roadmap) + 1,
-                "action": "Rotes Overlord-Portal bis Runde 4 für große Seelensteine laufen",
+                "action": message("Take the red Overlord portal through round 4 for large soulstones"),
                 "character": "sentinel",
                 "character_stage": "advanced",
                 "build_id": "sentinel_siege_recurve",
-                "why": "Stabile Ausbeute an großen Seelensteinen (Sentinel Overlord 5 / Necromancer Overlord 3).",
+                "why": message("Reliable large soulstone yield (Sentinel Overlord 5 / Necromancer Overlord 3)."),
             })
             if is_titan_hunt:
                 roadmap.extend(
@@ -1495,11 +1533,11 @@ class ProgressionAdvisor:
             else:
                 roadmap.append({
                     "priority": len(roadmap) + 1,
-                    "action": "Unholy Cathedral 1. Ritual abschließen -> Titan Hunt V+0 öffnen",
+                    "action": message("Finish the first Unholy Cathedral ritual to open Titan Hunt V+0"),
                     "character": "sentinel",
                     "character_stage": "advanced",
                     "build_id": "sentinel_siege_recurve",
-                    "why": "Steigert Prestige/Min-Referenz von ~89k (Overlord) auf ~158k (Titan Hunt).",
+                    "why": message("Raises the prestige/min benchmark from ~89k (Overlord) to ~158k (Titan Hunt)."),
                 })
             best = roadmap[0]
             return self._attach_next_best_step(
@@ -1512,7 +1550,7 @@ class ProgressionAdvisor:
                     "curse_comparison": curse_cmp,
                     "benchmarks": benchmarks,
                     "roadmap": roadmap,
-                    "summary_de": f"Bester Farm-Schritt: {best['action']}. {best['why']}",
+                    "summary_de": message("Best farming step: {}. {}", best['action'], best['why']),
                 },
                 is_titan_hunt=is_titan_hunt,
             )
@@ -1524,9 +1562,13 @@ class ProgressionAdvisor:
             {
                 "priority": 1,
                 "action": (
-                    f"High-Curse-/Overlord-Push mit Sentinel (Fluch {sentinel.get('best_curse', 44)} / "
-                    f"Overlord {sentinel.get('best_overlord', 5)}) oder Necromancer "
-                    f"(Fluch {necro.get('best_curse', 48)} / Overlord {necro.get('best_overlord', 3)})"
+                    message(
+                        "Push high Curse/Overlord with Sentinel (Curse {} / Overlord {}) or Necromancer (Curse {} / Overlord {})",
+                        sentinel.get('best_curse', 44),
+                        sentinel.get('best_overlord', 5),
+                        necro.get('best_curse', 48),
+                        necro.get('best_overlord', 3),
+                    )
                 ),
                 "character": "sentinel",
                 "character_stage": "advanced",
@@ -1534,29 +1576,30 @@ class ProgressionAdvisor:
                 "alternative_character": "necromancer",
                 "alternative_build_id": "necromancer_shadow_doom",
                 "why": (
-                    "Getrennte Profilrekorde (Sentinel 8:56 vs. Necromancer 7:40) erlauben keine "
-                    "pauschale Prestige/Std-Ableitung; bei wiederholten Fehlversuchen eine Stufe zurück."
+                    message(
+                        "Separate records (Sentinel 8:56 vs Necromancer 7:40) cannot predict prestige per hour. Drop a tier after repeated failures.",
+                    )
                 ),
             },
             {
                 "priority": 2,
                 "action": (
-                    "Titan Hunt V+0+ pushen"
+                    message("Push Titan Hunt V+0+")
                     if modes.get("titan_hunt")
-                    else "1. Ritual in Unholy Cathedral für Titan Hunt V+0 abschließen"
+                    else message("Finish the first ritual in Unholy Cathedral for Titan Hunt V+0")
                 ),
                 "character": "sentinel",
                 "character_stage": "advanced",
                 "build_id": "sentinel_siege_recurve",
-                "why": "Endgame-Skalierung mit Krit > 100 % (Mehrfachkrits) und stabilen Defensiv-Layern.",
+                "why": message("Endgame scaling with crit above 100% (multiple crits) and reliable defenses."),
             },
             {
                 "priority": 3,
-                "action": "Last Stand (ab Prestige 5) mit defensivem Runen-Setup testen",
+                "action": message("Test Last Stand (from prestige 5) with defensive runes"),
                 "character": "sentinel",
                 "character_stage": "advanced",
                 "build_id": "sentinel_siege_recurve",
-                "why": "Bietet klare Belastungsprobe für Dash Mastery, Armor/Block und konstante DPS.",
+                "why": message("Tests Dash Mastery, armor/block and sustained DPS."),
             },
         ]
         best = roadmap[0]
@@ -1568,7 +1611,7 @@ class ProgressionAdvisor:
                 "recommended_stage": best["character_stage"],
                 "recommended_build_id": best["build_id"],
                 "roadmap": roadmap,
-                "summary_de": f"Push-Plan: {best['action']}. {best['why']}",
+                "summary_de": message("Push plan: {}. {}", best['action'], best['why']),
             },
             is_titan_hunt=is_titan_hunt,
         )
@@ -1637,10 +1680,10 @@ class ProgressionAdvisor:
         for raw in runes:
             rid = self._resolve_rune_id(raw)
             if rid is None:
-                errors.append(f"Unbekannte Rune: {raw!r}")
+                errors.append(message("Unknown rune: {}", f'{raw!r}'))
                 continue
             if rid in seen:
-                errors.append(f"Doppelte Rune im Set: {self.runes[rid]['name']}")
+                errors.append(message("Duplicate rune in set: {}", self.runes[rid]['name']))
                 continue
             seen.add(rid)
             info = self.runes[rid]
@@ -1656,8 +1699,7 @@ class ProgressionAdvisor:
             if is_locked:
                 locked_found.append(info["name"])
                 errors.append(
-                    f"Rune gesperrt: {info['name']} ({info.get('unlock_requirement', 'noch freizuschalten')}). "
-                    "Freies Test-Preset nutzen und Hauptpreset nicht überschreiben."
+                    message("Locked rune: {} ({}). Use a spare test preset to keep your main preset intact.", info['name'], info.get('unlock_requirement', message('unlock required')))
                 )
 
             resolved.append({
@@ -1671,15 +1713,15 @@ class ProgressionAdvisor:
 
         if points_used > budget:
             errors.append(
-                f"Runenpunkte überschritten: {points_used}/{budget} Punkte verwendet."
+                message("Rune point limit exceeded: {}/{} points used.", points_used, budget)
             )
         if v_used > v_max:
             errors.append(
-                f"Zu viele Versatility-Runen (Zahnräder oben): {v_used}/{v_max} Plätze."
+                message("Too many Versatility runes (top gears): {}/{} slots.", v_used, v_max)
             )
         if t_used > t_max:
             errors.append(
-                f"Zu viele Tenacity-Runen: {t_used}/{t_max} Plätze."
+                message("Too many Tenacity runes: {}/{} slots.", t_used, t_max)
             )
 
         metrics = self.compute_skill_type_metrics(active_skills)
@@ -1692,34 +1734,46 @@ class ProgressionAdvisor:
                 if metrics["distinct_skill_types"] < req_types:
                     blocked_by_patch = True
                     errors.append(
-                        f"1.5d2 Patch-Sperre: Generalist erfordert >= {req_types} verschiedene Skilltypen "
-                        f"(+80 %), aktuelles Set erreicht nur {metrics['distinct_skill_types']} Typen."
+                        message(
+                            "Patch 1.5d2 restriction: Generalist requires at least {} distinct skill types (+80%). This set has only {}.",
+                            req_types,
+                            metrics['distinct_skill_types'],
+                        )
                     )
                 else:
                     patch_notes.append(
-                        f"1.5d2 Generalist aktiv: {metrics['distinct_skill_types']} >= {req_types} Typen (+80 %)."
+                        message("1.5d2 Generalist active: {} >= {} types (+80%).", metrics['distinct_skill_types'], req_types)
                     )
             else:
                 if character_stage == "early":
                     blocked_by_patch = True
                     errors.append(
-                        f"1.5d2 Patch-Sperre: Generalist (ab >= {req_types} Typen) ist für Early-Charaktere ungeeignet."
+                        message(
+                            "Patch 1.5d2 restriction: Generalist requires {} types and is unsuitable for early characters.",
+                            req_types,
+                        )
                     )
                 else:
                     warnings.append(
-                        f"1.5d2 Generalist: Vor dem Run mindestens {req_types} verschiedene Skilltypen prüfen, sonst wirkungslos."
+                        message("1.5d2 Generalist needs {} distinct skill types to work. Check before starting.", req_types)
                     )
 
         if "synchrony" in seen:
             if active_skills:
                 patch_notes.append(
-                    f"1.5d2 Synchrony: {metrics['repeated_skill_types']} Wiederholungen -> "
-                    f"+{metrics['synchrony_bonus_pct']:.1f} % Schaden (Max +30 %)."
+                    message(
+                        "1.5d2 Synchrony: {} repeats -> +{}% damage (cap +30%).",
+                        metrics['repeated_skill_types'],
+                        f"{metrics['synchrony_bonus_pct']:.1f}",
+                    )
                 )
                 if metrics["repeated_skill_types"] < 4:
                     warnings.append(
-                        f"Synchrony bringt mit nur {metrics['repeated_skill_types']} Wiederholungen "
-                        f"nur +{metrics['synchrony_bonus_pct']:.1f} % (2 Punkte teuer)."
+                        message(
+                            "With {} repeats, Synchrony grants only +{}% for 2 points.",
+                            metrics['repeated_skill_types'],
+                            f"{metrics['synchrony_bonus_pct']:.1f}",
+                        )
                     )
             else:
                 patch_notes.append(self.patch_rules["synchrony"]["note"])
@@ -1731,8 +1785,11 @@ class ProgressionAdvisor:
                 exec_bonus_pct = round(max(0, distinct_debuffs) * per_debuff, 2)
                 if distinct_debuffs < 3:
                     warnings.append(
-                        f"1.5d2 Executioner: Nur {distinct_debuffs} verschiedene Debuff-Typen -> "
-                        f"+{exec_bonus_pct:.1f} % (zählt Typen, nicht Blutungsstapel)."
+                        message(
+                            "1.5d2 Executioner: Only {} distinct debuff types -> +{}% (counts types regardless of Bleed stacks).",
+                            distinct_debuffs,
+                            f'{exec_bonus_pct:.1f}',
+                        )
                     )
 
         if "multi_cast_mastery" in seen:
@@ -1742,18 +1799,21 @@ class ProgressionAdvisor:
             patch_notes.append(self.patch_rules["divine_legacy"]["warning"])
             if planned_divine_legacy_interval is not None and planned_divine_legacy_interval != 30:
                 warnings.append(
-                    f"1.5d2 Korrektur: Divine Legacy triggert alle 30 Level, nicht alle {planned_divine_legacy_interval} Level."
+                    message(
+                        "1.5d2 correction: Divine Legacy triggers every 30 levels instead of every {} levels.",
+                        planned_divine_legacy_interval,
+                    )
                 )
 
         # Stage-specific rune guards
         if character_stage == "early":
             if "weapon_expert" in seen:
                 warnings.append(
-                    "Early-Charakter: Weapon Expert nur nutzen, wenn Waffe 2+ bzw. zweiter Waffenskill sinnvoll freigeschaltet ist."
+                    message("Early character: Use Weapon Expert only if weapon 2+ or a useful second weapon skill is unlocked.")
                 )
             if "reckless_abandon" in seen:
                 warnings.append(
-                    "Early-Charakter: Reckless Abandon erhöht erlittenen Schaden und gefährdet schnelles sicheres Leveln."
+                    message("Early character: Reckless Abandon increases incoming damage and makes leveling riskier.")
                 )
 
         metrics["executioner_bonus_pct"] = exec_bonus_pct
@@ -1776,7 +1836,7 @@ class ProgressionAdvisor:
             "patch_notes_1_5d2": patch_notes,
             "synergy_metrics": metrics,
             "preset_guidance": (
-                "Änderungen immer in einem freien Test-Preset prüfen; das bisherige Hauptpreset erhalten."
+                message("Test changes in a spare preset to preserve the main preset.")
             ),
         }
 
@@ -1786,7 +1846,8 @@ class ProgressionAdvisor:
             "patch": self.data["meta_overview_1_5d2"]["patch"],
             "real_1_5d2_meta": list(self.data["meta_overview_1_5d2"]["real_1_5d2_meta"]),
             "outdated_pre_1_5d_traps": list(self.data["meta_overview_1_5d2"]["outdated_pre_1_5d_traps"]),
-            "tier_list_context": dict(self.data["meta_overview_1_5d2"]["tier_list_context"]),
+            "tier_list_context": dict(self.data["meta_overview_1_5d2"].get("tier_list_context", {})),
+            "mode_benchmarks": dict(self.data.get("mode_benchmarks", {})),
             "patch_rules_1_5d2": dict(self.patch_rules),
         }
 
@@ -1923,7 +1984,7 @@ class ProgressionAdvisor:
             pair = _RE_DELTA_PAIR.search(effect_text)
             if pair:
                 delta = int(pair.group(2)) - int(pair.group(1))
-            elif "unklar" not in effect_text.casefold() and "?" not in effect_text:
+            elif "unclear" not in effect_text.casefold() and "?" not in effect_text:
                 m = _RE_SINGLE_NUM.search(effect_text)
                 if m:
                     delta = int(m.group(1))
@@ -2042,13 +2103,13 @@ class ProgressionAdvisor:
             if name == "Touch of Wrath":
                 if low_hp:
                     score -= 26.0
-                    reason = "Touch of Wrath (-20 Rüstung) bei wenig HP vermeiden; Touch of Evil klar sicherer."
+                    reason = message("Avoid Touch of Wrath (-20 armor) at low HP. Touch of Evil is safer.")
                 elif character_stage == "early" or goal == "high_curse_push":
                     score -= 14.0
-                    reason = "Touch of Wrath (-20 Rüstung) zu riskant für Early/High-Curse; Touch of Evil bevorzugen."
+                    reason = message("Touch of Wrath (-20 armor) is risky early or at high Curse. Prefer Touch of Evil.")
             elif name == "Touch of Decadence" and critical_hp:
                 score = 96.0
-                reason = "Kritische HP: +40 % Bewegungstempo über Touch of Decadence sichert Ausweichen."
+                reason = message("Critical HP: +40% movement speed from Touch of Decadence helps you dodge.")
             return {
                 "name": name,
                 "canonical_id": card["id"],
@@ -2072,7 +2133,7 @@ class ProgressionAdvisor:
                     "score": 0.0,
                     "affected_skills": [name],
                     "warnings": warnings,
-                    "reason": f"{name} ist bereits in der Skillleiste.",
+                    "reason": message("{} is already on the bar.", name),
                     "off_build_filler": True,
                     "source": syn_source,
                     "synergy_score": syn_score,
@@ -2085,7 +2146,7 @@ class ProgressionAdvisor:
                     "score": 0.0,
                     "affected_skills": [name],
                     "warnings": warnings,
-                    "reason": "Alle 6 aktiven Plätze sind belegt – kein blinder Skilltausch.",
+                    "reason": message("All six active slots are full. Check before swapping."),
                     "off_build_filler": True,
                     "source": syn_source,
                     "synergy_score": syn_score,
@@ -2098,21 +2159,21 @@ class ProgressionAdvisor:
                 skill_types_low = {t.casefold() for t in self.get_skill_types(name)}
                 if character_stage == "early" and "area" in skill_types_low:
                     score += 3.0
-                reason = f"Kern-Skill für {build['weapon']} ({build['archetype']}) auf freiem Platz."
+                reason = message("Core skill for {} ({}) in an open slot.", build['weapon'], build['archetype'])
                 off_build = False
             elif low_hp and name in DEFENSIVE_ACTIVES:
                 score = 88.0
-                reason = f"Wenig HP ({hp_percent:.0f} %): {name} liefert unmittelbaren Defensivschutz auf freiem Platz."
+                reason = message("Low HP ({}%). {} provides immediate defense in an open slot.", f'{hp_percent:.0f}', name)
                 off_build = False
             elif name in bidx["fallback_rank"]:
                 rank_idx = bidx["fallback_rank"][name]
                 score = 78.0 - rank_idx * 2.0
-                reason = f"Passender Ersatz-Skill für {build['weapon']} auf freiem Platz."
+                reason = message("Suitable fallback skill for {} in an open slot.", build['weapon'])
                 off_build = False
             elif name in bidx["avoid"]:
                 score = 15.0
-                reason = f"Off-Build-Füllskill ({name}) für {build['weapon']} – freien Platz nicht blind belegen!"
-                warnings.append(f"Off-Build-Schutz: {name} passt nicht zum Build {build_id}.")
+                reason = message("Off-build filler ({}) for {}. Save the open slot.", name, build['weapon'])
+                warnings.append(message("{} does not fit build {}.", name, build_id))
                 off_build = True
             else:
                 # Full 409-card tag, archetype & status synergy evaluation
@@ -2128,18 +2189,18 @@ class ProgressionAdvisor:
                         48.0 + syn_score * 0.55 + (6.0 if character_stage == "early" and "area" in skill_types_low else 0.0),
                     )
                     matched_labels = ", ".join(t.title() for t in (tag_overlap or arch_overlap))
-                    reason = f"On-Tag-Synergie ({matched_labels}) für {build['weapon']}."
+                    reason = message("Matching tags ({}) for {}.", matched_labels, build['weapon'])
                     off_build = False
                 elif len(tag_overlap) >= 1 or (len(arch_overlap) >= 2 and syn_score >= 18.0):
                     score = min(44.0, 26.0 + syn_score * 0.50)
                     matched_labels = ", ".join(t.title() for t in (tag_overlap or arch_overlap or stat_overlap))
-                    reason = f"Teil-Synergie ({matched_labels}), aber schwächer als Kern-Skills – Reroll prüfen."
-                    warnings.append(f"Off-Build-Schutz: {name} hat nur schwache Teil-Synergie mit {build_id}.")
+                    reason = message("Partial synergy ({}), weaker than core skills. Consider a reroll.", matched_labels)
+                    warnings.append(message("{} has only weak synergy with {}.", name, build_id))
                     off_build = True
                 else:
                     score = 16.0 if (self.synergy_catalog and self.synergy_catalog.is_nuisance(name)) else 24.0
-                    reason = f"Schwacher Off-Build-Skill ({name}) ohne klare Build-Synergie – besser Reroll/Passiv."
-                    warnings.append(f"Off-Build-Schutz: {name} hat keine ausreichende Synergie mit {build_id}.")
+                    reason = message("Weak off-build skill ({}) with little synergy. Consider a reroll or passive.", name)
+                    warnings.append(message("{} lacks sufficient synergy with {}.", name, build_id))
                     off_build = True
 
             # On critical HP, slightly damp offensive active picks so immediate survival passives can win
@@ -2162,13 +2223,13 @@ class ProgressionAdvisor:
         # 3. Passive cards
         if kind != "passive":
             return {
-                "name": name or "Unklar",
+                "name": name or message("Unknown"),
                 "canonical_id": card["id"],
                 "kind": "unknown",
                 "score": None,
                 "affected_skills": [],
-                "warnings": ["Unbekannte Karte – Erkennung prüfen."],
-                "reason": "Unbekannte Karte – keine blinde Auswahl.",
+                "warnings": [message("Unknown card. Check recognition.")],
+                "reason": message("Unknown card. Review manually."),
                 "off_build_filler": False,
                 "in_catalog": bool(card.get("in_catalog", False)),
                 "resolution_tier": card.get("resolution_tier", "unknown"),
@@ -2183,8 +2244,8 @@ class ProgressionAdvisor:
                 "kind": kind,
                 "score": 12.0,
                 "affected_skills": [],
-                "warnings": [f"Kein aktiver {sc_label}-Skill in der Leiste."],
-                "reason": f"{name} ({sc_label}) trifft keinen aktiven Skill in deiner Leiste.",
+                "warnings": [message("No active {} skill on the bar.", sc_label)],
+                "reason": message("{} ({}) affects no active skills on your bar.", name, sc_label),
                 "off_build_filler": False,
                 "source": syn_source,
                 "synergy_score": syn_score,
@@ -2198,7 +2259,7 @@ class ProgressionAdvisor:
             dst = card["target_type"]
             if not src or not dst:
                 warnings.append(
-                    "1.5d2 Skill-Chain-Regel: Richtung (Quelle -> Ziel) fehlt; ohne Richtung keine Bewertung."
+                    message("1.5d2 Skill Chain needs a direction (source -> target) for scoring.")
                 )
                 return {
                     "name": name,
@@ -2207,7 +2268,7 @@ class ProgressionAdvisor:
                     "score": None,
                     "affected_skills": [],
                     "warnings": warnings,
-                    "reason": "Skill Chain ohne Richtungsangabe (Quelle -> Ziel) – Enthaltung.",
+                    "reason": message("Skill Chain direction missing (source -> target). Abstain."),
                     "off_build_filler": False,
                     "source": syn_source,
                     "synergy_score": syn_score,
@@ -2223,7 +2284,7 @@ class ProgressionAdvisor:
             affected = list(dict.fromkeys(src_skills + dst_skills))
             if active_canonical and (not src_skills or not dst_skills):
                 warnings.append(
-                    f"Skill Chain {src} -> {dst}: Quell- oder Zieltyp fehlt in der aktiven Leiste."
+                    message("Skill Chain {} -> {} lacks the source or target type on the bar.", src, dst)
                 )
                 return {
                     "name": f"{name} ({src} -> {dst})",
@@ -2232,7 +2293,7 @@ class ProgressionAdvisor:
                     "score": 12.0,
                     "affected_skills": affected,
                     "warnings": warnings,
-                    "reason": f"Tote Skill Chain ({src} -> {dst}): nicht beide Typen aktiv.",
+                    "reason": message("Inactive Skill Chain ({} -> {}). Both types must be active.", src, dst),
                     "off_build_filler": False,
                     "source": syn_source,
                     "synergy_score": syn_score,
@@ -2242,14 +2303,14 @@ class ProgressionAdvisor:
             delta = card["delta"]
             if rarity in expected_chances and delta is not None and int(delta) != expected_chances[rarity]:
                 warnings.append(
-                    f"1.5d2 Skill Chain ({rarity}) erwartet {expected_chances[rarity]} %, angezeigt {delta} %."
+                    message("1.5d2 Skill Chain ({}) expects {}%, display shows {}%.", rarity, expected_chances[rarity], delta)
                 )
             base = bidx["passive_weights"].get(norm(name), 56.0)
             score = base
             if character_stage == "early":
                 score -= 22.0
                 warnings.append(
-                    "Early-Schutz: Skill Chain lohnt erst mit ausgebauter Leiste; Frequenz/Fläche vorziehen."
+                    message("Early game: Skill Chain needs a developed bar. Prefer frequency or area.")
                 )
             else:
                 if delta is not None and delta > 0:
@@ -2259,7 +2320,7 @@ class ProgressionAdvisor:
                 elif len(src_skills) >= 2:
                     score += 3.0
             warnings.append(
-                "1.5d2 Hinweis: Durch Skill Chain ausgelöste Skills können keinen Multicast ausführen."
+                message("Skills triggered by Skill Chain cannot multicast in 1.5d2.")
             )
             return {
                 "name": f"{name} ({src} -> {dst})",
@@ -2269,8 +2330,13 @@ class ProgressionAdvisor:
                 "affected_skills": affected,
                 "warnings": warnings,
                 "reason": (
-                    f"Skill Chain {src} ({len(src_skills)}) -> {dst} ({len(dst_skills)}): "
-                    "Zusatzauslösung ohne Multicast auf dem Zielskill."
+                    message(
+                        "Skill Chain {} ({}) -> {} ({}) grants an extra trigger without Multicast on the target skill.",
+                        src,
+                        len(src_skills),
+                        dst,
+                        len(dst_skills),
+                    )
                 ),
                 "off_build_filler": False,
                 "source": syn_source,
@@ -2304,8 +2370,8 @@ class ProgressionAdvisor:
                     "kind": kind,
                     "score": 10.0,
                     "affected_skills": [],
-                    "warnings": [f"Zielskill für {name} ist nicht aktiv in der Leiste."],
-                    "reason": f"{name} trifft keinen aktiven Skill in deiner Leiste.",
+                    "warnings": [message("Target skill for {} is missing from the bar.", name)],
+                    "reason": message("{} affects no active skill on your bar.", name),
                     "off_build_filler": False,
                     "source": syn_source,
                     "synergy_score": syn_score,
@@ -2338,7 +2404,7 @@ class ProgressionAdvisor:
                 score += 5.0
             elif name == "Leviathan":
                 score -= 20.0
-                warnings.append("Early-Schutz: Leviathan senkt Bewegungstempo und gefährdet sicheres Leveln.")
+                warnings.append(message("Early game: Leviathan lowers movement speed and makes leveling riskier."))
             elif name == "Bloodshed" and "bleed" not in build["archetype"].casefold():
                 score -= 8.0
         else:
@@ -2363,53 +2429,59 @@ class ProgressionAdvisor:
                 score -= 12.0
 
         # 1.5d2 Critical Chance > 100 % multi-crit note
-        reason = f"{name} stärkt {', '.join(affected) if card['targets'] and affected else 'alle aktiven Angriffe'}."
+        reason = message("{} boosts {}.", name, ', '.join(affected) if card['targets'] and affected else message('all active attacks'))
         if not card["targets"]:
             reason = {
-                "Magnetic": "Mehr Erfahrung und größerer Sammelradius.",
-                "Agile": "Mehr Bewegungstempo zum Ausweichen.",
-                "Relentless": "Höhere Angriffsfrequenz.",
-                "Lethality": "Höhere Chance auf kritische Treffer.",
-                "Merciless": "Mehr Schaden bei kritischen Treffern.",
-                "Multi Cast": "Mehrfachauslösungen werden wahrscheinlicher.",
-                "Expansive": "Angriffe decken eine größere Fläche ab.",
-                "Behemoth": "Mehr maximales Leben.",
-            }.get(name, f"{name} nach Build-Gewichtung.")
+                "Magnetic": message("More experience and a larger pickup radius."),
+                "Agile": message("More movement speed for dodging."),
+                "Relentless": message("Higher attack frequency."),
+                "Lethality": message("Higher critical hit chance."),
+                "Merciless": message("More damage on critical hits."),
+                "Multi Cast": message("More frequent multicasts."),
+                "Expansive": message("Attacks cover a larger area."),
+                "Behemoth": message("More maximum health."),
+            }.get(name, message("{} based on build weight.", name))
         if name == "Bloodshed" and not low_hp:
             if "bleed" in (bidx["synergy_archetypes"] | bidx["status_synergies"]):
                 score += 6.0
-                reason = "Blutung passt zum Zielprofil."
+                reason = message("Bleed fits the target profile.")
             elif (bidx["synergy_archetypes"] & {"physical", "projectile"}) and character_stage == "advanced":
                 score += 4.0
-                reason = "Blutung ergänzt das Projektilprofil."
+                reason = message("Bleed complements the projectile profile.")
         if name in ("Lethality", "Critical Chance") and current_crit_chance >= 100.0:
             warnings.append(
-                f"1.5d2 Mehrfachkrit: Bei {current_crit_chance:.0f} % Kritchance bleibt weitere Kritchance für Mehrfachkrits stark (nicht auf Multicast übertragen)."
+                message(
+                    "At {}% crit chance, extra chance still helps multiple crits in 1.5d2. Multicast uses separate rules.",
+                    f'{current_crit_chance:.0f}',
+                )
             )
-            reason = f"Kritchance > 100 % ({current_crit_chance:.0f} %): skaliert in 1.5d2 weiter über Mehrfachkrits."
+            reason = message(
+                "Crit chance above 100% ({}%) still scales with multiple crits in 1.5d2.",
+                f'{current_crit_chance:.0f}',
+            )
 
         # Low HP survival priority (aligned with soulstone-regeln.md)
         if low_hp:
             if name == "Agile":
                 score += 48.0 if critical_hp else 38.0
-                reason = f"Wenig HP ({hp_percent:.0f} %): mehr Bewegungstempo sichert Ausweichen vor Treffern."
+                reason = message("Low HP ({}%). More movement speed helps you dodge.", f'{hp_percent:.0f}')
             elif name in ("Resilient", "Unbreakable"):
                 score += 46.0 if critical_hp else 36.0
-                reason = f"Wenig HP ({hp_percent:.0f} %): mehr Rüstung reduziert eingehenden Schaden direkt."
+                reason = message("Low HP ({}%). More armor directly reduces damage taken.", f'{hp_percent:.0f}')
             elif name == "Indomitable":
                 score += 40.0 if critical_hp else 30.0
-                reason = f"Wenig HP ({hp_percent:.0f} %): Blockkraft schützt vor Einzelspitzen."
+                reason = message("Low HP ({}%). Block power protects against single damage spikes.", f'{hp_percent:.0f}')
             elif name == "Behemoth":
                 score += 28.0 if critical_hp else 20.0
                 reason = (
-                    f"Wenig HP ({hp_percent:.0f} %): mehr Maximalleben (Hinweis: nur bei belegter Heilwirkung als Heilung werten)."
+                    message("Low HP ({}%). More maximum health. Count as healing only if confirmed.", f'{hp_percent:.0f}')
                 )
             elif name in FORTITUDE_SURVIVAL_PASSIVES or card.get("matched_keyword") == "fortitude":
                 score += 28.0 if critical_hp else 20.0
-                reason = f"Wenig HP ({hp_percent:.0f} %): Fortitude stärkt Rüstung/Standhaftigkeit gegen Schaden."
+                reason = message("Low HP ({}%). Fortitude boosts armor and resilience.", f'{hp_percent:.0f}')
             elif name == "Leviathan":
                 score -= 45.0 if critical_hp else 35.0
-                reason = f"Wenig HP ({hp_percent:.0f} %): Leviathan (-Bewegungstempo) stark meiden!"
+                reason = message("Low HP ({}%). Avoid the movement penalty from Leviathan.", f'{hp_percent:.0f}')
             elif critical_hp:
                 score -= 10.0
 
@@ -2445,9 +2517,9 @@ class ProgressionAdvisor:
         level: int = 1,
     ) -> dict[str, Any]:
         if goal not in VALID_GOALS:
-            raise ValueError(f"Unbekanntes Ziel {goal!r}. Erlaubt: {VALID_GOALS}")
+            raise ValueError(message("Unknown goal {}. Allowed: {}", f'{goal!r}', VALID_GOALS))
         if character_stage not in VALID_STAGES:
-            raise ValueError(f"Unbekannter character_stage {character_stage!r}. Erlaubt: {VALID_STAGES}")
+            raise ValueError(message("Unknown character_stage {}. Allowed: {}", f'{character_stage!r}', VALID_STAGES))
 
         active_canonical = tuple(self._canonical_name(s) for s in active_skills if s)
         active_set = frozenset(active_canonical)
@@ -2493,7 +2565,7 @@ class ProgressionAdvisor:
             scored.setdefault("in_catalog", bool(card.get("in_catalog", False)))
             scored.setdefault("resolution_tier", card.get("resolution_tier", "unknown"))
             scored["position"] = POSITIONS[idx] if idx < 3 else f"slot_{idx}"
-            scored["position_de"] = POSITIONS_DE[idx] if idx < 3 else f"Platz {idx + 1}"
+            scored["position_de"] = message(POSITION_LABELS[idx]) if idx < 3 else message("Slot {}", idx + 1)
             card_scores.append(scored)
             for w in scored["warnings"]:
                 if w not in all_warnings:
@@ -2508,13 +2580,13 @@ class ProgressionAdvisor:
         chosen_card: str | None = None
         score_delta = 0.0
         affected_skills: list[str] = []
-        learning_tip_de = "Angebot unklar – lieber manuell prüfen als blind klicken."
+        learning_tip_de = message("Unclear offer. Review manually before choosing.")
 
         if not valid_entries:
             learning_tip_de = (
                 all_warnings[0]
                 if all_warnings
-                else "Keine verlässlich bewertbare Karte erkannt – Enthaltung."
+                else message("No card could be scored reliably. Abstain.")
             )
         else:
             all_active = all(c["kind"] == "active" for c in normalized)
@@ -2527,17 +2599,17 @@ class ProgressionAdvisor:
                 if passive_available:
                     recommendation = "press_t"
                     learning_tip_de = (
-                        "Alle 6 Skillplätze sind voll – mit T direkt zu den Passiven wechseln und Rerolls sparen."
+                        message("All six slots are full. Press T to switch to passives and save rerolls.")
                     )
                 elif rerolls_left > 0:
                     recommendation = "reroll"
                     learning_tip_de = (
-                        "Alle 6 Plätze belegt und nur aktive Skills im Angebot – Reroll statt blindem Tausch."
+                        message("All six slots are full and only active skills are offered. Reroll to avoid an uncertain swap.")
                     )
                 else:
                     recommendation = "abstain"
                     learning_tip_de = (
-                        "Alle 6 Plätze belegt – kein belegter Tauschvorteil, manuell prüfen."
+                        message("All six slots are full. Check manually for a worthwhile swap.")
                     )
             # Off-build filler protection when slots are still free!
             elif all_active and best_row["score"] < OFF_BUILD_MIN_SCORE:
@@ -2546,20 +2618,30 @@ class ProgressionAdvisor:
                 if rerolls_left > 0:
                     recommendation = "reroll"
                     learning_tip_de = (
-                        f"Off-Build-Schutz ({build['weapon']}): {off_names} nicht blind in freie Slots nehmen – "
-                        f"Reroll nutzen ({rerolls_left} verbleibend)."
+                        message(
+                            "For {}, skip {} and reroll ({} left) to save the open slots.",
+                            build['weapon'],
+                            off_names,
+                            rerolls_left,
+                        )
                     )
                 elif passive_available:
                     recommendation = "press_t"
                     learning_tip_de = (
-                        f"Off-Build-Schutz ({build['weapon']}): Keine Rerolls mehr – mit T auf Passive wechseln "
-                        f"statt {off_names} zu nehmen."
+                        message(
+                            "For {}, no rerolls remain. Press T to switch to passives and skip {}.",
+                            build['weapon'],
+                            off_names,
+                        )
                     )
                 else:
                     recommendation = "abstain"
                     learning_tip_de = (
-                        f"Off-Build-Schutz ({build['weapon']}): Nur schwache Off-Build-Skills ({off_names}); "
-                        "freien Slot für Kern-Skills offen halten."
+                        message(
+                            "For {}, only weak off-build skills ({}) remain. Save space for core skills.",
+                            build['weapon'],
+                            off_names,
+                        )
                     )
             else:
                 # Check tie among top valid cards
@@ -2570,7 +2652,7 @@ class ProgressionAdvisor:
                     recommendation = "abstain"
                     score_delta = 0.0
                     learning_tip_de = (
-                        "Gleichstand zwischen mehreren gleichwertigen Karten – nach aktueller Boss-/Gegnerlage wählen."
+                        message("Several cards tied. Choose based on current enemies.")
                     )
                 elif best_idx < 3:
                     recommendation = POSITIONS[best_idx]
@@ -2589,9 +2671,9 @@ class ProgressionAdvisor:
                 "Reroll"
                 if recommendation == "reroll"
                 else (
-                    f"{POSITIONS_DE[chosen_index]} · {chosen_card}"
+                    f"{message(POSITION_LABELS[chosen_index])} · {chosen_card}"
                     if chosen_index >= 0 and chosen_card
-                    else "Keine Empfehlung"
+                    else message("No recommendation")
                 )
             )
         )

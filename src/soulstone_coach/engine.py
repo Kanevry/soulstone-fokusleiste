@@ -23,7 +23,7 @@ class Card:
     kind: str
     targets: tuple = ()
     delta: int | None = None
-    effect: str = "unklar"
+    effect: str = "unclear"
     trigger: str = ""
     magnetic_stats: tuple = ()
 
@@ -47,7 +47,7 @@ class Engine:
         card=dict(id="deep_wounds",kind="passive",name=name,target="global",tags="passive")
         self.cards[card["id"]]=self.by_name[name]=card
         self.aliases[name.casefold()]=name
-        self.rules[name]=(80,"Bloodshed und Laceration · häufigere Blutungstreffer")
+        self.rules[name]=(80,"Bloodshed and Laceration · more frequent Bleed hits")
 
     def parse(self,name,desc,build):
         name=self.aliases.get((name or "").casefold())
@@ -61,12 +61,12 @@ class Engine:
             if match:
                 a,b=map(int,match.groups())
                 if 0<a<b<=3*a:
-                    return Card(c["id"],"passive",delta=b-a,effect=f"25% · Blutung {a} → {b}")
+                    return Card(c["id"],"passive",delta=b-a,effect=f"25% · Bleed {a} → {b}")
             return Card(c["id"],"passive")
         if name=="Deep Wounds":
             # The bleed icon may cause OCR to reject the word directly next to it.
             if re.fullmatch(r"Rare Power (?:Bleed|\?) now causes damage more frequently[.]? Frequency: \+30%",desc):
-                return Card(c["id"],"passive",delta=30,effect="Selten · Blutungsfrequenz +30%")
+                return Card(c["id"],"passive",delta=30,effect="Rare · Bleed frequency +30%")
             return Card(c["id"],"passive")
         matches=list(self.pattern.finditer(desc))
         targets=tuple(dict.fromkeys(self.by_name[self.aliases[m[0].casefold()]]["id"] for m in matches))
@@ -95,7 +95,7 @@ class Engine:
         desc=re.sub(r"(?<![+\d-])(\d+)%?\s*(?:→|»|->|›)\s*\+?(\d+)%",r"+\1% → +\2%",desc)
         parsed=row(name,desc,"",rules=self.rules,parse_only=True)
         delta=parsed.get("delta")
-        if "Δ unklar" in parsed["effect"] and name!="Magnetic":
+        if any(x in parsed["effect"] for x in ("Δ unclear", "Δ unklar")) and name!="Magnetic":
             delta=None
         if name=="Leviathan" and not re.search(r"-\s*\d+%",desc):
             delta=None
@@ -109,17 +109,17 @@ class Engine:
 
     def evaluate(self,build,card):
         c=self.cards.get(card.id)
-        r=dict(name=c["name"] if c else "Unklar",active=card.kind=="active",target="",
-               effect=card.effect,delta=card.delta,score=None,why="Erkennung prüfen")
+        r=dict(name=c["name"] if c else "Unknown",active=card.kind=="active",target="",
+               effect=card.effect,delta=card.delta,score=None,why="Check recognition")
         if not c or c["kind"]!=card.kind:
             return r
         if r["active"]:
             if len(build.bar)==6:
-                r.update(score=0,why="Leiste voll · kein belegter Tauschvorteil")
+                r.update(score=0,why="Full bar · no confirmed swap benefit")
             elif card.id in build.desired and card.id not in build.bar:
-                r.update(score=95,why="Freier Platz für Zielskill")
+                r.update(score=95,why="Open slot for a target skill")
             else:
-                r.update(score=0,why="Kein fehlender Zielskill")
+                r.update(score=0,why="No missing target skill")
             return r
         scope=c["target"]
         if scope=="direction":
@@ -127,28 +127,28 @@ class Engine:
             pair=(card.trigger,*card.targets)
             r.update(trigger=card.trigger,targets=card.targets,target=" → ".join(x.title() for x in pair))
             if len(pair)!=2 or set(pair)!={"projectile","bomb"} or not set(pair)<=tags:
-                return dict(r,why="Kettenrichtung oder Leiste prüfen")
+                return dict(r,why="Check chain direction or skill bar")
             if type(card.delta) is not int or card.delta<=0:
-                return dict(r,why="Kettenchance unklar")
-            return dict(r,score=self.rules[c["name"]][0],why="Zusatzchance · Auslösungen pro Sekunde offen")
+                return dict(r,why="Unclear chain chance")
+            return dict(r,score=self.rules[c["name"]][0],why="Extra chance · triggers per second unknown")
         skills=[self.cards[x]["name"] for x in card.targets if x in self.cards]
         r["target"]=", ".join(skills)
         if (not set(card.targets)<=set(build.bar) or len(set(card.targets))!=len(card.targets)
             or (scope=="skills" and not skills)
             or (scope=="global" and skills)):
-            r["why"]="Ziel oder Richtung prüfen"
+            r["why"]="Check target or direction"
             return r
         if card.id=="nature_s_guardian" and type(card.delta) is int and card.delta==-10:
             score,why=self.rules[r["name"]]
             return dict(r,score=score,why=why)
         if type(card.delta) is not int or card.delta<=0 or card.id=="nature_s_guardian":
-            r["why"]="Zuwachs unklar"
+            r["why"]="Unclear increase"
             return r
         score,why=self.rules[r["name"]]
         if r["name"]=="Bloodshed" and "Deep Wounds" in self.rules:
-            return dict(r,score=82,why="Blutungsschaden mit Laceration")
+            return dict(r,score=82,why="Bleed damage with Laceration")
         if card.id=="agile" and build.low:
-            score,why=105,"HP vermutlich niedrig · schneller ausweichen"
+            score,why=105,"HP likely low · dodge faster"
         if card.id=="multi_cast" and not skills and len(build.bar)<6:
             return dict(r,score=score,why=why)
         return priority(r,score,why,skills,card.delta)
@@ -160,17 +160,17 @@ class Engine:
                all(self.cards.get(x,{}).get("kind")=="active" for x in build.bar+build.desired))
         rows=[self.evaluate(build,c) for c in cards]
         labels=[" · ".join(filter(None,(r["name"],"" if r["active"] else r["effect"],r["target"]))) for r in rows]
-        none=("Keine Empfehlung",-1,"Auswahl unsicher" if rows else "Keine Auswahl erkannt",labels,rows)
+        none=("No recommendation",-1,"Uncertain selection" if rows else "No selection detected",labels,rows)
         if not valid or len(rows)!=3 or len(set(labels))!=3 or any(r["score"] is None for r in rows):
             return none
         rows=refine(build,cards,rows)
         scores=[r["score"] for r in rows]
         best=max(scores)
         if best==0 and build.passive and len(build.bar)==6 and all(r["active"] for r in rows):
-            return "T · Passive Upgrades",-1,"Leiste voll · Würfe sparen",labels,rows
+            return "T · Passive Upgrades",-1,"Full bar · save rerolls",labels,rows
         if best>0 and scores.count(best)>1 and "Deep Wounds" in self.rules and all(not r["active"] for r in rows):
             i=min((i for i,v in enumerate(scores) if v==best),key=lambda i:(cards[i].id,labels[i]))
-            return POS[i]+" · "+labels[i],i,"Gleichstand nach Katalog-ID und Effekt",labels,rows
+            return POS[i]+" · "+labels[i],i,"Tie by catalog ID and effect",labels,rows
         if best==0 or scores.count(best)!=1:
             return (*none[:4],rows)
         i=scores.index(best)

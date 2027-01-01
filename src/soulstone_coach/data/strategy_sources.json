@@ -8,14 +8,14 @@
       "url": "clean_room_1.5d2_snapshot",
       "version": "1.5d2",
       "kind": "snapshot",
-      "evidence": "Linux 1.5.3.2 laut dokumentiertem Import. Kein aktueller Installationscheck."
+      "evidence": "Documented import reports Linux 1.5.3.2. Current installation unchecked."
     },
     {
       "id": "patch",
       "url": "https://store.steampowered.com/news/app/2066020/view/1835236783564283",
       "version": "1.5d",
       "kind": "official",
-      "evidence": "Gift of the Veil, 12.06.2026. Elemental Flow ergänzt sofortigen Schaden bei Blutung. Savage Pact hat ein niedrigeres Maximum und verlangt mehr Leben dafür.",
+      "evidence": "Gift of the Veil, 12 June 2026. Elemental Flow adds immediate damage on Bleed. Savage Pact has a lower cap and requires more health to reach it.",
       "mirror": "https://steamdb.info/patchnotes/23706374/"
     },
     {
@@ -23,112 +23,112 @@
       "url": "https://steamdb.info/patchnotes/23711600/",
       "version": "unknown",
       "kind": "metadata",
-      "evidence": "13.06.2026, Build 23711600 ohne offizielle Änderungsliste."
+      "evidence": "Build 23711600, 13 June 2026. No official changelog."
     },
     {
       "id": "build_b",
       "url": "https://steamdb.info/patchnotes/23712095/",
       "version": "unknown",
       "kind": "metadata",
-      "evidence": "13.06.2026, Build 23712095 ohne offizielle Änderungsliste. Keine gesicherte Zuordnung zu d2."
+      "evidence": "Build 23712095, 13 June 2026. No official changelog or confirmed d2 mapping."
     },
     {
       "id": "cubic",
       "url": "https://cubiccreativity.wordpress.com/2025/05/17/soulstone-survivors-guide-the-sentinel/",
       "version": "1.5d",
       "kind": "guide",
-      "evidence": "Stand 28.08.2026. Siege Recurve mit Explosive Arrows für Blutung und Krit, Shrapnel Bomb für Stapelschaden. Sniper Shot braucht Krit-Ausbau. Sentinel profitiert von Mobilität."
+      "evidence": "As of 28 August 2026, Siege Recurve uses Explosive Arrows for Bleed and crit, Shrapnel Bomb for stack damage. Sniper Shot needs crit investment. Sentinel benefits from mobility."
     },
     {
       "id": "repeat",
       "url": "https://steamcommunity.com/app/2066020/discussions/0/594011444874341602/",
       "version": "unknown",
       "kind": "build_report",
-      "evidence": "Januar 2025. Mehrfach Explosive Arrows mit Spread Shot, Flächenboni und Diskussion um Blutung. Waffe und Patch ungesichert."
+      "evidence": "January 2025. Multiple Explosive Arrows with Spread Shot, area bonuses and Bleed discussion. Weapon and patch unconfirmed."
     },
     {
       "id": "titan",
       "url": "https://www.reddit.com/r/SoulstoneSurvivors/comments/1s9ptg0/",
       "version": "unknown",
       "kind": "guide",
-      "evidence": "Titan Hunt mit erstem Bogen, Focused Mind und Shrapnel Bomb. Setzt auf Treffer, Blutung und gerichtete Ketten. Warnt vor Multicast für diese Bombe. Savage-Pact-Angabe durch 1.5d überholt."
+      "evidence": "Titan Hunt with the first bow, Focused Mind and Shrapnel Bomb. Uses hits, Bleed and directed chains. Advises against Multicast for this bomb. Patch 1.5d supersedes its Savage Pact advice."
     },
     {
       "id": "index",
       "url": "https://raw.githubusercontent.com/LLSWeeD/soulstone-guides-web/5aa13adb6f3778d8524edaed092c7f51ba9bc2e2/data/characters/Sentinel.json",
       "version": "1.5d",
       "kind": "derivative",
-      "evidence": "Siege-Eintrag nennt Cubic als Ursprung. Kein weiterer unabhängiger Guide."
+      "evidence": "The Siege entry credits Cubic, so it is a secondary source."
     },
     {
       "id": "powers",
       "url": "https://raw.githubusercontent.com/LLSWeeD/soulstone-guides-web/5aa13adb6f3778d8524edaed092c7f51ba9bc2e2/data/reference/powers.json",
       "version": "unknown",
       "kind": "reference",
-      "evidence": "Blood Shed kann bei Treffern Blutung auslösen, Brutal Strikes bei Krits. Die drei Touches sind reine Glossareinträge ohne Werte."
+      "evidence": "Blood Shed can inflict Bleed on hit and Brutal Strikes on crit. The three Touches are glossary entries without values."
     },
     {
       "id": "bombs",
       "url": "https://docs.google.com/spreadsheets/d/1eUs13Fx0I-3MRBID-DcGoxcbbm1DviNXl_RYXXxJ9OA/edit#gid=2118302549",
       "version": "unknown",
       "kind": "reference",
-      "evidence": "Explosive Arrows und Cluster Bomb tragen Bomb und Frontal. Explosive Arrows trägt Missile, kein Projectile."
+      "evidence": "Explosive Arrows and Cluster Bomb share Bomb and Frontal. Explosive Arrows has Missile and lacks Projectile."
     },
     {
       "id": "shots",
       "url": "https://docs.google.com/spreadsheets/d/1eUs13Fx0I-3MRBID-DcGoxcbbm1DviNXl_RYXXxJ9OA/edit#gid=1090303572",
       "version": "unknown",
       "kind": "reference",
-      "evidence": "Frag, Split, Ricochet und Sniper Shot tragen Projectile und Frontal. Storm of Arrows trägt Projectile ohne Frontal."
+      "evidence": "Frag, Split, Ricochet and Sniper Shot share Projectile and Frontal. Storm of Arrows has Projectile only of these two."
     },
     {
       "id": "profile",
       "url": "meta_profiles.json",
       "version": "unknown",
       "kind": "local_policy",
-      "evidence": "sentinel_siege_recurve definiert zwei Start- und vier Kernskills. Storm of Arrows steht auf der lokalen Meideliste."
+      "evidence": "sentinel_siege_recurve defines two starter and four core skills. The local profile avoids Storm of Arrows."
     },
     {
       "id": "switch",
       "url": "assist_only_switch_policy",
       "version": "1.5d2",
       "kind": "local_policy",
-      "evidence": "T erfordert eine unveränderte volle Leiste und T mit Passive. Nach Wechsel Angebot neu prüfen."
+      "evidence": "T requires an unchanged full bar and a visible T passive option. Recheck the offer after switching."
     },
     {
       "id": "resources",
       "url": "assist_only_resource_policy",
       "version": "1.5d2",
       "kind": "local_policy",
-      "evidence": "R ist Neuwurf, F Verbannen. Ziel und Folge bei F real ungeklärt. Lock bleibt Hinweis."
+      "evidence": "R rerolls and F banishes. The exact F target and outcome remain unclear. Lock is advisory."
     },
     {
       "id": "locks",
       "url": "https://steamcommunity.com/app/2066020/discussions/0/3953658554150207195/",
       "version": "unknown",
       "kind": "community",
-      "evidence": "Eine gesperrte Karte kann beim nächsten Stufenaufstieg erneut neben anderen Kartentypen stehen."
+      "evidence": "A locked card may reappear alongside other card types at the next level."
     },
     {
       "id": "touch",
       "url": "cathedral.py",
       "version": "unknown",
       "kind": "local_policy",
-      "evidence": "Lokale Zuordnung für genau das Trio Evil (Schaden), Decadence (Bewegung), Wrath (Frequenz gegen Rüstung)."
+      "evidence": "Local mapping for this trio only, Evil (damage), Decadence (movement), Wrath (frequency for armor)."
     },
     {
       "id": "replay",
       "url": "test_strategy_replay.py",
       "version": "unknown",
       "kind": "fixture",
-      "evidence": "Lokaler Sollfall wählt bei kritischem Leben Decadence und bei stabilem Leben Evil. Kein gemessener Ausgang."
+      "evidence": "The local example selects Decadence at critical HP and Evil at stable HP. Outcome unmeasured."
     },
     {
       "id": "strategy",
       "url": "run_strategy.py",
       "version": "unknown",
       "kind": "local_policy",
-      "evidence": "Lokale Phasen, Defensivkandidaten und Ressourcenentscheidungen."
+      "evidence": "Local phases, defensive candidates and resource decisions."
     }
   ],
   "rules": [
@@ -154,9 +154,9 @@
         "open_slot"
       ],
       "priority": "high",
-      "rationale": "Fehlenden Kernskill ergänzen, um gemeinsame Typboni vorzubereiten.",
-      "counterexample": "Cubic nutzt Storm of Arrows trotz lokaler Meideliste für Blutung.",
-      "uncertainty": "Cluster Bomb als Startpartner nur bei belegter Freischaltung annehmen.",
+      "rationale": "Add a missing core skill to prepare shared type bonuses.",
+      "counterexample": "Cubic uses Storm of Arrows for Bleed despite the local avoid list.",
+      "uncertainty": "Assume Cluster Bomb as a starter only if its unlock is confirmed.",
       "source_ids": [
         "profile",
         "cubic"
@@ -181,9 +181,9 @@
         "multi_target"
       ],
       "priority": "medium",
-      "rationale": "Beide Bomben profitieren bei passendem Typbonus.",
-      "counterexample": "Explosive Arrows kann trotz kleinerer Gruppe durch häufige Treffer wichtig sein.",
-      "uncertainty": "Trefferanteile fehlen.",
+      "rationale": "Both bombs benefit from a matching type bonus.",
+      "counterexample": "Frequent hits can make Explosive Arrows important even in a smaller group.",
+      "uncertainty": "Hit shares unavailable.",
       "source_ids": [
         "bombs",
         "cubic"
@@ -208,9 +208,9 @@
         "multi_target"
       ],
       "priority": "medium",
-      "rationale": "Die vier ergänzenden Schüsse teilen Projectile.",
-      "counterexample": "Explosive Arrows bleibt selbst mit Missile außerhalb der Gruppe.",
-      "uncertainty": "Aktuelle Belegung kann abweichen.",
+      "rationale": "The four supporting shots share Projectile.",
+      "counterexample": "Explosive Arrows has Missile but stays outside the group.",
+      "uncertainty": "The current loadout may differ.",
       "source_ids": [
         "shots",
         "bombs"
@@ -235,9 +235,9 @@
         "multi_target"
       ],
       "priority": "high",
-      "rationale": "Bei gleicher Wirkung und gleichem Zuwachs erreicht Frontal die gesamte Sollleiste.",
-      "counterexample": "Storm of Arrows im alternativen Blutungsbuild bricht die Abdeckung.",
-      "uncertainty": "Nur bei belegtem Abdeckungsvorteil bevorzugen.",
+      "rationale": "For equal effects and gains, Frontal covers the entire planned bar.",
+      "counterexample": "Storm of Arrows breaks coverage in the alternate Bleed build.",
+      "uncertainty": "Prefer only with a demonstrated coverage advantage.",
       "source_ids": [
         "shots",
         "bombs",
@@ -265,9 +265,9 @@
         "crit_source"
       ],
       "priority": "medium",
-      "rationale": "Vorhandene Krits von Sniper Shot oder Explosive Arrows verstärken.",
-      "counterexample": "Cubic hält Sniper Shot ohne konsequenten Krit-Ausbau für schwach.",
-      "uncertainty": "Ohne Krit-Häufigkeit kein Vergleich mit Tempo.",
+      "rationale": "Boost existing crits from Sniper Shot or Explosive Arrows.",
+      "counterexample": "Cubic considers Sniper Shot weak without sustained crit investment.",
+      "uncertainty": "Comparing with speed requires crit frequency.",
       "source_ids": [
         "cubic",
         "powers"
@@ -293,9 +293,9 @@
         "crit_source"
       ],
       "priority": "high",
-      "rationale": "Bei kritabhängigen Skills die Auslösung unterstützen.",
-      "counterexample": "Shrapnel Bomb im Titan-Build skaliert über Blutungsstapel.",
-      "uncertainty": "Keine pauschale Grenze für Mehrfachkrits.",
+      "rationale": "Improve trigger rates for crit-dependent skills.",
+      "counterexample": "Shrapnel Bomb scales with Bleed stacks in the Titan build.",
+      "uncertainty": "No universal cap on multiple crits.",
       "source_ids": [
         "cubic",
         "titan"
@@ -321,9 +321,9 @@
         "bleed_source"
       ],
       "priority": "medium",
-      "rationale": "Weitere Treffer können Blutung aufbauen.",
-      "counterexample": "Im lokalen Kern fehlt der Stapelverwerter Shrapnel Bomb aus beiden Guides.",
-      "uncertainty": "Blutungsanteil und Elemental Flow sind unbekannt.",
+      "rationale": "Extra hits can build Bleed.",
+      "counterexample": "The local core lacks Shrapnel Bomb, which consumes stacks in both guides.",
+      "uncertainty": "Bleed share and Elemental Flow are unknown.",
       "source_ids": [
         "powers",
         "cubic",
@@ -352,9 +352,9 @@
         "crit_source"
       ],
       "priority": "medium",
-      "rationale": "Kritische Treffer können Blutung ergänzen.",
-      "counterexample": "Blood Shed braucht für den Auslöser keinen Krit.",
-      "uncertainty": "Eine Blutungsquelle allein garantiert kein Angebot.",
+      "rationale": "Critical hits can add Bleed.",
+      "counterexample": "Blood Shed can trigger on ordinary hits.",
+      "uncertainty": "A Bleed source alone cannot guarantee an offer.",
       "source_ids": [
         "powers"
       ],
@@ -382,9 +382,9 @@
         "low_hp"
       ],
       "priority": "high",
-      "rationale": "Überleben vor weiterem Schaden sichern. Bei Ausweichproblemen Bewegung, bei schweren Treffern Schutz prüfen.",
-      "counterexample": "Mehr Bewegung ersetzt bei unvermeidbarem Treffer keine Schadensminderung.",
-      "uncertainty": "HP allein belegt keine Schadensursache.",
+      "rationale": "Secure survival first. Check movement for dodging problems and protection against heavy hits.",
+      "counterexample": "Unavoidable hits still require damage reduction.",
+      "uncertainty": "HP alone cannot identify the cause of damage.",
       "source_ids": [
         "strategy",
         "cubic",
@@ -412,9 +412,9 @@
         "t_visible"
       ],
       "priority": "high",
-      "rationale": "Volle Leiste bewahren und Passiva vor kostenpflichtigem Neuwurf prüfen.",
-      "counterexample": "Storm of Arrows kann in einem Blutungsbuild sinnvoll sein.",
-      "uncertainty": "Neue Passiva sind vorab unbekannt.",
+      "rationale": "Keep the full bar and check passives before spending a reroll.",
+      "counterexample": "Storm of Arrows can work in a Bleed build.",
+      "uncertainty": "New passives are unknown in advance.",
       "source_ids": [
         "switch",
         "profile",
@@ -441,9 +441,9 @@
         "reroll_available"
       ],
       "priority": "low",
-      "rationale": "Nur bei durchgehend schwachem Angebot ohne passende freie Alternative erwägen.",
-      "counterexample": "Bei zwei wertvollen Optionen kann Lock die zweite erhalten.",
-      "uncertainty": "Kein garantierter Gewinn durch Neuwurf.",
+      "rationale": "Consider only if all offers are weak and no free alternative fits.",
+      "counterexample": "Lock can preserve the second of two valuable options.",
+      "uncertainty": "Reroll gains are uncertain.",
       "source_ids": [
         "resources",
         "locks",
@@ -470,9 +470,9 @@
         "banish_available"
       ],
       "priority": "low",
-      "rationale": "Nur dauerhaft unpassende, eindeutig bestimmte Karte als Kandidat markieren.",
-      "counterexample": "Storm of Arrows passt bei Blutung auf Treffer.",
-      "uncertainty": "Stufe 9 manuell bestätigt. Automatische Wirkung im Spiel offen.",
+      "rationale": "Flag only a clearly identified card that will remain unsuitable.",
+      "counterexample": "Storm of Arrows fits on-hit Bleed.",
+      "uncertainty": "Level 9 manually confirmed. Automatic in-game effect unknown.",
       "source_ids": [
         "resources",
         "profile",
@@ -499,9 +499,9 @@
         "lock_available"
       ],
       "priority": "medium",
-      "rationale": "Zweite wertvolle Option für später vormerken.",
-      "counterexample": "Der Folgeschirm kann gemischte Typen enthalten.",
-      "uncertainty": "Keine Zusage zur nächsten Auswahl.",
+      "rationale": "Save a second valuable option for later.",
+      "counterexample": "The next screen may mix types.",
+      "uncertainty": "The next choice is uncertain.",
       "source_ids": [
         "resources",
         "locks",
@@ -525,9 +525,9 @@
         "cathedral_offer"
       ],
       "priority": "medium",
-      "rationale": "Bei stabiler Lage Schaden ohne Rüstungsverlust wählen.",
-      "counterexample": "Der kritische Replayfall bevorzugt Decadence.",
-      "uncertainty": "Nur für das bekannte Trio.",
+      "rationale": "Choose damage without armor loss when stable.",
+      "counterexample": "The critical HP replay favors Decadence.",
+      "uncertainty": "Only for the known trio.",
       "source_ids": [
         "touch",
         "replay"
@@ -553,9 +553,9 @@
         "mobility_needed"
       ],
       "priority": "high",
-      "rationale": "Bewegung bevorzugen, wenn Ausweichen den Lauf begrenzt.",
-      "counterexample": "Der gesunde Replayfall nimmt Evil.",
-      "uncertainty": "Kein direkter Lebensgewinn.",
+      "rationale": "Favor movement when dodging limits the run.",
+      "counterexample": "The healthy replay takes Evil.",
+      "uncertainty": "No immediate HP gain.",
       "source_ids": [
         "touch",
         "replay"
@@ -578,9 +578,9 @@
         "armor_spare"
       ],
       "priority": "low",
-      "rationale": "Frequenz nur mit belegbarer Rüstungsreserve erwägen.",
-      "counterexample": "Evil kostet im lokalen Vergleich keine Rüstung.",
-      "uncertainty": "Kein belegter Grenzwert für sichere Reserve.",
+      "rationale": "Consider frequency only with a confirmed armor reserve.",
+      "counterexample": "Evil costs no armor in the local comparison.",
+      "uncertainty": "No verified threshold for a safe reserve.",
       "source_ids": [
         "touch",
         "replay"
@@ -606,9 +606,9 @@
         "low_hp"
       ],
       "priority": "avoid",
-      "rationale": "Bei niedrigem Leben Rüstungsverlust vermeiden.",
-      "counterexample": "Frequenz kann bei sicherer Distanz offensiv helfen.",
-      "uncertainty": "Kein Nachweis für zusätzliche Überlebenszeit.",
+      "rationale": "Avoid armor loss at low HP.",
+      "counterexample": "Frequency can improve offense at a safe distance.",
+      "uncertainty": "No evidence of longer survival.",
       "source_ids": [
         "touch",
         "replay"

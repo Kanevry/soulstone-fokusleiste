@@ -137,7 +137,7 @@ def _names(frame):
             return None
         names.append(" ".join(name.casefold().split()))
     # Hover, numerical detail changes and a mere permutation prove nothing.
-    if len(set(names)) != 3 or set(names) & {"unklar", "unknown", "?"}:
+    if len(set(names)) != 3 or set(names) & {"unklar", "unclear", "unknown", "?"}:
         return None
     return sorted(names)
 

@@ -20,3 +20,6 @@ assist = "soulstone_coach.plugin_contract:AssistOnlyPlugin"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+soulstone_coach = ["data/*.json", "data/*.csv", "strategy_sources.json"]

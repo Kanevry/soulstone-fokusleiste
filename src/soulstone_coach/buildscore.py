@@ -17,7 +17,7 @@ def refine(build, cards, rows):
     for card, row in zip(cards, rows):
         if (card.kind != "passive" or row["score"] is None
                 or type(card.delta) is not int or card.delta <= 0
-                or row["delta"] != card.delta or "unklar" in card.effect):
+                or row["delta"] != card.delta or "unclear" in card.effect or "unklar" in card.effect):
             return rows
 
     ids = [card.id for card in cards]
@@ -33,9 +33,9 @@ def refine(build, cards, rows):
                 and rows[m]["score"]>max(r["score"] for i,r in enumerate(rows) if i!=m)):
             result=list(rows)
             result[a]=dict(rows[a],score=rows[m]["score"],
-                           why=f"Fläche +{area.delta} Pkt. für {len(area.targets)} Angriffe bei bereits +{stats[0]}% XP und +{stats[2]}% Radius")
+                           why=f"Area +{area.delta} pts for {len(area.targets)} attacks with +{stats[0]}% XP and +{stats[2]}% radius already active")
             result[m]=dict(rows[m],score=rows[a]["score"],
-                           why="Zusätzliche Erfahrung und Reichweite hier nachrangig")
+                           why="Extra XP and range are lower priorities here")
             return result
     if ids.count("expansive") != 1 or ids.count("attack_speed") != 1:
         return rows
@@ -53,8 +53,7 @@ def refine(build, cards, rows):
     if scores[speed] != max(scores) or scores.count(scores[speed]) != 1:
         return rows
     result = list(rows)
-    reason = (f"Fläche global +{global_card.delta} Pkt. · Tempo +{local_card.delta} "
-              f"Pkt. nur für {rows[speed]['target']} außerhalb des Ziels")
+    reason = (f"Global area +{global_card.delta} pts vs speed +{local_card.delta} pts only for {rows[speed]['target']} outside the target build")
     result[area] = dict(rows[area], score=scores[speed], why=reason)
     result[speed] = dict(rows[speed], score=scores[area])
     return result

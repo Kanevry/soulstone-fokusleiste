@@ -213,7 +213,7 @@ class RunJournal:
             if not isinstance(raw_card, dict):
                 continue
             title = _sanitize_text(raw_card.get("title") or raw_card.get("name"), max_len=MAX_TITLE_LEN)
-            recognized = bool(raw_card.get("recognized", bool(title and title != "Unklar")))
+            recognized = bool(raw_card.get("recognized", bool(title and title not in ("Unknown", "Unklar"))))
             if recognized:
                 rec_count += 1
             elif title:
