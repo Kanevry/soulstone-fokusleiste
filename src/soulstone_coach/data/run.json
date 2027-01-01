@@ -1,0 +1,22 @@
+{
+  "game": "Soulstone Survivors",
+  "patch": "1.5d2",
+  "class": "Sentinel",
+  "version": 1,
+  "goal": "survival_dps",
+  "bar": [
+    "explosive_arrows",
+    "cluster_bomb",
+    "ricochet_shot",
+    "frag_shot",
+    "bladed_chakram",
+    "split_shot"
+  ],
+  "desired": [
+    "split_shot",
+    "frag_shot",
+    "sniper_shot"
+  ],
+  "source": "Clean-Room Example Profile 1.5d2",
+  "facts": []
+}

@@ -1,0 +1,833 @@
+{
+  "counts": {
+    "archetypes": 15,
+    "builds": 20,
+    "rune_slots": 4,
+    "runes": 20,
+    "skills": 94,
+    "tags": 39,
+    "titans": 12,
+    "total_svgs": 204
+  },
+  "files": {
+    "archetypes/arcane_weaver_early.svg": {
+      "bytes": "849",
+      "sha256": "ee01ec61515496362a849ac3d23998a3f12ded1d35f91da541b361639b9661e7"
+    },
+    "archetypes/arcane_weaver_multicast.svg": {
+      "bytes": "857",
+      "sha256": "b589b7a0e01d0e529f497fc094ffd613d5c1ed2129f0e61ff6a90c50300c02c0"
+    },
+    "archetypes/area.svg": {
+      "bytes": "875",
+      "sha256": "c80cd356ecf300f5d80e4eddbc32bdbcbf6f33ba25d053dd242f6ba70af39700"
+    },
+    "archetypes/bleed.svg": {
+      "bytes": "842",
+      "sha256": "e636057f5ff1a141dd7820fc3533ce9fdce2869eceb217b3559c9827bceb6fa5"
+    },
+    "archetypes/bloodbane_crossbow.svg": {
+      "bytes": "990",
+      "sha256": "934287f2d572f92029bb3be61925a0d172e05e542b3e253e3d849141a6baf508"
+    },
+    "archetypes/bloodmage_blood_chaos.svg": {
+      "bytes": "818",
+      "sha256": "65efa3f7556b815fa270be41b0fd4668ced0c91175b2f7cd68ec22b262c8be95"
+    },
+    "archetypes/bloodmage_early.svg": {
+      "bytes": "806",
+      "sha256": "21f2a72c33c1274b68afd6adf0423a4ec4cb288387c18b72f6c3a275b0ea7d4e"
+    },
+    "archetypes/bomb.svg": {
+      "bytes": "905",
+      "sha256": "25c9a2a31b3e981ed96b1e9a01f34fe99ceb1169346f58a635a1e9aaa3ca0227"
+    },
+    "archetypes/chaos.svg": {
+      "bytes": "818",
+      "sha256": "17feebe1aad2346579c72cfdde74329f4f00d920cb6dab2b736a9bfb23f34af3"
+    },
+    "archetypes/crit.svg": {
+      "bytes": "874",
+      "sha256": "a37ad9ae8fea6791ee7f85d4768480a672adf165ee968cd834d494ec51904653"
+    },
+    "archetypes/defensive.svg": {
+      "bytes": "796",
+      "sha256": "a0ded82455f1435665092aa7cc904fd013d6b415d4242c6a2f150e3706c441eb"
+    },
+    "archetypes/demon_hunter_early.svg": {
+      "bytes": "990",
+      "sha256": "8b6e743d6a244f0522f40c37b353e0e96efb9540cf0a30c33d664ee28026385e"
+    },
+    "archetypes/elementalist_early.svg": {
+      "bytes": "847",
+      "sha256": "e6d1a89006d551e53fa58eb406396d2c4a0739df8946a4d614e29806ad0969b6"
+    },
+    "archetypes/elementalist_tri_element.svg": {
+      "bytes": "859",
+      "sha256": "24dcc867a3464e5f272e8d65c49f681893b48211ced2c9428de73fcd955eeb12"
+    },
+    "archetypes/fire.svg": {
+      "bytes": "901",
+      "sha256": "a64534db5071811f6f744fe3e17f4f84071eeaace6806b31c3b660bad1c011ef"
+    },
+    "archetypes/ice.svg": {
+      "bytes": "805",
+      "sha256": "01b18b8cf290b155d7ac3d1517511ccb0261ea06efeb387b723231fbaabb67b9"
+    },
+    "archetypes/legionnaire_early.svg": {
+      "bytes": "866",
+      "sha256": "02e593c0aacd3d965e5281784243ce2169cba65f0757f7b39c987c7c212aabd1"
+    },
+    "archetypes/legionnaire_spear_bleed.svg": {
+      "bytes": "878",
+      "sha256": "0fbfd50eff0cf212c2cc4ac29cd90f57cce01b90bd69a0f9d7d788790082016f"
+    },
+    "archetypes/lightning.svg": {
+      "bytes": "892",
+      "sha256": "727f407736457e2a364d928c6957f6c85eed74ec9e734bfbe2df4f7e370eb9eb"
+    },
+    "archetypes/nature.svg": {
+      "bytes": "811",
+      "sha256": "3c6080470142a7e596ed66ca7dfec40aaa071a6d215f7193025623234ec9b967"
+    },
+    "archetypes/necromancer_early.svg": {
+      "bytes": "810",
+      "sha256": "151b40e07b03b036c7da6680f44f9449ea9537d4fba3e8e2eaf88cf2b65ab0f7"
+    },
+    "archetypes/necromancer_shadow_doom.svg": {
+      "bytes": "822",
+      "sha256": "6cf0676a436afc1ddc16aa60e358bf964b7139c192004d671243a8e95b880e6e"
+    },
+    "archetypes/physical.svg": {
+      "bytes": "872",
+      "sha256": "2fe76668a78af9079be86ab1c3a3f47f4ae3d7363a1e127ac89cf2975ff38086"
+    },
+    "archetypes/projectile.svg": {
+      "bytes": "810",
+      "sha256": "2a03df6ec80c7037c0d80b8b321f01acebced9f8485f79b4333e25836af68930"
+    },
+    "archetypes/samurai_blade_crit.svg": {
+      "bytes": "854",
+      "sha256": "099f6b44ee137de7fdd2925db789a70d1fe499c5b2aebf4447730c2d18a272f0"
+    },
+    "archetypes/samurai_early.svg": {
+      "bytes": "844",
+      "sha256": "64b22e24246296203714427bb30eab4c6bccdc8dfcd10ec48cb2b91ddd4acdff"
+    },
+    "archetypes/sentinel_early.svg": {
+      "bytes": "911",
+      "sha256": "50aaef54725ad9e2a27051c836803ec9d43331ddd4e8565ae8f2d3ecb5cfd163"
+    },
+    "archetypes/sentinel_huntress_bow.svg": {
+      "bytes": "925",
+      "sha256": "8044e92e78f490ad858e96da1586cd503773d280e0b752a10d244196a3621854"
+    },
+    "archetypes/sentinel_miserys_end.svg": {
+      "bytes": "923",
+      "sha256": "2134545689422f1856be19e7450b38d544cf3d7ee2fe17a2eadf420b9be508f4"
+    },
+    "archetypes/sentinel_noxious_longbow.svg": {
+      "bytes": "931",
+      "sha256": "f238e1239f1992ea3385bdac3a8f4540d8cc29d9c7b78c9ae5bace60c65e2d30"
+    },
+    "archetypes/sentinel_siege_recurve.svg": {
+      "bytes": "927",
+      "sha256": "a7c8b99fd6b716b0d24f339e4d6b945acf97e192bf2a40d81f4af5c046e3beab"
+    },
+    "archetypes/sentinel_soulfrost.svg": {
+      "bytes": "919",
+      "sha256": "21d47ad0667ba152b05cbe20d9d8b44bc4dc431caa39980d0045d81db0fb0a79"
+    },
+    "archetypes/shadow.svg": {
+      "bytes": "770",
+      "sha256": "c7ef0a1f5d26e5a33dcfbf9e929c00ddde455b1ad88edfcac2edb8a47f3cac61"
+    },
+    "archetypes/summon.svg": {
+      "bytes": "879",
+      "sha256": "0c3a0c80396ff1ea5db84f50b0e3c435e7a9b9d6d5eb01a6c735b7e17b398b4d"
+    },
+    "archetypes/utility.svg": {
+      "bytes": "935",
+      "sha256": "52bffe8f167a17a7697ae456b00a225d27b4b002e32b74c276b7ed66d3e1ca26"
+    },
+    "runes/arduous_training.svg": {
+      "bytes": "1124",
+      "sha256": "c934279fa81652097d797851c2644c1fc21c680359de23b112e88eb83da6689e"
+    },
+    "runes/armor_mastery.svg": {
+      "bytes": "919",
+      "sha256": "984f7605bd0e43c8ec3594b93c1fcc437c193c8d97053590b6c6f07049c799e4"
+    },
+    "runes/critical_mastery.svg": {
+      "bytes": "1013",
+      "sha256": "7ad391c80b1afc1bceb3749cce89abaa19d9d393897b10cc6fb8b193173ba374"
+    },
+    "runes/dash_mastery.svg": {
+      "bytes": "926",
+      "sha256": "35f6f4c14f9978203915e10ed8decbc83847b8c4aa5b8266075794d52fcea1d8"
+    },
+    "runes/divine_legacy.svg": {
+      "bytes": "949",
+      "sha256": "aa935014234cad208fa9619f277da15470c8192f0c2a1aa353bb1752ab87c187"
+    },
+    "runes/efficient_extraction.svg": {
+      "bytes": "1038",
+      "sha256": "370ea0e106ade2b6512651ff7cf8e63fc92fea13db302f9597c703601c3354df"
+    },
+    "runes/endless_refill.svg": {
+      "bytes": "1069",
+      "sha256": "8306bc7859849f3dc517b50106f524f4492ef42cbd993486fb0446020c96a7ec"
+    },
+    "runes/executioner.svg": {
+      "bytes": "944",
+      "sha256": "835903879f0f0aad6e92dfc331783f12abddb1b2f468d69cc48e736555060d6f"
+    },
+    "runes/extra_help.svg": {
+      "bytes": "893",
+      "sha256": "4b0badf79b27a6607f6043c99ba9521d2d59d2a4a16048f6cd32619ac81e50b4"
+    },
+    "runes/focused_mind.svg": {
+      "bytes": "914",
+      "sha256": "300fc9b3afa8d2c92a08b3f6d48b094ac866c70737a4591e42f8f59cbe16f29a"
+    },
+    "runes/generalist.svg": {
+      "bytes": "1002",
+      "sha256": "c6815315579b86b9b1900114a5b224e748ff0153d071b938bbc602addef9a546"
+    },
+    "runes/material_harvest.svg": {
+      "bytes": "1030",
+      "sha256": "e8a22164b0648d3c05c2c6388eaed476e095d8dff026c77913f17aff5b13dd33"
+    },
+    "runes/multi_cast_mastery.svg": {
+      "bytes": "1098",
+      "sha256": "312e2eb71048b7aa0a37cc03e826fe26a40376c2e423b5eaf161a942b6f9904a"
+    },
+    "runes/purity.svg": {
+      "bytes": "1112",
+      "sha256": "45f86b2544989ce616b123cd8415c43176147943dbba20ecc014ee30f9f59b27"
+    },
+    "runes/reckless_abandon.svg": {
+      "bytes": "922",
+      "sha256": "7694f47e42d31e8f33a144a84b13eaad559e74d44ec30495920a4881735be774"
+    },
+    "runes/reroll_mastery.svg": {
+      "bytes": "1156",
+      "sha256": "b2c180cd4c2b378dd0188d750a27985919b7b7e7aad2f47fcac9dea4c8759bd7"
+    },
+    "runes/singular_focus.svg": {
+      "bytes": "1083",
+      "sha256": "7e07cdd91234dbf1c6823558a692f143d7184a354ff63c034ccaa7127b68e4d5"
+    },
+    "runes/slot_blue_shield.svg": {
+      "bytes": "759",
+      "sha256": "9b3e2882af7992fa7aab247d4db481e160ee5bdc8e1500ccbb60ea76f15694cc"
+    },
+    "runes/slot_green_skull.svg": {
+      "bytes": "788",
+      "sha256": "a22c8290ad6b61dddc88308ef0e2116109335b5171e9a2d24e439f9e19e60b3c"
+    },
+    "runes/slot_tenacity.svg": {
+      "bytes": "841",
+      "sha256": "3cf86ccdeda3f6e3cf89a06836b4735d088c36af45275f9eddec9d8a338afcb4"
+    },
+    "runes/slot_versatility.svg": {
+      "bytes": "902",
+      "sha256": "cb1104df2bf26896a61f44f28bea36d7b2adf908ffdaa8e38cfc0a7541e54013"
+    },
+    "runes/surefooted.svg": {
+      "bytes": "922",
+      "sha256": "a66a2d779b9b5386befead6ed67874e66252089d04b27a542c80acdbc70b97b3"
+    },
+    "runes/synchrony.svg": {
+      "bytes": "1059",
+      "sha256": "c54645eb0eb0f807b6fd1c578e1510a4649b9bca1af75cb691398ae57a21c368"
+    },
+    "runes/weapon_expert.svg": {
+      "bytes": "1179",
+      "sha256": "87bc68b7e57a979dfe76bdbf89ae2eafb7073520ff446124aa0990fe94e62d2e"
+    },
+    "skills/arcane_beam.svg": {
+      "bytes": "1127",
+      "sha256": "9e189d9d5c7c7b692de0cbb4813df7ca0ac44c79e101dd964adb9c2a57e2fcfb"
+    },
+    "skills/arcane_conjuration.svg": {
+      "bytes": "1084",
+      "sha256": "4dcbbc47fd9b7633bc3b7a521812d589fb451287ffcf42f2579151ce55da0eec"
+    },
+    "skills/arcane_explosion.svg": {
+      "bytes": "1137",
+      "sha256": "c0819854734213c6741c5843ea31aa536aa4a270a9015f39e20097d782d6604d"
+    },
+    "skills/arcane_missiles.svg": {
+      "bytes": "1135",
+      "sha256": "edb4530b751e3da5e71a0420167bacf9f005ee22757e1195ef505559d07f301a"
+    },
+    "skills/arcane_orb.svg": {
+      "bytes": "1182",
+      "sha256": "ee78117afe919b4a07161e960aee9cc8b11802afb5adf1e4d77759db6e965afa"
+    },
+    "skills/arcane_overload.svg": {
+      "bytes": "1192",
+      "sha256": "c2eadc4f279d97c674d8c302635846c6b61c172acf71e2e5f46159b0d8cd074b"
+    },
+    "skills/arcane_power.svg": {
+      "bytes": "1186",
+      "sha256": "8937a7c0a89417ae1c0b4321618aaa0bf7c098530a7d00e28504370cb2cc736b"
+    },
+    "skills/arcane_rift.svg": {
+      "bytes": "1127",
+      "sha256": "0992831de4407a537c5a705db89587c9168b48b1b92242b0b69f26f214c98342"
+    },
+    "skills/arcane_shield.svg": {
+      "bytes": "1131",
+      "sha256": "3dbb2f5edee29db9b205511b1f00e1e9319e5621ea30aabb99a71dff2e788751"
+    },
+    "skills/arcane_sparks.svg": {
+      "bytes": "1131",
+      "sha256": "63a490d1f4ddb0ef72b7f8eb5c83d8a5f09b12bf1868fcbafd583d344e27f91a"
+    },
+    "skills/arctic_shot.svg": {
+      "bytes": "944",
+      "sha256": "ce465787e44ae5f4e8ad2ba2b9a78994d0633f47dcee9d60d8c266b7406651eb"
+    },
+    "skills/battle_shout.svg": {
+      "bytes": "1003",
+      "sha256": "004590b6c1c29b6e84cd33caabb1415cbb7600429863ec228563237c19a3dd30"
+    },
+    "skills/bladed_chakram.svg": {
+      "bytes": "941",
+      "sha256": "4b898ca0e3c54062161d3394d48a89db9a4ec922435779ab4e8bee4700492ba2"
+    },
+    "skills/bladestorm.svg": {
+      "bytes": "999",
+      "sha256": "7ca10d189ef21d0b2b042348226472782146d6827f0f772116fd3ac2996b36eb"
+    },
+    "skills/blizzard.svg": {
+      "bytes": "938",
+      "sha256": "136d428449c5e25a03292da1d80ecc935a6b45b8c4bece4cabb9dc86ccd81257"
+    },
+    "skills/bloodlust.svg": {
+      "bytes": "1006",
+      "sha256": "c0e73803c5d3d2154b9cb867a9909e73ec28bb1005c65c07bcefcbbfe77daf93"
+    },
+    "skills/bloody_saw.svg": {
+      "bytes": "999",
+      "sha256": "cfbe7d98a0041c3002de3d9924318c5c6ce9061008a162cf3e939ec5b9949a75"
+    },
+    "skills/bone_pillar.svg": {
+      "bytes": "944",
+      "sha256": "304d9e5278b02d329c1ade7c36458149b83772ba168ec2df6a9eadb4357874ee"
+    },
+    "skills/call_lightning.svg": {
+      "bytes": "968",
+      "sha256": "e899406687d917821a7f82fbd46abb078357260b069e8a4b3e00714c30d1f6fe"
+    },
+    "skills/carnage.svg": {
+      "bytes": "1050",
+      "sha256": "85130136846c273ef1f5b9895d9faeea9a1f24f3fc8a4ced13000fb2ce137bc3"
+    },
+    "skills/chain_lightning.svg": {
+      "bytes": "1027",
+      "sha256": "041d7119c33e538d3b6ee0b290bfa16a6b98a438ceba4883a835aa6bbbdce358"
+    },
+    "skills/chaos_bolt.svg": {
+      "bytes": "1008",
+      "sha256": "4bc74911c7ebc55b277a8c48d1c42433013d239ee57864abb9e25ffde8ead0ae"
+    },
+    "skills/chaotic_blessing.svg": {
+      "bytes": "963",
+      "sha256": "c659be7da7bcdc46691203557285257abf03a0a00b646ff7ebff50c01a2ba3bf"
+    },
+    "skills/chaotic_pillar.svg": {
+      "bytes": "959",
+      "sha256": "cb48ed0c7029f8c8077636a83aded41ab0de23af40bbc888c3969197d4b7597e"
+    },
+    "skills/chaotic_vortex.svg": {
+      "bytes": "959",
+      "sha256": "afdf18989fb8a6abfdeb03541f80e3aa81fd2ade198508f1fdce1774526a5e2b"
+    },
+    "skills/chaotic_wall.svg": {
+      "bytes": "955",
+      "sha256": "94474e62a70e300a6b536e74467a76b5d8dc428346fe3b9629cad7ca84f94afd"
+    },
+    "skills/cluster_bomb.svg": {
+      "bytes": "1101",
+      "sha256": "3c8bed50dc7c3f14c624731063bd3f788db6495c64fa703557747adbf83e1731"
+    },
+    "skills/contagion.svg": {
+      "bytes": "997",
+      "sha256": "f99ecea5895e1529a0b7911fe2694bc99a8d6a82a0b52b261b4661fd97f5d1a5"
+    },
+    "skills/death_vortex.svg": {
+      "bytes": "905",
+      "sha256": "87d97938b3fc1e48745740ea24a6b9b88f7909bf4f534bba6c8eafcc188791ed"
+    },
+    "skills/demonic_breath.svg": {
+      "bytes": "959",
+      "sha256": "53b42fc3118dea22b8af29be1753b6b8aaf3f882335e5855847540df8b676890"
+    },
+    "skills/double_slash.svg": {
+      "bytes": "946",
+      "sha256": "5cbe76cd85d672a57a7f210bad3c1a214a43ba261f701ac1e0d9218a69c7c408"
+    },
+    "skills/eviscerate.svg": {
+      "bytes": "942",
+      "sha256": "111123dc65689cff7091bebdd48266dca9d553e62f640b843424abcab1028c9f"
+    },
+    "skills/explosive_arrows.svg": {
+      "bytes": "1109",
+      "sha256": "c60f8bac6aaed6256bd7f70d8658c63c9d46888483ce6cf4697c7ad4aae6f93b"
+    },
+    "skills/explosive_shot.svg": {
+      "bytes": "1048",
+      "sha256": "3ca3d55f6ad46aefbbf70d7e442955ee44f11f8cd7a48583cb4363c8380d5dbd"
+    },
+    "skills/fire_bolt.svg": {
+      "bytes": "1091",
+      "sha256": "5ab0de9d41561e095489fb6757ff08a8a45e4979c52887dce4985f7653f0acc8"
+    },
+    "skills/fire_wall.svg": {
+      "bytes": "1034",
+      "sha256": "bbfd4c31e7c5cc5ae212c2c076c6b5ed6b2955a06de33061e522bf74ab448974"
+    },
+    "skills/firestorm.svg": {
+      "bytes": "1091",
+      "sha256": "7111e94582460a9b02c23d30dc3da9f4d6a746584fae83807aa907c42a09427e"
+    },
+    "skills/flamethrower.svg": {
+      "bytes": "1040",
+      "sha256": "052781c1d99acd1fd933a942a5fb559812f895913ccdfa9b816e1e2566ed66ad"
+    },
+    "skills/flaming_spiral.svg": {
+      "bytes": "1044",
+      "sha256": "62440c57042824e52105044403eb0986e69c52ae7e0c33be6761c9a2e918a617"
+    },
+    "skills/frag_shot.svg": {
+      "bytes": "931",
+      "sha256": "745ef15b3316a3dce8f8bc3f4addad6ede6684df50d72399e2decd278e6c98b9"
+    },
+    "skills/fragments_of_chaos.svg": {
+      "bytes": "967",
+      "sha256": "0acf642d12c0c1fd32ee63c0408fd950c30dec49c055185996b201d1b7d73731"
+    },
+    "skills/frost_beam.svg": {
+      "bytes": "942",
+      "sha256": "f295fa2ed4626e178242de35460183c6b8499e7be570af26a269d0ef79c9cf9a"
+    },
+    "skills/frost_bolt.svg": {
+      "bytes": "999",
+      "sha256": "b27a29faa011a099880f528203cb4b1f8ccc6a564a1598ad73a344f2dc0fe72a"
+    },
+    "skills/frozen_salvo.svg": {
+      "bytes": "946",
+      "sha256": "0244952f63a00ed8291ebd18aef99800566807ac8a879d6aa0f48d3b173c1c84"
+    },
+    "skills/glacial_affinity.svg": {
+      "bytes": "1011",
+      "sha256": "9bb360b29545d21b7211af9e6ebf3e289916be8ac1a1778e014e69175c085065"
+    },
+    "skills/ice_shield.svg": {
+      "bytes": "942",
+      "sha256": "f05d02796ea0bb43f48b1ee80be99a216646280c1490dd1a949b3322041bf031"
+    },
+    "skills/ice_vortex.svg": {
+      "bytes": "942",
+      "sha256": "c087b154eee67580969ae3d49bad9ac7c4b02aa96ec34b64de966b35edf0f61b"
+    },
+    "skills/jupiter_s_spear.svg": {
+      "bytes": "1094",
+      "sha256": "f24638b921043a22442e63d955a3c418bc09509b069b15479c8de4005630c9cc"
+    },
+    "skills/light_spear.svg": {
+      "bytes": "944",
+      "sha256": "b769e64b0c2b8620a1a7eab58f8d93e72079f1608b2cdba5477df37fb69ddeff"
+    },
+    "skills/lightning_beam.svg": {
+      "bytes": "1025",
+      "sha256": "ad0f59a106efbff645f3a1638507d6cc7eade7382c619f1124b4dccca3d076af"
+    },
+    "skills/lightning_bolt.svg": {
+      "bytes": "1025",
+      "sha256": "948c5c4851a060fa9e4fe55ea42faacc98d830fb20aa0baaeea64dbcb17753c8"
+    },
+    "skills/lightning_surge.svg": {
+      "bytes": "1027",
+      "sha256": "ff0f916ed7c631175dadd5a9dd885b0929fd8009635ce978d0c3102c00242436"
+    },
+    "skills/madness_shot.svg": {
+      "bytes": "955",
+      "sha256": "ebc31e2c05e9a969ebe249aa50bbfbc1963c23f01451b3ab449335de68d40100"
+    },
+    "skills/meteor_shower.svg": {
+      "bytes": "1042",
+      "sha256": "990293783c141fc08dfd4a031d8ab7a7cbb08ad877822becf0f67dd2f655bb41"
+    },
+    "skills/noxious_shot.svg": {
+      "bytes": "946",
+      "sha256": "b1bd1544ba6128d8fb99d27e77afc83353318a1471fba8fbbe52ffa59cdbf6b1"
+    },
+    "skills/obscure_arrow.svg": {
+      "bytes": "964",
+      "sha256": "1ba25b969de4759056ee5f8439f8b00e884749a961b6c18d8ece2ca9d083a5a5"
+    },
+    "skills/path_of_decay.svg": {
+      "bytes": "948",
+      "sha256": "936a357bb1c8f8c7e07a33bff021359a30762f6953a0f1c157aaa13341b852f9"
+    },
+    "skills/pestilence.svg": {
+      "bytes": "942",
+      "sha256": "e14bbf542ad938ebf9ba4479b41eab8ef8299cf87a6ccd141dab3a28fee99b5b"
+    },
+    "skills/poison_bolt.svg": {
+      "bytes": "1001",
+      "sha256": "272b35dd07a1acaf99241d35a6095355346c911e85242961e44baa734afc9ffd"
+    },
+    "skills/poison_cloud.svg": {
+      "bytes": "946",
+      "sha256": "77ca0a3c84954d465d9b04b93d884b9d5b36e4d59ba4ded496b5bda175dcdbe7"
+    },
+    "skills/precision_wave.svg": {
+      "bytes": "1007",
+      "sha256": "b20f70ef80ddfa61d1b159c42ecd9e4ddaf9d153a5047546baaa4e18df90b872"
+    },
+    "skills/putrefy.svg": {
+      "bytes": "936",
+      "sha256": "f99afab1e81c520d5e830a28089f4f603839f95d571ad84664182559d7291371"
+    },
+    "skills/putrid_hounds.svg": {
+      "bytes": "948",
+      "sha256": "eb0d209cdc9e8003dcd3082b581217ab27dea52ea8fcb5e0c81a41c62fec6ff7"
+    },
+    "skills/rain_of_arrows.svg": {
+      "bytes": "941",
+      "sha256": "3af4aab79146fe9319fb49f8366bfa4ca0b684add923fbc821424f7c95e66f2c"
+    },
+    "skills/ravenous_cut.svg": {
+      "bytes": "1003",
+      "sha256": "b38d74e5734d15afd601bcf477919a9e101a7900ff481c2751e8e400ac242735"
+    },
+    "skills/ray_of_doom.svg": {
+      "bytes": "903",
+      "sha256": "511fc8dedcf4055be12868739f675a0aa1411b4b609d8b398469017782d6766f"
+    },
+    "skills/ricochet_shot.svg": {
+      "bytes": "939",
+      "sha256": "db4ece1e35172175da2c5fa53ada01fee9a4d938069e595ab456c56937f797ad"
+    },
+    "skills/rupture.svg": {
+      "bytes": "936",
+      "sha256": "aecd9a2bca5d6b5aaf4c9baefd2b3936ca351d74a4e77b274e27c0f37c88421e"
+    },
+    "skills/scent_of_blood.svg": {
+      "bytes": "1007",
+      "sha256": "aaec7fcf37518077d9269ff3a58e55ee7fab88979dc5f5bfce72fe32709c46ab"
+    },
+    "skills/scorching_katana.svg": {
+      "bytes": "1048",
+      "sha256": "1e8791ccf916585aca90968f496585db4395286f112648fc0687648b3b7eb828"
+    },
+    "skills/shadow_nova.svg": {
+      "bytes": "903",
+      "sha256": "41e7e0b31d0a5a2953dd91c915ff3dda490837e37081a4f2f708b0534a0f4ad4"
+    },
+    "skills/shadow_orb.svg": {
+      "bytes": "958",
+      "sha256": "542e33441ce6ee98e191f0595366fa31565271bc54219085855dae5cdd6551f0"
+    },
+    "skills/sharp_spear.svg": {
+      "bytes": "1001",
+      "sha256": "9b05654437b58700427710d1ff166178531df01b20f597a0cfa5fbb04c0e4f27"
+    },
+    "skills/shield_bash.svg": {
+      "bytes": "944",
+      "sha256": "2aba367c598a63776cc9e5f6f3a7b0a4b46d953d5dc7178d6fae8873f3f7a99f"
+    },
+    "skills/shield_wall.svg": {
+      "bytes": "1058",
+      "sha256": "2f4d48050a1d676eceb052c1b1636f46bd7ad7b6773bb3feb6e38c9a039ba756"
+    },
+    "skills/shoot.svg": {
+      "bytes": "923",
+      "sha256": "8e0dff1d3a6ef6f83744b1c9e4bac0c636f7c04dc7ecbba20a0e19cfa4dc1c7f"
+    },
+    "skills/sinister_strike.svg": {
+      "bytes": "952",
+      "sha256": "8b2a5a87367087b4acf55dd4a6ad4e1837a4271378b32ad54d5aee78c5f92f3d"
+    },
+    "skills/skeletal_archers.svg": {
+      "bytes": "913",
+      "sha256": "8b411a76bc15eddeedc60d10d010709e1f5c6297a6e2dd048c21bfca5ed00070"
+    },
+    "skills/slash.svg": {
+      "bytes": "932",
+      "sha256": "a8a6956525dccdaa05b76f5ec18808129957d7ff4682a5f3fe18095957dda586"
+    },
+    "skills/slice_and_dice.svg": {
+      "bytes": "950",
+      "sha256": "a4f6394a30f3bec3389f57a3bac282fb4376d0f8d6d2b7204624bd88ea9879b6"
+    },
+    "skills/sniper_shot.svg": {
+      "bytes": "935",
+      "sha256": "ec5fd055f60961a95431e82474d37779f266d0a4218446d2e036b4c47f9019ca"
+    },
+    "skills/split_shot.svg": {
+      "bytes": "933",
+      "sha256": "d5e39152ecf2295aabc51eae53c862ea03dc32257a22ffc507277e354eec881e"
+    },
+    "skills/spread_shot.svg": {
+      "bytes": "992",
+      "sha256": "d7715c862f2220092df4ab266a6935cc0a360c559d59bc27de9652230dc6aaec"
+    },
+    "skills/storm_of_arrows.svg": {
+      "bytes": "943",
+      "sha256": "3d1bdb7bb85d748807f831a7e4b3bb358c45805825fbcf234dfd14f3c94e0d3c"
+    },
+    "skills/storm_of_spears.svg": {
+      "bytes": "1009",
+      "sha256": "84f1170ca596c29516984f6e76ca9a98b9a9ba0c578b3fb159e569c0f745536f"
+    },
+    "skills/subdue.svg": {
+      "bytes": "934",
+      "sha256": "65336141db05954e3f1e8650fb5bb27ee8c1d1c9ce5c31cf866e3b4f2cc89099"
+    },
+    "skills/thrust.svg": {
+      "bytes": "934",
+      "sha256": "6126267dc1ab6dd74a7e455ff512c2bb8fac191457265dac4b5ff717f975d8a9"
+    },
+    "skills/twin_impact.svg": {
+      "bytes": "935",
+      "sha256": "4f624ebe8424a695b51dd82e381178c575bfb177f6f55a05516e8ef0637e09f2"
+    },
+    "skills/uncontrolled_arrows.svg": {
+      "bytes": "1026",
+      "sha256": "17df19ef732a16eb3d7ab853b8a6dae8225e8fcd773aef1e7c9b22c34900af76"
+    },
+    "skills/venomous_volley.svg": {
+      "bytes": "1009",
+      "sha256": "96e80cf8bea0b3347f9200eece7f0222880384a4952eacc347d3154bd8cebb5e"
+    },
+    "skills/void.svg": {
+      "bytes": "889",
+      "sha256": "1e33ef5c994db90b611292b16234f1ee9bb49bec5a9bb46b52c969a29c469833"
+    },
+    "skills/void_trap.svg": {
+      "bytes": "956",
+      "sha256": "f6e95e0187bd7eb40dd3667167e0db1532e4271bbdcd0d461e4f9bd9ff04f228"
+    },
+    "skills/weakening_shot.svg": {
+      "bytes": "1048",
+      "sha256": "2a3a180aa9bb3ed678f1e13269b3b0150322ed7340a034252ccee14d8487be38"
+    },
+    "skills/whirlwind.svg": {
+      "bytes": "940",
+      "sha256": "a8e801fcb301287fc4657b00c3d70839779a03b3e96b31b5d02c206c00398cc3"
+    },
+    "tags/arcane.svg": {
+      "bytes": "943",
+      "sha256": "3b8e3084cc88021198075051d8fd0c2b11af8f29709205141f9cdbf54a012194"
+    },
+    "tags/area.svg": {
+      "bytes": "824",
+      "sha256": "238492a827e8bb64d5f69db703f7a0682626e2bcba48eed5b1b08eeedb78cf41"
+    },
+    "tags/aura.svg": {
+      "bytes": "824",
+      "sha256": "664d4055452c866be04bab4a321eeefacb3d28d1152fa5108ce128b6ff72e12b"
+    },
+    "tags/blast.svg": {
+      "bytes": "856",
+      "sha256": "b05cbe5891581d25c208c12afe97302550853028b4663e9a25661bec8c5ac63c"
+    },
+    "tags/bleed.svg": {
+      "bytes": "791",
+      "sha256": "cf73d709dd5d546fcaf109fc02ef59fa1f584369f8b543328b5fc461437c7e91"
+    },
+    "tags/bomb.svg": {
+      "bytes": "854",
+      "sha256": "59672ff9b6574e6eb24db7bba6dbb63ce24feec951240c77a520966a13dca83c"
+    },
+    "tags/burst.svg": {
+      "bytes": "767",
+      "sha256": "d4486f5640ac0be61e4e688bfe1214820f5328ff30a9041df5e933154805730f"
+    },
+    "tags/chain.svg": {
+      "bytes": "885",
+      "sha256": "b8c15adfe9b898155390544c39f31066ba2a40bd3a1ead8d8dcaf3c455fda745"
+    },
+    "tags/chaos.svg": {
+      "bytes": "767",
+      "sha256": "3b4959e03f602b4c87589fe5b5ca9eb081a6d0735cf5c5ec37bf69e2e164adcb"
+    },
+    "tags/crit.svg": {
+      "bytes": "823",
+      "sha256": "8320207424450b80f89125df6b9b91c4eeb7129c83e08ebc9d9b4e506697e339"
+    },
+    "tags/damage.svg": {
+      "bytes": "817",
+      "sha256": "182bbfce9f7ad6d29466d6ba9caabf8e5f76f767f1688d4df8edc3db307000c5"
+    },
+    "tags/debuff.svg": {
+      "bytes": "768",
+      "sha256": "0321990b56a25433b4754b3d9b9be0a831cf9aace92787164b1243db9782de7d"
+    },
+    "tags/defense.svg": {
+      "bytes": "741",
+      "sha256": "f02f46486025cbd503abaaa68182d2f9ad58a229fa15f5f95211ee67137ccf39"
+    },
+    "tags/earth.svg": {
+      "bytes": "734",
+      "sha256": "434d342d25f25eae967be37d3a9366ea90c80fc5f01564bc834f4d170afcf6c0"
+    },
+    "tags/electric.svg": {
+      "bytes": "839",
+      "sha256": "8d64ec1337e236f34fd89f93a0da580920ca0dd9ed272a72b6aafe5a116505cc"
+    },
+    "tags/empowering.svg": {
+      "bytes": "836",
+      "sha256": "dd6998c21623951dc94d05601075264149c459c5cef0ecbe97bb959e2643094c"
+    },
+    "tags/fire.svg": {
+      "bytes": "850",
+      "sha256": "fd127489b2244533d3ca024ba673487dbcc60cbcc0719966d3bbc6bb08131235"
+    },
+    "tags/frequency.svg": {
+      "bytes": "914",
+      "sha256": "73d66ce64fda3b14591de280be184b36d16fc3b0783cb1ed06ba2e13d59f1e7e"
+    },
+    "tags/frontal.svg": {
+      "bytes": "753",
+      "sha256": "b404ad3e3d71046206d242505d90c895f8b42797dea447405f2460caba4143b5"
+    },
+    "tags/holy.svg": {
+      "bytes": "735",
+      "sha256": "3cbf398b8351d8faa34263a6173b9aabb07622164f59fc1c3e688f4028f78d12"
+    },
+    "tags/ice.svg": {
+      "bytes": "754",
+      "sha256": "a97229d166acfda42412e6304fde9c4ba2152be83325c729cbd9e1af7ea342a3"
+    },
+    "tags/lasting.svg": {
+      "bytes": "945",
+      "sha256": "ee88354a2155c55eb3914c90fe38fa118272c51e0c9297bc92417146166223b0"
+    },
+    "tags/magical.svg": {
+      "bytes": "829",
+      "sha256": "d5842fad46b7224fb2d7a5e0108593884f127c32094632ff5f831fba0aa2278f"
+    },
+    "tags/missile.svg": {
+      "bytes": "753",
+      "sha256": "2fa9066891f5cbbcfd31236587005091bbbe1d88b91615279a3e6d73d193db80"
+    },
+    "tags/mobility.svg": {
+      "bytes": "755",
+      "sha256": "905d468279212580687530a9592783a3fe3f4467147ef70557fd1755de0744a0"
+    },
+    "tags/multicast.svg": {
+      "bytes": "914",
+      "sha256": "7d0103403ee7d8c0eb19fb8b3801f4400dc8ca35e9d1dbc286537ac13f42656f"
+    },
+    "tags/nature.svg": {
+      "bytes": "760",
+      "sha256": "f03ca29c5ce42e057291cd21738c3b9709765d4ee6920cf36e8d2dfffc3fa8d2"
+    },
+    "tags/passive.svg": {
+      "bytes": "738",
+      "sha256": "e32c9c3bd799aa2058b4e213b1a5115d6184aa527b896120847e307ee9877fa9"
+    },
+    "tags/physical.svg": {
+      "bytes": "821",
+      "sha256": "1539f3f24ac9975beeb3e870c2cc4903a3a9724ecb7b5f6c370720266c8413c9"
+    },
+    "tags/projectile.svg": {
+      "bytes": "759",
+      "sha256": "2d6bc86fc7a0787ef6a62ac6fbf597acbdc747b05fbd57dc2a68f1494c09abeb"
+    },
+    "tags/seasonal.svg": {
+      "bytes": "764",
+      "sha256": "4757bc301b8446c646687652afe28729c7d3f83a6aaae677e3cb71e81096cf3a"
+    },
+    "tags/secret.svg": {
+      "bytes": "768",
+      "sha256": "3e33cad5f2edcfc7f97e263f8f1706cb692506f55387d74a6a0fe7c2e8746341"
+    },
+    "tags/shadow.svg": {
+      "bytes": "719",
+      "sha256": "c4449be791a3c29fefca8eb132c73a5ec61d036a62e37c637acd8d7fa08a7c72"
+    },
+    "tags/slam.svg": {
+      "bytes": "732",
+      "sha256": "ebd2d19b631cb259ebd79222144ec83d9c2d93d3ea0f2fc366bd950af3af6924"
+    },
+    "tags/static.svg": {
+      "bytes": "828",
+      "sha256": "565065517b775eaddec8fc6c090488e9340f4e1ead5dfba1a5574b90138c59c0"
+    },
+    "tags/summon.svg": {
+      "bytes": "828",
+      "sha256": "71efd67767edbadfb598d4cd2dff91c767c0e960c42fb8d65e539a660a4d80d1"
+    },
+    "tags/swing.svg": {
+      "bytes": "815",
+      "sha256": "e7a59b30b6f7fbe503f8de84e9a960c335d8d74c47ce8cb9a6becf9eaa22529a"
+    },
+    "tags/thrust.svg": {
+      "bytes": "817",
+      "sha256": "7e735c118dffd8f7004c5100c66587805a679ac63f6b777d7e02f6cd4de7cbdb"
+    },
+    "tags/utility.svg": {
+      "bytes": "884",
+      "sha256": "a816e8c31cc47d33cf8bd9838bd5306da2fa6d0575614091d4b18ce5dbbdc6bd"
+    },
+    "titans/aynixle.svg": {
+      "bytes": "882",
+      "sha256": "935e7ed33999b8f3fe4359562d024f6ca4da854f26d6565c72e45dbea7b5ec8f"
+    },
+    "titans/beetle_queen.svg": {
+      "bytes": "852",
+      "sha256": "03d9850c64f903aab72d2aa1c9f209bc2023935f279d5f1f5454bf8deb0b7198"
+    },
+    "titans/faydum.svg": {
+      "bytes": "856",
+      "sha256": "c2b36e57f38cfd67de9175d87aac56b5ba9e73658564dabd654f004e37021607"
+    },
+    "titans/fellipox.svg": {
+      "bytes": "952",
+      "sha256": "ed5f6e0ec673bcf114929cdaa788154737ee4274f4330fceb267e45bfb78a7fc"
+    },
+    "titans/hecthoor.svg": {
+      "bytes": "959",
+      "sha256": "9de0c13e7df8423270f98b43ad0e4e1be5a0906560938e138033f18a011f4ff9"
+    },
+    "titans/kobold_twins.svg": {
+      "bytes": "901",
+      "sha256": "8afc621b87d37abf9788835aad9cf3d97376493c5ea051c5df3ef88cf87abaf8"
+    },
+    "titans/mhyzahet.svg": {
+      "bytes": "827",
+      "sha256": "781c4816aa41b056b045cdd42a9057fac90a7cb8d995d364f75bc1517b03a396"
+    },
+    "titans/midorahk.svg": {
+      "bytes": "903",
+      "sha256": "1e25043667f6eea802206563929b70a396a2d271a98e152e740ca1b6e951c915"
+    },
+    "titans/spider_queen.svg": {
+      "bytes": "853",
+      "sha256": "ece7cf43fb91fa07501a17ba537b6f2da4da5de703c99b639c1c0bb2444dfbeb"
+    },
+    "titans/underson.svg": {
+      "bytes": "952",
+      "sha256": "e1d31fec33c2446fdc9f1afd03ecc6cc99625169675e0f30e4e7741c7f1d26e5"
+    },
+    "titans/void_hunter.svg": {
+      "bytes": "1025",
+      "sha256": "e5d91349003c5029a05c350df33f77829bf9a8abb2f01bca997163a1ae20e221"
+    },
+    "titans/void_king.svg": {
+      "bytes": "797",
+      "sha256": "f69d0dc05c6ead10e9f3eb932b8ea2a813890fe2027c01a8207a78c80caa309e"
+    }
+  },
+  "legacy_assets_replaced": 35,
+  "license": "MIT",
+  "third_party_assets_bundled": 0
+}

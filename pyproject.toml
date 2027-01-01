@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "soulstone-coach"
+version = "2.4.0"
+description = "Assist-Only Soulstone Survivors 1.5d2 build coach, 524-card SQLite/FTS5 synergy explorer, and local stdio MCP server"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+soulstone-mcp = "soulstone_coach.soulstone_mcp:_main"
+soulstone-coach = "soulstone_coach.cli:main"
+
+[project.entry-points."soulstone_coach.autonomy_plugins"]
+assist = "soulstone_coach.plugin_contract:AssistOnlyPlugin"
+
+[tool.setuptools.packages.find]
+where = ["src"]

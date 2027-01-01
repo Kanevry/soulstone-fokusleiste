@@ -1,0 +1,3653 @@
+{
+  "metadata": {
+    "game": "Soulstone Survivors",
+    "mode": "Titan Hunt",
+    "schema_version": 1,
+    "patch": "1.5d2",
+    "steam_app_id": 2066020,
+    "build_id": 23712095,
+    "provenance": "verified",
+    "provenance_policy": {
+      "verified": "Belegt durch die lokale 1.5d2-Installation (clean_room_1.5d2_reference, rarity_code == 6) oder die dokumentierte 1.5d2-Titan-Hunt-Freischaltung vom 01.01.2027.",
+      "heuristic": "Heuristische Zuordnung oder unbestaetigte Referenzangabe (z. B. Boss-zu-Asset-Ordner, Arenamaterial-Tags, noch nicht live erfasste Bosse, oeffentliche Listen mit version=unknown). Numerische Werte bleiben null, solange sie nicht lokal fuer 1.5d2 verifiziert sind."
+    },
+    "notes": "Reiner Offline-Katalog fuer Patch 1.5d2. Keine erfundenen numerischen Prozent- oder Schadenswerte als verified markiert."
+  },
+  "mode_markers": {
+    "patch": "1.5d2",
+    "titan_select_verified": {
+      "provenance": "verified",
+      "patch": "1.5d2",
+      "markers": [
+        "Void Hunter's Stronghold",
+        "Choose a Titan to hunt",
+        "Vial of Titan Blood",
+        "Select Map",
+        "∞",
+        "Reroll"
+      ]
+    },
+    "titan_power_draft_heuristic": {
+      "provenance": "heuristic",
+      "patch": "1.5d2",
+      "markers": [
+        "Titanic Power",
+        "Choose a Titanic Power",
+        "Titanenkraft",
+        "Titanic"
+      ]
+    },
+    "primordial_portal_heuristic": {
+      "provenance": "heuristic",
+      "patch": "1.5d2",
+      "markers": [
+        "Primordial Portal",
+        "The Void King",
+        "Void King",
+        "Enter Primordial Portal",
+        "Continue Hunting",
+        "Hunt Another Titan"
+      ]
+    },
+    "unholy_cathedral_verified": {
+      "provenance": "verified",
+      "patch": "1.5d2",
+      "markers": [
+        "Unholy Cathedral",
+        "Unholy Power",
+        "between cycles",
+        "Touch of Evil",
+        "Touch of Decadence",
+        "Touch of Wrath"
+      ]
+    }
+  },
+  "titans": {
+    "faydum": {
+      "id": "faydum",
+      "name": "Faydum, The Skullcrusher",
+      "short_name": "Faydum",
+      "title": "The Skullcrusher",
+      "arena": "Skullcrusher's Den",
+      "aliases": [
+        "Faydum",
+        "The Skullcrusher",
+        "Faydum, The Skullcrusher",
+        "Skullcrusher's Den",
+        "Goblin King",
+        "GoblinKing"
+      ],
+      "patch": "1.5d2",
+      "provenance": "verified",
+      "field_provenance": {
+        "name": "verified",
+        "arena": "verified",
+        "asset_folder": "heuristic",
+        "arena_materials": "heuristic",
+        "combat_profile": "heuristic",
+        "power_archetypes": "heuristic",
+        "verified_local_asset_powers": "verified"
+      },
+      "selectable_on_map": true,
+      "role": "titan_boss",
+      "asset_folder": "GoblinKing",
+      "arena_materials": [
+        {
+          "id": "vial_of_titan_blood",
+          "tag": "vial_of_titan_blood",
+          "label": "Vial of Titan Blood",
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "id": "skullcrusher_den",
+          "tag": "skullcrusher_den",
+          "label": "Skullcrusher's Den",
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "id": "mineral_ore",
+          "tag": "mineral_ore",
+          "label": "Arena-Erz (heuristisch)",
+          "provenance": "heuristic",
+          "patch": "1.5d2"
+        },
+        {
+          "id": "bone_trophy",
+          "tag": "bone_trophy",
+          "label": "Knochentrophaee (heuristisch)",
+          "provenance": "heuristic",
+          "patch": "1.5d2"
+        }
+      ],
+      "material_tags": [
+        "vial_of_titan_blood",
+        "skullcrusher_den",
+        "mineral_ore",
+        "bone_trophy"
+      ],
+      "combat_profile": {
+        "threat_tags": [
+          "slam",
+          "area",
+          "high_frequency"
+        ],
+        "mobility_demand": "medium",
+        "survival_bonus": 2.0,
+        "provenance": "heuristic",
+        "patch": "1.5d2"
+      },
+      "power_archetypes": [
+        "multicast_to_finesse",
+        "cast_frequency_bleed_scaling",
+        "slam_scaling",
+        "burn_frequency",
+        "ancestry_summons",
+        "ammunition_extra_cast",
+        "on_hit_damage"
+      ],
+      "synergy_weights": {
+        "synergy_types": [
+          "Projectile",
+          "Bomb",
+          "Chaos",
+          "Missile",
+          "Fire",
+          "Thrust",
+          "Swing"
+        ],
+        "synergy_archetypes": [
+          "projectile",
+          "chaos",
+          "crit",
+          "bleed",
+          "fire",
+          "bomb"
+        ],
+        "status_synergies": [
+          "multicast",
+          "bleed",
+          "burn",
+          "dazed",
+          "disarray",
+          "crit"
+        ]
+      },
+      "verified_local_asset_powers": [
+        {
+          "native_id": "GoblinKing-AbnormalStatusModifierDamageBleed",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "GoblinKing-AbnormalStatusModifierFrequencyBurn",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "GoblinKing-AmmunitionBuffModifierExtraCast",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "GoblinKing-AncestryBuffModifierSummonQuantity",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "GoblinKing-BuffStatusApplyPerChanceOnMulticastFinesse",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "GoblinKing-ElectrifiedBuffModifier",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "GoblinKing-GainStatsOnHitDamage",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "GoblinKing-MaxHealth-CastFrequency-Multicast",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        }
+      ]
+    },
+    "fellipox": {
+      "id": "fellipox",
+      "name": "Fellipox, The Fungal Abomination",
+      "short_name": "Fellipox",
+      "title": "The Fungal Abomination",
+      "arena": "Sporewilds",
+      "aliases": [
+        "Fellipox",
+        "The Fungal Abomination",
+        "Fellipox, The Fungal Abomination",
+        "Sporewilds",
+        "Mushroom"
+      ],
+      "patch": "1.5d2",
+      "provenance": "verified",
+      "field_provenance": {
+        "name": "verified",
+        "arena": "verified",
+        "asset_folder": "heuristic",
+        "arena_materials": "heuristic",
+        "combat_profile": "heuristic",
+        "power_archetypes": "heuristic",
+        "verified_local_asset_powers": "verified"
+      },
+      "selectable_on_map": true,
+      "role": "titan_boss",
+      "asset_folder": "Mushroom",
+      "arena_materials": [
+        {
+          "id": "vial_of_titan_blood",
+          "tag": "vial_of_titan_blood",
+          "label": "Vial of Titan Blood",
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "id": "sporewilds",
+          "tag": "sporewilds",
+          "label": "Sporewilds",
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "id": "fungal_spore",
+          "tag": "fungal_spore",
+          "label": "Pilzspore (heuristisch)",
+          "provenance": "heuristic",
+          "patch": "1.5d2"
+        },
+        {
+          "id": "nature_flora",
+          "tag": "nature_flora",
+          "label": "Naturflora (heuristisch)",
+          "provenance": "heuristic",
+          "patch": "1.5d2"
+        }
+      ],
+      "material_tags": [
+        "vial_of_titan_blood",
+        "sporewilds",
+        "fungal_spore",
+        "nature_flora"
+      ],
+      "combat_profile": {
+        "threat_tags": [
+          "poison_zone",
+          "area_denial",
+          "debuff_pressure"
+        ],
+        "mobility_demand": "high",
+        "survival_bonus": 4.0,
+        "provenance": "heuristic",
+        "patch": "1.5d2"
+      },
+      "power_archetypes": [
+        "bleed_to_exposed",
+        "impactful_augmentation",
+        "aptitude_scaling",
+        "chaotic_modifiers",
+        "distance_crit_chance",
+        "bulwark_damage",
+        "on_hit_cast_frequency"
+      ],
+      "synergy_weights": {
+        "synergy_types": [
+          "Bomb",
+          "Projectile",
+          "Chaos",
+          "Thrust",
+          "Nature",
+          "Physical"
+        ],
+        "synergy_archetypes": [
+          "bleed",
+          "crit",
+          "chaos",
+          "projectile",
+          "bomb",
+          "defensive"
+        ],
+        "status_synergies": [
+          "bleed",
+          "exposed",
+          "aptitude",
+          "crit",
+          "disarray",
+          "fragility"
+        ]
+      },
+      "verified_local_asset_powers": [
+        {
+          "native_id": "Mushroom-AbnormalStatusSynergyBleedExposed",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "Mushroom-BuffStatusApplyMultiplierPerChanceAptitude",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "Mushroom-ChaoticModifiers",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "Mushroom-Damage-MaxHealth",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "Mushroom-DistanceBasedCritChance",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "Mushroom-ExtraDamagePerBuffStatusBulwark",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "Mushroom-GainStatsOnHitCastFrequency",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "Mushroom-SkillKeywordModifierImpactful",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        }
+      ]
+    },
+    "underson": {
+      "id": "underson",
+      "name": "Underson, The Bone Tyrant",
+      "short_name": "Underson",
+      "title": "The Bone Tyrant",
+      "arena": "Crypt of the Damned",
+      "aliases": [
+        "Underson",
+        "The Bone Tyrant",
+        "Underson, The Bone Tyrant",
+        "Crypt of the Damned",
+        "Skeleton King",
+        "SkeletonKing"
+      ],
+      "patch": "1.5d2",
+      "provenance": "verified",
+      "field_provenance": {
+        "name": "verified",
+        "arena": "verified",
+        "asset_folder": "heuristic",
+        "arena_materials": "heuristic",
+        "combat_profile": "heuristic",
+        "power_archetypes": "heuristic",
+        "verified_local_asset_powers": "verified"
+      },
+      "selectable_on_map": true,
+      "role": "titan_boss",
+      "asset_folder": "SkeletonKing",
+      "arena_materials": [
+        {
+          "id": "vial_of_titan_blood",
+          "tag": "vial_of_titan_blood",
+          "label": "Vial of Titan Blood",
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "id": "crypt_of_the_damned",
+          "tag": "crypt_of_the_damned",
+          "label": "Crypt of the Damned",
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "id": "cursed_bone",
+          "tag": "cursed_bone",
+          "label": "Verfluchter Knochen (heuristisch)",
+          "provenance": "heuristic",
+          "patch": "1.5d2"
+        },
+        {
+          "id": "necrotic_essence",
+          "tag": "necrotic_essence",
+          "label": "Nekrotische Essenz (heuristisch)",
+          "provenance": "heuristic",
+          "patch": "1.5d2"
+        }
+      ],
+      "material_tags": [
+        "vial_of_titan_blood",
+        "crypt_of_the_damned",
+        "cursed_bone",
+        "necrotic_essence"
+      ],
+      "combat_profile": {
+        "threat_tags": [
+          "summon_swarm",
+          "shadow_line",
+          "doom_area"
+        ],
+        "mobility_demand": "high",
+        "survival_bonus": 0.0,
+        "provenance": "heuristic",
+        "patch": "1.5d2"
+      },
+      "power_archetypes": [
+        "underson_skill_chain",
+        "minion_scaling",
+        "aptitude_scaling",
+        "doom_area_scaling",
+        "flame_of_the_undying",
+        "cursed_modifiers",
+        "unique_debuff_swing_scaling"
+      ],
+      "synergy_weights": {
+        "synergy_types": [
+          "Shadow",
+          "Summon",
+          "Area",
+          "Lasting",
+          "Swing"
+        ],
+        "synergy_archetypes": [
+          "shadow",
+          "summon",
+          "area"
+        ],
+        "status_synergies": [
+          "doom",
+          "summon",
+          "weakness",
+          "aptitude"
+        ]
+      },
+      "verified_local_asset_powers": [
+        {
+          "native_id": "SkeletonKing-CastFrequency-Area",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "SkeletonKing-CursedBuffModifiersSkillModifiers",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "SkeletonKing-DistanceBasedDamage",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "SkeletonKing-DoomModifierAreaDamage",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "numeric_note": "no local 1.5d2 numeric values",
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "SkeletonKing-ExtraModifiersPerUniqueAbnormalSwing",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "SkeletonKing-ExtraDamagePerBuffStatusAptitude",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "SkeletonKing-GainStatsPerSummonDamage",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "SkeletonKing-SkillChainFrontalShadow",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        }
+      ]
+    },
+    "mhyzahet": {
+      "id": "mhyzahet",
+      "name": "Mhyzahet, The Terror of the Sand",
+      "short_name": "Mhyzahet",
+      "title": "The Terror of the Sand",
+      "arena": "Scorpion Pit",
+      "aliases": [
+        "Mhyzahet",
+        "Mhyzahet, The Terror of the Sand",
+        "The Terror of the Sand",
+        "Scorpion Pit",
+        "Scorpion King",
+        "ScorpionKing"
+      ],
+      "patch": "1.5d2",
+      "provenance": "heuristic",
+      "field_provenance": {
+        "name": "heuristic",
+        "arena": "heuristic",
+        "asset_folder": "heuristic",
+        "arena_materials": "heuristic",
+        "combat_profile": "heuristic",
+        "power_archetypes": "heuristic",
+        "verified_local_asset_powers": "verified"
+      },
+      "selectable_on_map": true,
+      "role": "titan_boss",
+      "asset_folder": "ScorpionKing",
+      "arena_materials": [
+        {
+          "id": "vial_of_titan_blood",
+          "tag": "vial_of_titan_blood",
+          "label": "Vial of Titan Blood",
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "id": "scorpion_pit",
+          "tag": "scorpion_pit",
+          "label": "Scorpion Pit (heuristisch)",
+          "provenance": "heuristic",
+          "patch": "1.5d2"
+        },
+        {
+          "id": "desert_chitin",
+          "tag": "desert_chitin",
+          "label": "Wuestenchitin (heuristisch)",
+          "provenance": "heuristic",
+          "patch": "1.5d2"
+        },
+        {
+          "id": "venom_gland",
+          "tag": "venom_gland",
+          "label": "Giftdruese (heuristisch)",
+          "provenance": "heuristic",
+          "patch": "1.5d2"
+        },
+        {
+          "id": "sand_crystal",
+          "tag": "sand_crystal",
+          "label": "Sandkristall (heuristisch)",
+          "provenance": "heuristic",
+          "patch": "1.5d2"
+        }
+      ],
+      "material_tags": [
+        "vial_of_titan_blood",
+        "scorpion_pit",
+        "desert_chitin",
+        "venom_gland",
+        "sand_crystal"
+      ],
+      "combat_profile": {
+        "threat_tags": [
+          "poison",
+          "bleed",
+          "sandstorm"
+        ],
+        "mobility_demand": "medium",
+        "survival_bonus": 4.0,
+        "provenance": "heuristic",
+        "patch": "1.5d2"
+      },
+      "power_archetypes": [
+        "bleed_stack_scaling",
+        "poison_toxin_scaling",
+        "exposed_on_hit",
+        "sandstorm_proc",
+        "weakness_synergy",
+        "prowess_scaling",
+        "armor_fortification"
+      ],
+      "synergy_weights": {
+        "synergy_types": [
+          "Nature",
+          "Physical",
+          "Thrust",
+          "Bomb",
+          "Projectile"
+        ],
+        "synergy_archetypes": [
+          "bleed",
+          "nature",
+          "physical",
+          "defensive"
+        ],
+        "status_synergies": [
+          "bleed",
+          "poison",
+          "weakness",
+          "exposed"
+        ]
+      },
+      "verified_local_asset_powers": [
+        {
+          "native_id": "ScorpionKing-AbnormalStatusModifierFrequencyPoison",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "ScorpionKing-AbnormalStatusOnHitExposed",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "ScorpionKing-AbnormalStatusSynergyWeakness",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "ScorpionKing-Armor",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "ScorpionKing-BuffStatusApplyMultiplierPerChanceProwess",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "ScorpionKing-BuffStatusOnCastForm",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "ScorpionKing-CastSkillPerBuffStatusAppliedSandstorm",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "ScorpionKing-ExtraDamagePerAbnormalStatusStacksBleed",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        }
+      ]
+    },
+    "midorahk": {
+      "id": "midorahk",
+      "name": "Midorahk, The Golden Burglar",
+      "short_name": "Midorahk",
+      "title": "The Golden Burglar",
+      "arena": "Tomb of the Sun God",
+      "aliases": [
+        "Midorahk",
+        "Midorahk, The Golden Burglar",
+        "The Golden Burglar",
+        "Tomb of the Sun God",
+        "Sandscale General",
+        "SandscaleGeneral"
+      ],
+      "patch": "1.5d2",
+      "provenance": "heuristic",
+      "field_provenance": {
+        "name": "heuristic",
+        "arena": "heuristic",
+        "asset_folder": "heuristic",
+        "arena_materials": "heuristic",
+        "combat_profile": "heuristic",
+        "power_archetypes": "heuristic",
+        "verified_local_asset_powers": "verified"
+      },
+      "selectable_on_map": true,
+      "role": "titan_boss",
+      "asset_folder": "SandscaleGeneral",
+      "arena_materials": [
+        {
+          "id": "vial_of_titan_blood",
+          "tag": "vial_of_titan_blood",
+          "label": "Vial of Titan Blood",
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "id": "tomb_of_the_sun_god",
+          "tag": "tomb_of_the_sun_god",
+          "label": "Tomb of the Sun God (heuristisch)",
+          "provenance": "heuristic",
+          "patch": "1.5d2"
+        },
+        {
+          "id": "sandscale_hide",
+          "tag": "sandscale_hide",
+          "label": "Sandschuppenhaut (heuristisch)",
+          "provenance": "heuristic",
+          "patch": "1.5d2"
+        },
+        {
+          "id": "sunstone_shard",
+          "tag": "sunstone_shard",
+          "label": "Sonnensteinsplitter (heuristisch)",
+          "provenance": "heuristic",
+          "patch": "1.5d2"
+        },
+        {
+          "id": "desert_metal",
+          "tag": "desert_metal",
+          "label": "Wuestenmetall (heuristisch)",
+          "provenance": "heuristic",
+          "patch": "1.5d2"
+        }
+      ],
+      "material_tags": [
+        "vial_of_titan_blood",
+        "tomb_of_the_sun_god",
+        "sandscale_hide",
+        "sunstone_shard",
+        "desert_metal"
+      ],
+      "combat_profile": {
+        "threat_tags": [
+          "burn",
+          "cleave",
+          "high_mobility"
+        ],
+        "mobility_demand": "high",
+        "survival_bonus": 1.0,
+        "provenance": "heuristic",
+        "patch": "1.5d2"
+      },
+      "power_archetypes": [
+        "burn_scaling",
+        "shattered_on_hit",
+        "brutal_augmentation",
+        "purity_resilience",
+        "prowess_scaling",
+        "distance_crit_potency"
+      ],
+      "synergy_weights": {
+        "synergy_types": [
+          "Fire",
+          "Physical",
+          "Projectile",
+          "Swing"
+        ],
+        "synergy_archetypes": [
+          "fire",
+          "crit",
+          "physical"
+        ],
+        "status_synergies": [
+          "burn",
+          "crit",
+          "shattered"
+        ]
+      },
+      "verified_local_asset_powers": [
+        {
+          "native_id": "SandscaleGeneral-AbnormalStatusOnHitShattered",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "SandscaleGeneral-BuffStatusApplyMultiplierPerChanceProwess",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "SandscaleGeneral-BuffStatusOnBuffStatusApplyResiliencePurity",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "SandscaleGeneral-BurnModifier",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "SandscaleGeneral-Damage-CastFrequency-MovementSpeed",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "SandscaleGeneral-DistanceBasedCritPotency",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "SandscaleGeneral-PurityBuff",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "SandscaleGeneral-SkillKeywordModifierBrutal",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        }
+      ]
+    },
+    "beetle_queen": {
+      "id": "beetle_queen",
+      "name": "Beetle Queen (unverified placeholder)",
+      "short_name": "Beetle Queen",
+      "title": "Local Asset Group Placeholder",
+      "arena": "Unknown Arena (unverified)",
+      "aliases": [
+        "Beetle Queen",
+        "BeetleQueen"
+      ],
+      "patch": "1.5d2",
+      "provenance": "heuristic",
+      "field_provenance": {
+        "name": "heuristic",
+        "arena": "heuristic",
+        "asset_folder": "heuristic",
+        "arena_materials": "heuristic",
+        "combat_profile": "heuristic",
+        "power_archetypes": "heuristic",
+        "verified_local_asset_powers": "verified"
+      },
+      "selectable_on_map": true,
+      "role": "titan_boss_placeholder",
+      "asset_folder": "BeetleQueen",
+      "arena_materials": [
+        {
+          "id": "vial_of_titan_blood",
+          "tag": "vial_of_titan_blood",
+          "label": "Vial of Titan Blood",
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "id": "chitin_shell",
+          "tag": "chitin_shell",
+          "label": "Chitinpanzer (heuristisch)",
+          "provenance": "heuristic",
+          "patch": "1.5d2"
+        }
+      ],
+      "material_tags": [
+        "vial_of_titan_blood",
+        "chitin_shell"
+      ],
+      "combat_profile": {
+        "threat_tags": [
+          "poison",
+          "swarm"
+        ],
+        "mobility_demand": "medium",
+        "survival_bonus": 1.0,
+        "provenance": "heuristic",
+        "patch": "1.5d2"
+      },
+      "power_archetypes": [
+        "aptitude_scaling",
+        "poison_toxin_scaling",
+        "on_hit_damage"
+      ],
+      "synergy_weights": {
+        "synergy_types": [
+          "Nature",
+          "Fire",
+          "Projectile"
+        ],
+        "synergy_archetypes": [
+          "nature",
+          "crit",
+          "fire"
+        ],
+        "status_synergies": [
+          "poison",
+          "crit",
+          "aptitude",
+          "exposed"
+        ]
+      },
+      "verified_local_asset_powers": [
+        {
+          "native_id": "BeetleQueen-BuffStatusApplyMultiplierPerChanceResilience",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "BeetleQueen-BuffStatusOnAbnormalStatusAppliedBrittleColossal",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "BeetleQueen-BuffStatusOnAbnormalStatusAppliedFragilityRadiance",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "BeetleQueen-BuffStatusOnCritAptitude",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "BeetleQueen-CriticalPotency-CastFrequency",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "BeetleQueen-ExtraModifiersByAbnormalStatusFire",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "BeetleQueen-PoisonModifierExtraSpread",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "BeetleQueen-SkillKeywordModifierPiercing",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        }
+      ]
+    },
+    "spider_queen": {
+      "id": "spider_queen",
+      "name": "Aruanak, The Broodmother",
+      "short_name": "Aruanak",
+      "title": "The Broodmother",
+      "arena": "Broodmother's Lair",
+      "aliases": [
+        "Aruanak",
+        "Aruanak, The Broodmother",
+        "The Broodmother",
+        "Broodmother's Lair",
+        "Broodmothers Lair",
+        "Spider Queen",
+        "SpiderQueen"
+      ],
+      "patch": "1.5d2",
+      "provenance": "heuristic",
+      "field_provenance": {
+        "name": "heuristic",
+        "arena": "heuristic",
+        "asset_folder": "heuristic",
+        "arena_materials": "heuristic",
+        "combat_profile": "heuristic",
+        "power_archetypes": "heuristic",
+        "verified_local_asset_powers": "verified"
+      },
+      "selectable_on_map": true,
+      "role": "titan_boss",
+      "asset_folder": "SpiderQueen",
+      "arena_materials": [
+        {
+          "id": "vial_of_titan_blood",
+          "tag": "vial_of_titan_blood",
+          "label": "Vial of Titan Blood",
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "id": "broodmothers_lair",
+          "tag": "broodmothers_lair",
+          "label": "Broodmother's Lair (heuristisch)",
+          "provenance": "heuristic",
+          "patch": "1.5d2"
+        },
+        {
+          "id": "venom_silk",
+          "tag": "venom_silk",
+          "label": "Giftseide (heuristisch)",
+          "provenance": "heuristic",
+          "patch": "1.5d2"
+        }
+      ],
+      "material_tags": [
+        "vial_of_titan_blood",
+        "broodmothers_lair",
+        "venom_silk"
+      ],
+      "combat_profile": {
+        "threat_tags": [
+          "poison",
+          "doom",
+          "web_slow"
+        ],
+        "mobility_demand": "high",
+        "survival_bonus": 0.0,
+        "provenance": "heuristic",
+        "patch": "1.5d2"
+      },
+      "power_archetypes": [
+        "doom_area_scaling",
+        "poison_toxin_scaling",
+        "on_hit_cast_frequency"
+      ],
+      "synergy_weights": {
+        "synergy_types": [
+          "Shadow",
+          "Nature",
+          "Projectile"
+        ],
+        "synergy_archetypes": [
+          "shadow",
+          "nature",
+          "crit"
+        ],
+        "status_synergies": [
+          "doom",
+          "poison",
+          "disarray",
+          "dazed",
+          "multicast"
+        ]
+      },
+      "verified_local_asset_powers": [
+        {
+          "native_id": "SpiderQueen-AbnormalStatusSynergyDisarrayDisoriented",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "SpiderQueen-AbnormalStatusSynergyPoisonDazed",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "SpiderQueen-BuffStatusOnCritHaste",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "SpiderQueen-CastFrequency-StealthLevel",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "SpiderQueen-CastSkillPerBuffAppliesWebSpreadshot",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "SpiderQueen-DoomModifier",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "SpiderQueen-GainStatsOnHitMultiCast",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "SpiderQueen-MovementSpeed-CritChance",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        }
+      ]
+    },
+    "kobold_twins": {
+      "id": "kobold_twins",
+      "name": "Bro'Kenth, The Player",
+      "short_name": "Bro'Kenth",
+      "title": "The Player",
+      "arena": "Hollowfang Arena",
+      "aliases": [
+        "Bro'Kenth",
+        "Brokenth",
+        "Bro Kenth",
+        "Bro'Kenth, The Player",
+        "Brokenth, The Player",
+        "Hollowfang Arena",
+        "Kobold Father Son",
+        "KoboldFatherSon",
+        "Kobold Twins"
+      ],
+      "patch": "1.5d2",
+      "provenance": "heuristic",
+      "field_provenance": {
+        "name": "heuristic",
+        "arena": "heuristic",
+        "asset_folder": "heuristic",
+        "arena_materials": "heuristic",
+        "combat_profile": "heuristic",
+        "power_archetypes": "heuristic",
+        "verified_local_asset_powers": "verified"
+      },
+      "selectable_on_map": true,
+      "role": "titan_boss",
+      "asset_folder": "KoboldFatherSon",
+      "arena_materials": [
+        {
+          "id": "vial_of_titan_blood",
+          "tag": "vial_of_titan_blood",
+          "label": "Vial of Titan Blood",
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "id": "hollowfang_arena",
+          "tag": "hollowfang_arena",
+          "label": "Hollowfang Arena (heuristisch)",
+          "provenance": "heuristic",
+          "patch": "1.5d2"
+        },
+        {
+          "id": "kobold_scrap",
+          "tag": "kobold_scrap",
+          "label": "Kobold-Schrott (heuristisch)",
+          "provenance": "heuristic",
+          "patch": "1.5d2"
+        }
+      ],
+      "material_tags": [
+        "vial_of_titan_blood",
+        "hollowfang_arena",
+        "kobold_scrap"
+      ],
+      "combat_profile": {
+        "threat_tags": [
+          "dual_boss",
+          "chaos",
+          "area"
+        ],
+        "mobility_demand": "medium",
+        "survival_bonus": 2.0,
+        "provenance": "heuristic",
+        "patch": "1.5d2"
+      },
+      "power_archetypes": [
+        "chaotic_modifiers",
+        "ammunition_extra_cast",
+        "demolition_bomb_scaling"
+      ],
+      "synergy_weights": {
+        "synergy_types": [
+          "Chaos",
+          "Electric",
+          "Area"
+        ],
+        "synergy_archetypes": [
+          "chaos",
+          "area",
+          "lightning"
+        ],
+        "status_synergies": [
+          "radiance",
+          "disarray"
+        ]
+      },
+      "verified_local_asset_powers": [
+        {
+          "native_id": "Kobold-AbnormalStatusSynergySlowBrittle",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "Kobold-AmmunitionBuffModifier",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "Kobold-BuffStatusOnAbnormalStatusAppliedShatteredProwess",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "Kobold-BuffStatusOnCastElectrified",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "Kobold-ChaoticModifiersBuffStatusPurity",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "Kobold-MaxHealth-Area",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "Kobold-RadianceBuffModifier",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "Kobold-SkillKeywordModifierDevastating",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        }
+      ]
+    },
+    "hecthoor": {
+      "id": "hecthoor",
+      "name": "Hecthoor, The Frost Titan",
+      "short_name": "Hecthoor",
+      "title": "The Frost Titan",
+      "arena": "Stormhold",
+      "aliases": [
+        "Hecthoor",
+        "Hecthoor, The Frost Titan",
+        "The Frost Titan",
+        "Stormhold",
+        "Frostborn"
+      ],
+      "patch": "1.5d2",
+      "provenance": "verified",
+      "field_provenance": {
+        "name": "verified",
+        "arena": "verified",
+        "asset_folder": "heuristic",
+        "arena_materials": "heuristic",
+        "combat_profile": "heuristic",
+        "power_archetypes": "heuristic",
+        "verified_local_asset_powers": "verified"
+      },
+      "selectable_on_map": true,
+      "role": "titan_boss",
+      "asset_folder": "Frostborn",
+      "arena_materials": [
+        {
+          "id": "vial_of_titan_blood",
+          "tag": "vial_of_titan_blood",
+          "label": "Vial of Titan Blood",
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "id": "stormhold",
+          "tag": "stormhold",
+          "label": "Stormhold",
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "id": "frost_shard",
+          "tag": "frost_shard",
+          "label": "Frostsplitter (heuristisch)",
+          "provenance": "heuristic",
+          "patch": "1.5d2"
+        }
+      ],
+      "material_tags": [
+        "vial_of_titan_blood",
+        "stormhold",
+        "frost_shard"
+      ],
+      "combat_profile": {
+        "threat_tags": [
+          "ice",
+          "slow",
+          "area"
+        ],
+        "mobility_demand": "medium",
+        "survival_bonus": 2.0,
+        "provenance": "heuristic",
+        "patch": "1.5d2"
+      },
+      "power_archetypes": [
+        "unique_buff_crit_damage",
+        "max_hp_crit_package",
+        "weakness_on_hit",
+        "negative_effect_type_scaling",
+        "ice_area_skill_chain",
+        "on_hit_damage",
+        "poison_toxin_scaling"
+      ],
+      "synergy_weights": {
+        "synergy_types": [
+          "Ice",
+          "Area",
+          "Projectile",
+          "Magical"
+        ],
+        "synergy_archetypes": [
+          "ice",
+          "crit",
+          "area",
+          "defensive"
+        ],
+        "status_synergies": [
+          "weakness",
+          "frost",
+          "slow",
+          "crit",
+          "aptitude"
+        ]
+      },
+      "verified_local_asset_powers": [
+        {
+          "native_id": "Frostborn-AbnormalStatusModifierDamagePoison",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "Frostborn-AbnormalStatusOnHitWeakness",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "Frostborn-Damage-MaxHealth-CriticalPotency",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "Frostborn-ExtraDamageBySkillTypePerUniqueAbnormal",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "Frostborn-GainStatsOnHitDamage",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "Frostborn-GainStatsPerUniqueBuffCritPotency",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "Frostborn-IcyVeinsBuffModifiersAmmunition",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "Frostborn-SkillChainAreaIce",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        }
+      ]
+    },
+    "aynixle": {
+      "id": "aynixle",
+      "name": "Aynixle, The Glacial Watcher",
+      "short_name": "Aynixle",
+      "title": "The Glacial Watcher",
+      "arena": "Peak of Laments",
+      "aliases": [
+        "Avnixle",
+        "Avnixle, The Glacial Watcher",
+        "Aynixle",
+        "Aynixle, The Glacial Watcher",
+        "The Glacial Watcher",
+        "Peak of Laments",
+        "Vulture"
+      ],
+      "patch": "1.5d2",
+      "provenance": "verified",
+      "field_provenance": {
+        "name": "verified",
+        "arena": "verified",
+        "asset_folder": "heuristic",
+        "arena_materials": "heuristic",
+        "combat_profile": "heuristic",
+        "power_archetypes": "heuristic",
+        "verified_local_asset_powers": "verified"
+      },
+      "selectable_on_map": true,
+      "role": "titan_boss",
+      "asset_folder": "Vulture",
+      "arena_materials": [
+        {
+          "id": "vial_of_titan_blood",
+          "tag": "vial_of_titan_blood",
+          "label": "Vial of Titan Blood",
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "id": "peak_of_laments",
+          "tag": "peak_of_laments",
+          "label": "Peak of Laments",
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "id": "carrion_feather",
+          "tag": "carrion_feather",
+          "label": "Aasfeder (heuristisch)",
+          "provenance": "heuristic",
+          "patch": "1.5d2"
+        },
+        {
+          "id": "glacial_plume",
+          "tag": "glacial_plume",
+          "label": "Gletscherfeder (heuristisch)",
+          "provenance": "heuristic",
+          "patch": "1.5d2"
+        }
+      ],
+      "material_tags": [
+        "vial_of_titan_blood",
+        "peak_of_laments",
+        "carrion_feather",
+        "glacial_plume"
+      ],
+      "combat_profile": {
+        "threat_tags": [
+          "bleed",
+          "aerial_dive"
+        ],
+        "mobility_demand": "high",
+        "survival_bonus": 0.0,
+        "provenance": "heuristic",
+        "patch": "1.5d2"
+      },
+      "power_archetypes": [
+        "frostfeather_multicast_speed",
+        "glacial_slow_frost_scaling",
+        "biting_cold_bleed",
+        "negative_effect_type_scaling",
+        "cast_frequency_bleed_scaling"
+      ],
+      "synergy_weights": {
+        "synergy_types": [
+          "Ice",
+          "Projectile",
+          "Thrust",
+          "Physical",
+          "Missile"
+        ],
+        "synergy_archetypes": [
+          "ice",
+          "bleed",
+          "projectile",
+          "physical",
+          "crit"
+        ],
+        "status_synergies": [
+          "multicast",
+          "mobility",
+          "slow",
+          "frost",
+          "bleed",
+          "disarray",
+          "dazed"
+        ]
+      },
+      "verified_local_asset_powers": [
+        {
+          "native_id": "Vulture-BleedModifier",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "Vulture-BuffStatusOnDistanceWalkedIcyVeins",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "Vulture-ExtraDamageBySkillTypePerUniqueAbnormalThrust",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "Vulture-ExtraDamagePerAbnormalStatusSlow",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "Vulture-GainStatsPerSummonMovementSpeed",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "Vulture-IcyVeinsBuffModifier",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "Vulture-MovementSpeed-Multicast",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "Vulture-SkillKeywordModifierPrecise",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        }
+      ]
+    },
+    "void_hunter": {
+      "id": "void_hunter",
+      "name": "Void Hunter (non-selectable stronghold encounter)",
+      "short_name": "Void Hunter",
+      "title": "Stronghold Encounter Placeholder",
+      "arena": "Void Hunter's Stronghold",
+      "aliases": [
+        "Void Hunter",
+        "VoidHunter"
+      ],
+      "patch": "1.5d2",
+      "provenance": "heuristic",
+      "field_provenance": {
+        "name": "heuristic",
+        "arena": "verified",
+        "asset_folder": "heuristic",
+        "arena_materials": "heuristic",
+        "combat_profile": "heuristic",
+        "power_archetypes": "heuristic",
+        "verified_local_asset_powers": "verified"
+      },
+      "selectable_on_map": false,
+      "role": "stronghold_encounter",
+      "asset_folder": "VoidHunter",
+      "arena_materials": [
+        {
+          "id": "void_essence",
+          "tag": "void_essence",
+          "label": "Leerenessenz (heuristisch)",
+          "provenance": "heuristic",
+          "patch": "1.5d2"
+        }
+      ],
+      "material_tags": [
+        "void_essence"
+      ],
+      "combat_profile": {
+        "threat_tags": [
+          "mobility",
+          "void"
+        ],
+        "mobility_demand": "high",
+        "survival_bonus": 3.0,
+        "provenance": "heuristic",
+        "patch": "1.5d2"
+      },
+      "power_archetypes": [
+        "on_hit_damage"
+      ],
+      "synergy_weights": {
+        "synergy_types": [
+          "Projectile",
+          "Area"
+        ],
+        "synergy_archetypes": [
+          "crit",
+          "area",
+          "defensive"
+        ],
+        "status_synergies": [
+          "crit",
+          "multicast",
+          "mobility"
+        ]
+      },
+      "verified_local_asset_powers": [
+        {
+          "native_id": "VoidHunter-Area",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "VoidHunter-CastFrequency-Area",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "VoidHunter-CriticalChance",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "VoidHunter-CriticalPotency-BlockChance",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "VoidHunter-Damage-MovementSpeed",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "VoidHunter-MaxHealth-Armor",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "VoidHunter-MovementSpeed-Dash",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "VoidHunter-Multicast-MaxHealth",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        }
+      ]
+    },
+    "void_king": {
+      "id": "void_king",
+      "name": "The Void King",
+      "short_name": "Void King",
+      "title": "Primordial Portal Boss",
+      "arena": "Primordial Portal",
+      "aliases": [
+        "The Void King",
+        "Void King",
+        "VoidKing",
+        "Primordial Portal"
+      ],
+      "patch": "1.5d2",
+      "provenance": "heuristic",
+      "field_provenance": {
+        "name": "heuristic",
+        "arena": "heuristic",
+        "asset_folder": "heuristic",
+        "arena_materials": "heuristic",
+        "combat_profile": "heuristic",
+        "power_archetypes": "heuristic",
+        "verified_local_asset_powers": "verified"
+      },
+      "selectable_on_map": false,
+      "role": "primordial_portal_boss",
+      "asset_folder": "VoidKing",
+      "arena_materials": [
+        {
+          "id": "primordial_essence",
+          "tag": "primordial_essence",
+          "label": "Uressenz (heuristisch)",
+          "provenance": "heuristic",
+          "patch": "1.5d2"
+        }
+      ],
+      "material_tags": [
+        "primordial_essence"
+      ],
+      "combat_profile": {
+        "threat_tags": [
+          "finale",
+          "fragility",
+          "void_burst"
+        ],
+        "mobility_demand": "high",
+        "survival_bonus": 0.0,
+        "provenance": "heuristic",
+        "patch": "1.5d2"
+      },
+      "power_archetypes": [
+        "void_king_hybrid_chain"
+      ],
+      "synergy_weights": {
+        "synergy_types": [
+          "Magical",
+          "Physical"
+        ],
+        "synergy_archetypes": [
+          "crit",
+          "area",
+          "projectile"
+        ],
+        "status_synergies": [
+          "fragility",
+          "multicast"
+        ]
+      },
+      "verified_local_asset_powers": [
+        {
+          "native_id": "VoidKing-AbnormalStatusOnCritWound",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "VoidKing-AbnormalStatusOnHitDisoriented",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "VoidKing-AbnormalStatusOnHitFragility",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "VoidKing-BuffStatusOnCastSwiftness",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "VoidKing-BuffStatusOnCastVigor",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "VoidKing-Damage-CastFrequency-Multicast",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "VoidKing-SkillChainMagicalPhysical",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        },
+        {
+          "native_id": "VoidKing-SkillChainPhysicalMagical",
+          "rarity_code": 6,
+          "numeric_values": null,
+          "provenance": "verified",
+          "patch": "1.5d2"
+        }
+      ]
+    }
+  },
+  "titanic_power_archetypes": {
+    "multicast_to_finesse": {
+      "id": "multicast_to_finesse",
+      "name": "Multicast -> Finesse",
+      "summary_de": "Baut bei Multicast-Ausloesungen Finesse-Buffs fuer mehr Krit- und Treffertempo auf.",
+      "associated_titans": [
+        "faydum"
+      ],
+      "verified_native_ids": [
+        "GoblinKing-BuffStatusApplyPerChanceOnMulticastFinesse",
+        "GoblinKing-MaxHealth-CastFrequency-Multicast"
+      ],
+      "synergy_types": [
+        "Projectile",
+        "Bomb",
+        "Chaos",
+        "Missile"
+      ],
+      "synergy_archetypes": [
+        "projectile",
+        "chaos",
+        "crit",
+        "bomb"
+      ],
+      "status_synergies": [
+        "multicast",
+        "crit",
+        "disarray"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 96,
+        "sentinel_siege_recurve": 88,
+        "necromancer_shadow_doom": 72,
+        "legionnaire_spear_bleed": 82,
+        "generic": 80
+      },
+      "patch_note_de": "1.5d2: Reguläre Multicasts skalieren; durch Skill Chain ausgeloeste Skills fuehren keinen Multicast aus.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "cast_frequency_bleed_scaling": {
+      "id": "cast_frequency_bleed_scaling",
+      "name": "Cast-Frequency / Bleed-Skalierung",
+      "summary_de": "Staerkere Blutung und hoehere Frequenz fuer schnelle Treffer-Builds.",
+      "associated_titans": [
+        "faydum",
+        "aynixle"
+      ],
+      "verified_native_ids": [
+        "GoblinKing-AbnormalStatusModifierDamageBleed",
+        "GoblinKing-MaxHealth-CastFrequency-Multicast",
+        "Vulture-BleedModifier"
+      ],
+      "synergy_types": [
+        "Projectile",
+        "Bomb",
+        "Thrust",
+        "Physical"
+      ],
+      "synergy_archetypes": [
+        "bleed",
+        "projectile",
+        "bomb",
+        "physical"
+      ],
+      "status_synergies": [
+        "bleed",
+        "multicast",
+        "crit"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 78,
+        "sentinel_siege_recurve": 89,
+        "necromancer_shadow_doom": 60,
+        "legionnaire_spear_bleed": 90,
+        "generic": 74
+      },
+      "patch_note_de": "Zahlenwerte nur direkt von der Live-Karte ablesen.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "slam_scaling": {
+      "id": "slam_scaling",
+      "name": "Slam-Skalierung",
+      "summary_de": "Verstaerkt wuchtige Slam-/Flächenschlaege (heuristisch Faydum/Skullcrusher).",
+      "associated_titans": [
+        "faydum"
+      ],
+      "verified_native_ids": [
+        "GoblinKing-GainStatsOnHitDamage"
+      ],
+      "synergy_types": [
+        "Slam",
+        "Area",
+        "Physical"
+      ],
+      "synergy_archetypes": [
+        "physical",
+        "area"
+      ],
+      "status_synergies": [
+        "bleed",
+        "crit"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 54,
+        "sentinel_siege_recurve": 60,
+        "necromancer_shadow_doom": 50,
+        "legionnaire_spear_bleed": 66,
+        "generic": 58
+      },
+      "patch_note_de": "Kein verifizierter 1.5d2-Prozentwert hinterlegt.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "burn_frequency": {
+      "id": "burn_frequency",
+      "name": "Burn-Frequenz",
+      "summary_de": "Erhoeht die Tick-Frequenz von Verbrennung (Burn).",
+      "associated_titans": [
+        "faydum"
+      ],
+      "verified_native_ids": [
+        "GoblinKing-AbnormalStatusModifierFrequencyBurn"
+      ],
+      "synergy_types": [
+        "Fire",
+        "Bomb"
+      ],
+      "synergy_archetypes": [
+        "fire",
+        "bomb"
+      ],
+      "status_synergies": [
+        "burn"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 62,
+        "sentinel_siege_recurve": 76,
+        "necromancer_shadow_doom": 50,
+        "legionnaire_spear_bleed": 56,
+        "generic": 64
+      },
+      "patch_note_de": "Zahlenwerte nur direkt aus dem Spiel uebernehmen.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "ancestry_summons": {
+      "id": "ancestry_summons",
+      "name": "Ancestry-Beschwoerungen",
+      "summary_de": "Erhoeht Beschwoerungsmenge ueber Ancestry-Buffs.",
+      "associated_titans": [
+        "faydum"
+      ],
+      "verified_native_ids": [
+        "GoblinKing-AncestryBuffModifierSummonQuantity"
+      ],
+      "synergy_types": [
+        "Summon"
+      ],
+      "synergy_archetypes": [
+        "summon"
+      ],
+      "status_synergies": [
+        "summon"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 48,
+        "sentinel_siege_recurve": 45,
+        "necromancer_shadow_doom": 84,
+        "legionnaire_spear_bleed": 46,
+        "generic": 56
+      },
+      "patch_note_de": "Primaer fuer Summon-Builds stark.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "ammunition_extra_cast": {
+      "id": "ammunition_extra_cast",
+      "name": "Ammunition Extra-Cast",
+      "summary_de": "Zusaetzliche Ausloesung ueber Ammunition-Buffs fuer Projektil- und Armbrust-Builds.",
+      "associated_titans": [
+        "faydum",
+        "kobold_twins"
+      ],
+      "verified_native_ids": [
+        "GoblinKing-AmmunitionBuffModifierExtraCast",
+        "Kobold-AmmunitionBuffModifier"
+      ],
+      "synergy_types": [
+        "Projectile",
+        "Missile",
+        "Chaos"
+      ],
+      "synergy_archetypes": [
+        "projectile",
+        "chaos",
+        "crit"
+      ],
+      "status_synergies": [
+        "multicast",
+        "crit"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 90,
+        "sentinel_siege_recurve": 84,
+        "necromancer_shadow_doom": 46,
+        "legionnaire_spear_bleed": 56,
+        "generic": 72
+      },
+      "patch_note_de": "Heuristische Bewertung ohne feste 1.5d2-Prozentwerte.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "on_hit_damage": {
+      "id": "on_hit_damage",
+      "name": "On-Hit Schadensskalierung",
+      "summary_de": "Baut bei Treffern zusaetzlichen Schaden auf.",
+      "associated_titans": [
+        "faydum",
+        "hecthoor",
+        "beetle_queen",
+        "void_hunter"
+      ],
+      "verified_native_ids": [
+        "GoblinKing-GainStatsOnHitDamage",
+        "Frostborn-GainStatsOnHitDamage"
+      ],
+      "synergy_types": [
+        "Projectile",
+        "Area",
+        "Physical"
+      ],
+      "synergy_archetypes": [
+        "projectile",
+        "area",
+        "physical",
+        "crit"
+      ],
+      "status_synergies": [
+        "crit",
+        "multicast"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 82,
+        "sentinel_siege_recurve": 80,
+        "necromancer_shadow_doom": 74,
+        "legionnaire_spear_bleed": 78,
+        "generic": 78
+      },
+      "patch_note_de": "Solide generische Basis-Skalierung.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "bleed_to_exposed": {
+      "id": "bleed_to_exposed",
+      "name": "Bleed -> Exposed",
+      "summary_de": "Verbindet Blutung mit Exposed-Debuffs fuer zusaetzlichen Gesamtschaden.",
+      "associated_titans": [
+        "fellipox"
+      ],
+      "verified_native_ids": [
+        "Mushroom-AbnormalStatusSynergyBleedExposed"
+      ],
+      "synergy_types": [
+        "Bomb",
+        "Projectile",
+        "Thrust",
+        "Physical"
+      ],
+      "synergy_archetypes": [
+        "bleed",
+        "physical",
+        "bomb",
+        "projectile"
+      ],
+      "status_synergies": [
+        "bleed",
+        "exposed"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 68,
+        "sentinel_siege_recurve": 94,
+        "necromancer_shadow_doom": 46,
+        "legionnaire_spear_bleed": 95,
+        "generic": 70
+      },
+      "patch_note_de": "Stark mit verifizierten Blutungsquellen (z. B. Explosive Arrows, Rupture).",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "impactful_augmentation": {
+      "id": "impactful_augmentation",
+      "name": "Impactful-Augmentierung",
+      "summary_de": "Modifiziert Skills mit dem Impactful-Schluesselwort.",
+      "associated_titans": [
+        "fellipox"
+      ],
+      "verified_native_ids": [
+        "Mushroom-SkillKeywordModifierImpactful"
+      ],
+      "synergy_types": [
+        "Bomb",
+        "Thrust",
+        "Area"
+      ],
+      "synergy_archetypes": [
+        "bomb",
+        "physical",
+        "area"
+      ],
+      "status_synergies": [
+        "dazed",
+        "bleed"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 70,
+        "sentinel_siege_recurve": 84,
+        "necromancer_shadow_doom": 54,
+        "legionnaire_spear_bleed": 82,
+        "generic": 68
+      },
+      "patch_note_de": "Effektstaerke auf der Karte gegen aktive Skills pruefen.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "aptitude_scaling": {
+      "id": "aptitude_scaling",
+      "name": "Aptitude-Skalierung",
+      "summary_de": "Verstaerkt Aptitude-Buff-Anwendung bzw. Schaden pro Aptitude-Stapel.",
+      "associated_titans": [
+        "fellipox",
+        "underson",
+        "beetle_queen"
+      ],
+      "verified_native_ids": [
+        "Mushroom-BuffStatusApplyMultiplierPerChanceAptitude",
+        "SkeletonKing-ExtraDamagePerBuffStatusAptitude",
+        "BeetleQueen-BuffStatusOnCritAptitude"
+      ],
+      "synergy_types": [
+        "Projectile",
+        "Shadow",
+        "Chaos"
+      ],
+      "synergy_archetypes": [
+        "projectile",
+        "crit",
+        "chaos",
+        "shadow"
+      ],
+      "status_synergies": [
+        "aptitude",
+        "crit"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 86,
+        "sentinel_siege_recurve": 85,
+        "necromancer_shadow_doom": 74,
+        "legionnaire_spear_bleed": 72,
+        "generic": 76
+      },
+      "patch_note_de": "Mit Spread Shot / Aptitude-Quellen besonders relevant.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "chaotic_modifiers": {
+      "id": "chaotic_modifiers",
+      "name": "Chaotic Modifiers",
+      "summary_de": "Skaliert chaotische Effekte und Debuff-Dichte.",
+      "associated_titans": [
+        "fellipox",
+        "kobold_twins"
+      ],
+      "verified_native_ids": [
+        "Mushroom-ChaoticModifiers",
+        "Kobold-ChaoticModifiersBuffStatusPurity"
+      ],
+      "synergy_types": [
+        "Chaos",
+        "Missile",
+        "Projectile"
+      ],
+      "synergy_archetypes": [
+        "chaos",
+        "crit"
+      ],
+      "status_synergies": [
+        "disarray",
+        "fragility"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 92,
+        "sentinel_siege_recurve": 62,
+        "necromancer_shadow_doom": 58,
+        "legionnaire_spear_bleed": 56,
+        "generic": 64
+      },
+      "patch_note_de": "Hohe Affinitaet zu Bloodbane Crossbow (Chaos/Disarray).",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "distance_crit_chance": {
+      "id": "distance_crit_chance",
+      "name": "Distanz-Kritchance",
+      "summary_de": "Kritchance abhaengig von der Entfernung zum Ziel; gut fuer Fernkampf.",
+      "associated_titans": [
+        "fellipox"
+      ],
+      "verified_native_ids": [
+        "Mushroom-DistanceBasedCritChance"
+      ],
+      "synergy_types": [
+        "Projectile",
+        "Missile"
+      ],
+      "synergy_archetypes": [
+        "projectile",
+        "crit"
+      ],
+      "status_synergies": [
+        "crit"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 88,
+        "sentinel_siege_recurve": 90,
+        "necromancer_shadow_doom": 70,
+        "legionnaire_spear_bleed": 60,
+        "generic": 74
+      },
+      "patch_note_de": "1.5d2: Kritchance ueber 100 % bleibt fuer Mehrfachkrits wertvoll.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "bulwark_damage": {
+      "id": "bulwark_damage",
+      "name": "Bulwark-Schadensskalierung",
+      "summary_de": "Skaliert Schaden mit defensiven Bulwark-Buffs.",
+      "associated_titans": [
+        "fellipox"
+      ],
+      "verified_native_ids": [
+        "Mushroom-ExtraDamagePerBuffStatusBulwark"
+      ],
+      "synergy_types": [
+        "Thrust",
+        "Physical"
+      ],
+      "synergy_archetypes": [
+        "defensive",
+        "physical"
+      ],
+      "status_synergies": [
+        "shield"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 60,
+        "sentinel_siege_recurve": 64,
+        "necromancer_shadow_doom": 56,
+        "legionnaire_spear_bleed": 86,
+        "generic": 64
+      },
+      "patch_note_de": "Unterstuetzt defensive Nahkampf- und Low-HP-Setups.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "on_hit_cast_frequency": {
+      "id": "on_hit_cast_frequency",
+      "name": "On-Hit Cast-Frequency",
+      "summary_de": "Baut bei Treffern zusaetzliche Ausfuehrungsfrequenz auf.",
+      "associated_titans": [
+        "fellipox",
+        "spider_queen"
+      ],
+      "verified_native_ids": [
+        "Mushroom-GainStatsOnHitCastFrequency",
+        "SpiderQueen-GainStatsOnHitMultiCast"
+      ],
+      "synergy_types": [
+        "Projectile",
+        "Bomb",
+        "Shadow",
+        "Chaos"
+      ],
+      "synergy_archetypes": [
+        "projectile",
+        "chaos",
+        "shadow",
+        "bleed"
+      ],
+      "status_synergies": [
+        "multicast",
+        "crit"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 86,
+        "sentinel_siege_recurve": 84,
+        "necromancer_shadow_doom": 80,
+        "legionnaire_spear_bleed": 80,
+        "generic": 80
+      },
+      "patch_note_de": "Starkes universelles Tempo-Scaling.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "minion_scaling": {
+      "id": "minion_scaling",
+      "name": "Minion- / Summon-Skalierung",
+      "summary_de": "Erhoeht Stats je nach beschworenen Einheiten und Summon-Schaden.",
+      "associated_titans": [
+        "underson"
+      ],
+      "verified_native_ids": [
+        "SkeletonKing-GainStatsPerSummonDamage"
+      ],
+      "synergy_types": [
+        "Summon",
+        "Shadow"
+      ],
+      "synergy_archetypes": [
+        "summon",
+        "shadow"
+      ],
+      "status_synergies": [
+        "summon",
+        "doom"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 42,
+        "sentinel_siege_recurve": 40,
+        "necromancer_shadow_doom": 96,
+        "legionnaire_spear_bleed": 44,
+        "generic": 54
+      },
+      "patch_note_de": "Top-Wahl fuer Necromancer und Summon-Kompositionen.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "flame_of_the_undying": {
+      "id": "flame_of_the_undying",
+      "name": "Flame of the Undying",
+      "summary_de": "Referenz-Power mit Special/Titanic-Kontext (Ueberleben/Untoten-Thema, lokal ohne 1.5d2-Zahlen).",
+      "associated_titans": [
+        "underson"
+      ],
+      "verified_native_ids": [],
+      "synergy_types": [
+        "Fire",
+        "Shadow"
+      ],
+      "synergy_archetypes": [
+        "shadow",
+        "defensive",
+        "fire"
+      ],
+      "status_synergies": [
+        "burn",
+        "doom"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 58,
+        "sentinel_siege_recurve": 56,
+        "necromancer_shadow_doom": 82,
+        "legionnaire_spear_bleed": 60,
+        "generic": 64
+      },
+      "patch_note_de": "Quelle public_reference_index (version=unknown); nicht als verified markiert.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "underson_skill_chain": {
+      "id": "underson_skill_chain",
+      "name": "Underson Skill Chain (Frontal -> Shadow)",
+      "summary_de": "Gerichtete Skill Chain (Frontal -> Shadow) aus dem SkeletonKing/Underson-Pool.",
+      "associated_titans": [
+        "underson"
+      ],
+      "verified_native_ids": [
+        "SkeletonKing-SkillChainFrontalShadow"
+      ],
+      "synergy_types": [
+        "Shadow",
+        "Frontal",
+        "Chain"
+      ],
+      "synergy_archetypes": [
+        "shadow",
+        "area"
+      ],
+      "status_synergies": [
+        "doom",
+        "weakness"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 56,
+        "sentinel_siege_recurve": 52,
+        "necromancer_shadow_doom": 94,
+        "legionnaire_spear_bleed": 48,
+        "generic": 62
+      },
+      "patch_note_de": "1.5d2-Warnung: Skill Chain braucht immer Quelle -> Ziel; ausgeloeste Skills koennen keinen Multicast ausfuehren.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "doom_area_scaling": {
+      "id": "doom_area_scaling",
+      "name": "Doom-Flächenskalierung",
+      "summary_de": "Skaliert Doom-Effekte und Flächenschaden fuer Schatten-Builds.",
+      "associated_titans": [
+        "underson",
+        "spider_queen"
+      ],
+      "verified_native_ids": [
+        "SkeletonKing-DoomModifierAreaDamage",
+        "SpiderQueen-DoomModifier"
+      ],
+      "synergy_types": [
+        "Shadow",
+        "Area",
+        "Lasting"
+      ],
+      "synergy_archetypes": [
+        "shadow",
+        "area"
+      ],
+      "status_synergies": [
+        "doom",
+        "weakness"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 46,
+        "sentinel_siege_recurve": 44,
+        "necromancer_shadow_doom": 95,
+        "legionnaire_spear_bleed": 42,
+        "generic": 58
+      },
+      "patch_note_de": "Nur stark bei aktiver Doom-Quelle (z. B. Necromancer Shadow/Doom).",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "cursed_modifiers": {
+      "id": "cursed_modifiers",
+      "name": "Cursed Buff Modifiers",
+      "summary_de": "Modifiziert verfluchte Buffs fuer dunkle/Shadow-Synergien.",
+      "associated_titans": [
+        "underson"
+      ],
+      "verified_native_ids": [
+        "SkeletonKing-CursedBuffModifiersSkillModifiers"
+      ],
+      "synergy_types": [
+        "Shadow",
+        "Area"
+      ],
+      "synergy_archetypes": [
+        "shadow"
+      ],
+      "status_synergies": [
+        "doom",
+        "weakness"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 50,
+        "sentinel_siege_recurve": 48,
+        "necromancer_shadow_doom": 86,
+        "legionnaire_spear_bleed": 48,
+        "generic": 58
+      },
+      "patch_note_de": "Zahlenwerte nur direkt auf der Karte pruefen.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "unique_debuff_swing_scaling": {
+      "id": "unique_debuff_swing_scaling",
+      "name": "Unique-Debuff Swing-Skalierung",
+      "summary_de": "Skaliert Swing-Skills nach unterschiedlichen negativen Statuseffekten am Ziel.",
+      "associated_titans": [
+        "underson"
+      ],
+      "verified_native_ids": [
+        "SkeletonKing-ExtraModifiersPerUniqueAbnormalSwing"
+      ],
+      "synergy_types": [
+        "Swing"
+      ],
+      "synergy_archetypes": [
+        "physical",
+        "bleed"
+      ],
+      "status_synergies": [
+        "bleed",
+        "burn",
+        "doom"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 40,
+        "sentinel_siege_recurve": 42,
+        "necromancer_shadow_doom": 46,
+        "legionnaire_spear_bleed": 52,
+        "generic": 52
+      },
+      "patch_note_de": "1.5d2: Unterschiedliche Debuff-Typen zaehlen, nicht blosse Stapelanzahl.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "bleed_stack_scaling": {
+      "id": "bleed_stack_scaling",
+      "name": "Bleed-Stapelskalierung",
+      "summary_de": "Zusatzschaden basierend auf Blutungsstapeln am Gegner.",
+      "associated_titans": [
+        "mhyzahet",
+        "aynixle"
+      ],
+      "verified_native_ids": [
+        "ScorpionKing-ExtraDamagePerAbnormalStatusStacksBleed",
+        "Vulture-BleedModifier"
+      ],
+      "synergy_types": [
+        "Thrust",
+        "Bomb",
+        "Projectile",
+        "Physical"
+      ],
+      "synergy_archetypes": [
+        "bleed",
+        "physical",
+        "bomb"
+      ],
+      "status_synergies": [
+        "bleed"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 62,
+        "sentinel_siege_recurve": 86,
+        "necromancer_shadow_doom": 44,
+        "legionnaire_spear_bleed": 90,
+        "generic": 66
+      },
+      "patch_note_de": "Nicht mit Executioner (2,5 % je Debuff-Typ) verwechseln.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "poison_toxin_scaling": {
+      "id": "poison_toxin_scaling",
+      "name": "Gift- / Toxin-Skalierung",
+      "summary_de": "Erhoeht Giftfrequenz, Giftschaden oder Giftverbreitung.",
+      "associated_titans": [
+        "mhyzahet",
+        "beetle_queen",
+        "spider_queen",
+        "hecthoor"
+      ],
+      "verified_native_ids": [
+        "ScorpionKing-AbnormalStatusModifierFrequencyPoison",
+        "BeetleQueen-PoisonModifierExtraSpread",
+        "Frostborn-AbnormalStatusModifierDamagePoison"
+      ],
+      "synergy_types": [
+        "Nature",
+        "Area"
+      ],
+      "synergy_archetypes": [
+        "nature",
+        "area"
+      ],
+      "status_synergies": [
+        "poison",
+        "rot",
+        "weakness"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 54,
+        "sentinel_siege_recurve": 52,
+        "necromancer_shadow_doom": 72,
+        "legionnaire_spear_bleed": 50,
+        "generic": 60
+      },
+      "patch_note_de": "Stark auf Poison/Decay-Builds; schwach ohne Giftquelle.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "exposed_on_hit": {
+      "id": "exposed_on_hit",
+      "name": "Exposed On-Hit",
+      "summary_de": "Traegt bei Treffern den Debuff Exposed auf.",
+      "associated_titans": [
+        "mhyzahet"
+      ],
+      "verified_native_ids": [
+        "ScorpionKing-AbnormalStatusOnHitExposed"
+      ],
+      "synergy_types": [
+        "Projectile",
+        "Bomb",
+        "Thrust",
+        "Physical"
+      ],
+      "synergy_archetypes": [
+        "bleed",
+        "physical",
+        "crit"
+      ],
+      "status_synergies": [
+        "exposed",
+        "bleed"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 74,
+        "sentinel_siege_recurve": 82,
+        "necromancer_shadow_doom": 66,
+        "legionnaire_spear_bleed": 84,
+        "generic": 74
+      },
+      "patch_note_de": "Zusaetzlicher Debuff-Typ unterstuetzt Executioner (1.5d2: 2,5 % je Typ).",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "sandstorm_proc": {
+      "id": "sandstorm_proc",
+      "name": "Sandstorm-Ausloesung",
+      "summary_de": "Loest Sandstorm beim Anwenden von Buffs aus.",
+      "associated_titans": [
+        "mhyzahet"
+      ],
+      "verified_native_ids": [
+        "ScorpionKing-CastSkillPerBuffStatusAppliedSandstorm"
+      ],
+      "synergy_types": [
+        "Area",
+        "Nature"
+      ],
+      "synergy_archetypes": [
+        "area",
+        "nature"
+      ],
+      "status_synergies": [
+        "weakness",
+        "bleed"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 60,
+        "sentinel_siege_recurve": 64,
+        "necromancer_shadow_doom": 62,
+        "legionnaire_spear_bleed": 66,
+        "generic": 64
+      },
+      "patch_note_de": "Nicht mit dem normalen aktiven Skill Sandstorm verwechseln.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "weakness_synergy": {
+      "id": "weakness_synergy",
+      "name": "Weakness-Synergie",
+      "summary_de": "Verstaerkt Effekte in Verbindung mit dem Debuff Weakness.",
+      "associated_titans": [
+        "mhyzahet"
+      ],
+      "verified_native_ids": [
+        "ScorpionKing-AbnormalStatusSynergyWeakness"
+      ],
+      "synergy_types": [
+        "Shadow",
+        "Nature",
+        "Physical"
+      ],
+      "synergy_archetypes": [
+        "shadow",
+        "nature",
+        "physical"
+      ],
+      "status_synergies": [
+        "weakness",
+        "doom"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 64,
+        "sentinel_siege_recurve": 62,
+        "necromancer_shadow_doom": 82,
+        "legionnaire_spear_bleed": 68,
+        "generic": 68
+      },
+      "patch_note_de": "Kein verifizierter 1.5d2-Zahlenwert hinterlegt.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "prowess_scaling": {
+      "id": "prowess_scaling",
+      "name": "Prowess-Skalierung",
+      "summary_de": "Erhoeht die Ausbeute von Prowess-Buffs.",
+      "associated_titans": [
+        "mhyzahet",
+        "midorahk"
+      ],
+      "verified_native_ids": [
+        "ScorpionKing-BuffStatusApplyMultiplierPerChanceProwess",
+        "SandscaleGeneral-BuffStatusApplyMultiplierPerChanceProwess"
+      ],
+      "synergy_types": [
+        "Physical",
+        "Projectile",
+        "Fire"
+      ],
+      "synergy_archetypes": [
+        "physical",
+        "crit",
+        "projectile"
+      ],
+      "status_synergies": [
+        "crit",
+        "disarray"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 76,
+        "sentinel_siege_recurve": 74,
+        "necromancer_shadow_doom": 66,
+        "legionnaire_spear_bleed": 78,
+        "generic": 74
+      },
+      "patch_note_de": "Heuristische Einordnung ohne Prozentangaben.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "armor_fortification": {
+      "id": "armor_fortification",
+      "name": "Ruestungsverstaerkung",
+      "summary_de": "Direkte Ruestungssteigerung fuer Ueberleben in tiefen Vials.",
+      "associated_titans": [
+        "mhyzahet"
+      ],
+      "verified_native_ids": [
+        "ScorpionKing-Armor"
+      ],
+      "synergy_types": [
+        "Thrust",
+        "Physical"
+      ],
+      "synergy_archetypes": [
+        "defensive",
+        "physical"
+      ],
+      "status_synergies": [
+        "shield"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 56,
+        "sentinel_siege_recurve": 58,
+        "necromancer_shadow_doom": 54,
+        "legionnaire_spear_bleed": 76,
+        "generic": 64
+      },
+      "patch_note_de": "Bei Low-HP hoeher zu gewichten.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "burn_scaling": {
+      "id": "burn_scaling",
+      "name": "Burn-Modifikator",
+      "summary_de": "Verstaerkt Verbrennungsschaden und -interaktion.",
+      "associated_titans": [
+        "midorahk"
+      ],
+      "verified_native_ids": [
+        "SandscaleGeneral-BurnModifier"
+      ],
+      "synergy_types": [
+        "Fire",
+        "Bomb"
+      ],
+      "synergy_archetypes": [
+        "fire",
+        "bomb"
+      ],
+      "status_synergies": [
+        "burn"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 58,
+        "sentinel_siege_recurve": 70,
+        "necromancer_shadow_doom": 46,
+        "legionnaire_spear_bleed": 52,
+        "generic": 60
+      },
+      "patch_note_de": "Zahlenwerte nur aus dem Live-Tooltip lesen.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "shattered_on_hit": {
+      "id": "shattered_on_hit",
+      "name": "Shattered On-Hit",
+      "summary_de": "Traegt Shattered bei Treffern auf (zusaetzlicher Debuff-Typ).",
+      "associated_titans": [
+        "midorahk"
+      ],
+      "verified_native_ids": [
+        "SandscaleGeneral-AbnormalStatusOnHitShattered"
+      ],
+      "synergy_types": [
+        "Physical",
+        "Projectile",
+        "Swing"
+      ],
+      "synergy_archetypes": [
+        "physical",
+        "crit"
+      ],
+      "status_synergies": [
+        "shattered",
+        "crit"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 70,
+        "sentinel_siege_recurve": 72,
+        "necromancer_shadow_doom": 60,
+        "legionnaire_spear_bleed": 74,
+        "generic": 68
+      },
+      "patch_note_de": "Unterstuetzt Debuff-Vielfalt fuer Executioner.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "brutal_augmentation": {
+      "id": "brutal_augmentation",
+      "name": "Brutal-Augmentierung",
+      "summary_de": "Modifiziert Skills mit dem Brutal-Schluesselwort.",
+      "associated_titans": [
+        "midorahk"
+      ],
+      "verified_native_ids": [
+        "SandscaleGeneral-SkillKeywordModifierBrutal"
+      ],
+      "synergy_types": [
+        "Physical",
+        "Swing",
+        "Thrust"
+      ],
+      "synergy_archetypes": [
+        "physical",
+        "crit"
+      ],
+      "status_synergies": [
+        "crit"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 66,
+        "sentinel_siege_recurve": 68,
+        "necromancer_shadow_doom": 54,
+        "legionnaire_spear_bleed": 76,
+        "generic": 66
+      },
+      "patch_note_de": "Pruefen, welche aktiven Skills das Keyword tragen.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "purity_resilience": {
+      "id": "purity_resilience",
+      "name": "Purity & Resilience",
+      "summary_de": "Defensiv/Purity-Synergie mit Resilience-Ausloesung.",
+      "associated_titans": [
+        "midorahk"
+      ],
+      "verified_native_ids": [
+        "SandscaleGeneral-BuffStatusOnBuffStatusApplyResiliencePurity",
+        "SandscaleGeneral-PurityBuff"
+      ],
+      "synergy_types": [
+        "Physical",
+        "Area"
+      ],
+      "synergy_archetypes": [
+        "defensive",
+        "physical"
+      ],
+      "status_synergies": [
+        "shield"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 60,
+        "sentinel_siege_recurve": 60,
+        "necromancer_shadow_doom": 56,
+        "legionnaire_spear_bleed": 74,
+        "generic": 66
+      },
+      "patch_note_de": "Heuristische Bewertung ohne feste Werte.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "distance_crit_potency": {
+      "id": "distance_crit_potency",
+      "name": "Distanz-Kritschaden",
+      "summary_de": "Erhoeht kritischen Schaden abhaengig von der Entfernung zum Ziel.",
+      "associated_titans": [
+        "midorahk"
+      ],
+      "verified_native_ids": [
+        "SandscaleGeneral-DistanceBasedCritPotency"
+      ],
+      "synergy_types": [
+        "Projectile",
+        "Missile"
+      ],
+      "synergy_archetypes": [
+        "projectile",
+        "crit"
+      ],
+      "status_synergies": [
+        "crit"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 80,
+        "sentinel_siege_recurve": 84,
+        "necromancer_shadow_doom": 66,
+        "legionnaire_spear_bleed": 56,
+        "generic": 70
+      },
+      "patch_note_de": "Setzt hohe Kritchance voraus.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "demolition_bomb_scaling": {
+      "id": "demolition_bomb_scaling",
+      "name": "Demolition / Bomben-Skalierung",
+      "summary_de": "Heuristische Einordnung fuer Demolition Expert / Bomben-Fokus.",
+      "associated_titans": [
+        "kobold_twins",
+        "faydum"
+      ],
+      "verified_native_ids": [],
+      "synergy_types": [
+        "Bomb",
+        "Area"
+      ],
+      "synergy_archetypes": [
+        "bomb",
+        "area"
+      ],
+      "status_synergies": [
+        "bleed",
+        "burn"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 68,
+        "sentinel_siege_recurve": 88,
+        "necromancer_shadow_doom": 46,
+        "legionnaire_spear_bleed": 46,
+        "generic": 62
+      },
+      "patch_note_de": "Aus public_reference_index (version=unknown).",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "void_king_hybrid_chain": {
+      "id": "void_king_hybrid_chain",
+      "name": "Void King Hybrid Skill Chain",
+      "summary_de": "Gerichtete Ketten Magical <-> Physical aus dem VoidKing-Pool.",
+      "associated_titans": [
+        "void_king"
+      ],
+      "verified_native_ids": [
+        "VoidKing-SkillChainMagicalPhysical",
+        "VoidKing-SkillChainPhysicalMagical"
+      ],
+      "synergy_types": [
+        "Magical",
+        "Physical",
+        "Chain"
+      ],
+      "synergy_archetypes": [
+        "crit",
+        "area",
+        "projectile"
+      ],
+      "status_synergies": [
+        "fragility",
+        "multicast"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 80,
+        "sentinel_siege_recurve": 76,
+        "necromancer_shadow_doom": 78,
+        "legionnaire_spear_bleed": 72,
+        "generic": 78
+      },
+      "patch_note_de": "1.5d2: Ausgeloeste Ketten-Skills fuehren keinen Multicast aus.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "frostfeather_multicast_speed": {
+      "id": "frostfeather_multicast_speed",
+      "name": "Frostfeather (Multicast + Bewegungstempo)",
+      "summary_de": "Kombiniert Multicast und Bewegungstempo (Aynixle / Vulture-Pool, heuristische Bezeichnung).",
+      "associated_titans": [
+        "aynixle"
+      ],
+      "verified_native_ids": [
+        "Vulture-MovementSpeed-Multicast"
+      ],
+      "synergy_types": [
+        "Projectile",
+        "Missile",
+        "Ice",
+        "Physical"
+      ],
+      "synergy_archetypes": [
+        "projectile",
+        "crit",
+        "ice"
+      ],
+      "status_synergies": [
+        "multicast",
+        "mobility"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 91,
+        "sentinel_siege_recurve": 86,
+        "necromancer_shadow_doom": 74,
+        "legionnaire_spear_bleed": 82,
+        "generic": 80
+      },
+      "patch_note_de": "Keine verifizierten 1.5d2-Prozentwerte hinterlegt.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "glacial_slow_frost_scaling": {
+      "id": "glacial_slow_frost_scaling",
+      "name": "Slow- / Frost-Skalierung",
+      "summary_de": "Verstaerkt Schaden gegen verlangsamte Ziele und Icy-Veins-Buffs.",
+      "associated_titans": [
+        "aynixle"
+      ],
+      "verified_native_ids": [
+        "Vulture-ExtraDamagePerAbnormalStatusSlow",
+        "Vulture-BuffStatusOnDistanceWalkedIcyVeins",
+        "Vulture-IcyVeinsBuffModifier"
+      ],
+      "synergy_types": [
+        "Ice",
+        "Projectile"
+      ],
+      "synergy_archetypes": [
+        "ice",
+        "crit"
+      ],
+      "status_synergies": [
+        "slow",
+        "frost"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 64,
+        "sentinel_siege_recurve": 66,
+        "necromancer_shadow_doom": 60,
+        "legionnaire_spear_bleed": 62,
+        "generic": 66
+      },
+      "patch_note_de": "Keine verifizierten 1.5d2-Prozentwerte hinterlegt.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "biting_cold_bleed": {
+      "id": "biting_cold_bleed",
+      "name": "Biting Cold (Bleed-Skalierung)",
+      "summary_de": "Verstaerkt Blutungseffekte aus dem Aynixle-/Vulture-Pool.",
+      "associated_titans": [
+        "aynixle"
+      ],
+      "verified_native_ids": [
+        "Vulture-BleedModifier"
+      ],
+      "synergy_types": [
+        "Ice",
+        "Thrust",
+        "Physical"
+      ],
+      "synergy_archetypes": [
+        "bleed",
+        "physical",
+        "ice"
+      ],
+      "status_synergies": [
+        "bleed",
+        "frost"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 64,
+        "sentinel_siege_recurve": 87,
+        "necromancer_shadow_doom": 46,
+        "legionnaire_spear_bleed": 90,
+        "generic": 68
+      },
+      "patch_note_de": "Keine verifizierten 1.5d2-Prozentwerte hinterlegt.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "negative_effect_type_scaling": {
+      "id": "negative_effect_type_scaling",
+      "name": "Schaden je negativem Statuseffekt",
+      "summary_de": "Skaliert Schaden nach unterschiedlichen negativen Statuseffekten am Ziel.",
+      "associated_titans": [
+        "aynixle",
+        "hecthoor"
+      ],
+      "verified_native_ids": [
+        "Vulture-ExtraDamageBySkillTypePerUniqueAbnormalThrust",
+        "Frostborn-ExtraDamageBySkillTypePerUniqueAbnormal"
+      ],
+      "synergy_types": [
+        "Projectile",
+        "Thrust",
+        "Area",
+        "Ice"
+      ],
+      "synergy_archetypes": [
+        "bleed",
+        "crit",
+        "ice",
+        "area"
+      ],
+      "status_synergies": [
+        "disarray",
+        "dazed",
+        "weakness",
+        "bleed"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 85,
+        "sentinel_siege_recurve": 82,
+        "necromancer_shadow_doom": 84,
+        "legionnaire_spear_bleed": 86,
+        "generic": 76
+      },
+      "patch_note_de": "1.5d2: Unterschiedliche Debuff-Typen zaehlen, nicht Stapelanzahl.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "unique_buff_crit_damage": {
+      "id": "unique_buff_crit_damage",
+      "name": "Kritschaden je aktivem Buff-Typ",
+      "summary_de": "Baut kritischen Schaden pro einzigartigem Buff am Charakter auf.",
+      "associated_titans": [
+        "hecthoor"
+      ],
+      "verified_native_ids": [
+        "Frostborn-GainStatsPerUniqueBuffCritPotency"
+      ],
+      "synergy_types": [
+        "Ice",
+        "Area",
+        "Projectile"
+      ],
+      "synergy_archetypes": [
+        "crit",
+        "ice",
+        "area"
+      ],
+      "status_synergies": [
+        "crit",
+        "aptitude"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 84,
+        "sentinel_siege_recurve": 85,
+        "necromancer_shadow_doom": 70,
+        "legionnaire_spear_bleed": 78,
+        "generic": 76
+      },
+      "patch_note_de": "Setzt hohe Kritchance voraus; Zahlenwerte nur direkt im Spiel pruefen.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "max_hp_crit_package": {
+      "id": "max_hp_crit_package",
+      "name": "Max-HP / Schaden / Kritschaden-Paket",
+      "summary_de": "Kombiniertes Stat-Paket fuer Ueberleben und kritischen Schaden.",
+      "associated_titans": [
+        "hecthoor"
+      ],
+      "verified_native_ids": [
+        "Frostborn-Damage-MaxHealth-CriticalPotency"
+      ],
+      "synergy_types": [
+        "Ice",
+        "Area",
+        "Physical"
+      ],
+      "synergy_archetypes": [
+        "crit",
+        "defensive",
+        "area"
+      ],
+      "status_synergies": [
+        "crit"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 82,
+        "sentinel_siege_recurve": 82,
+        "necromancer_shadow_doom": 74,
+        "legionnaire_spear_bleed": 80,
+        "generic": 78
+      },
+      "patch_note_de": "Keine verifizierten 1.5d2-Prozentwerte hinterlegt.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "weakness_on_hit": {
+      "id": "weakness_on_hit",
+      "name": "Weakness On-Hit",
+      "summary_de": "Traegt bei Treffern den Debuff Weakness auf.",
+      "associated_titans": [
+        "hecthoor"
+      ],
+      "verified_native_ids": [
+        "Frostborn-AbnormalStatusOnHitWeakness"
+      ],
+      "synergy_types": [
+        "Ice",
+        "Area",
+        "Projectile"
+      ],
+      "synergy_archetypes": [
+        "ice",
+        "area",
+        "shadow"
+      ],
+      "status_synergies": [
+        "weakness",
+        "doom"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 80,
+        "sentinel_siege_recurve": 76,
+        "necromancer_shadow_doom": 84,
+        "legionnaire_spear_bleed": 74,
+        "generic": 74
+      },
+      "patch_note_de": "Zusaetzlicher Debuff-Typ unterstuetzt Executioner (1.5d2: 2,5 % je Typ).",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    },
+    "ice_area_skill_chain": {
+      "id": "ice_area_skill_chain",
+      "name": "Area -> Ice Skill Chain",
+      "summary_de": "Gerichtete Skill Chain (Area -> Ice) aus dem Hecthoor-/Frostborn-Pool.",
+      "associated_titans": [
+        "hecthoor"
+      ],
+      "verified_native_ids": [
+        "Frostborn-SkillChainAreaIce"
+      ],
+      "synergy_types": [
+        "Ice",
+        "Area",
+        "Chain"
+      ],
+      "synergy_archetypes": [
+        "ice",
+        "area"
+      ],
+      "status_synergies": [
+        "frost",
+        "slow"
+      ],
+      "build_affinities": {
+        "bloodbane_crossbow": 48,
+        "sentinel_siege_recurve": 50,
+        "necromancer_shadow_doom": 54,
+        "legionnaire_spear_bleed": 46,
+        "generic": 58
+      },
+      "patch_note_de": "1.5d2-Warnung: Skill Chain braucht immer Quelle -> Ziel; ausgeloeste Skills koennen keinen Multicast ausfuehren.",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic"
+    }
+  },
+  "public_titanic_powers": [
+    {
+      "native_id": "AbyssalWound",
+      "name": "Abyssal Wound",
+      "exclusive_titanic": true,
+      "archetype_id": "bleed_stack_scaling",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic",
+      "source": "public_reference_index/records.jsonl"
+    },
+    {
+      "native_id": "BloodParasites",
+      "name": "Blood Parasites",
+      "exclusive_titanic": true,
+      "archetype_id": "cast_frequency_bleed_scaling",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic",
+      "source": "public_reference_index/records.jsonl"
+    },
+    {
+      "native_id": "ChaosStabilizer",
+      "name": "Chaos Stabilizer",
+      "exclusive_titanic": true,
+      "archetype_id": "chaotic_modifiers",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic",
+      "source": "public_reference_index/records.jsonl"
+    },
+    {
+      "native_id": "CrushingPincer",
+      "name": "Crushing Pincer",
+      "exclusive_titanic": false,
+      "archetype_id": "slam_scaling",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic",
+      "source": "public_reference_index/records.jsonl"
+    },
+    {
+      "native_id": "CursedCrown",
+      "name": "Cursed Crown",
+      "exclusive_titanic": true,
+      "archetype_id": "cursed_modifiers",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic",
+      "source": "public_reference_index/records.jsonl"
+    },
+    {
+      "native_id": "DarkRush",
+      "name": "Dark Rush",
+      "exclusive_titanic": true,
+      "archetype_id": "on_hit_cast_frequency",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic",
+      "source": "public_reference_index/records.jsonl"
+    },
+    {
+      "native_id": "DemolitionExpert",
+      "name": "Demolition Expert",
+      "exclusive_titanic": true,
+      "archetype_id": "demolition_bomb_scaling",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic",
+      "source": "public_reference_index/records.jsonl"
+    },
+    {
+      "native_id": "FangsofDoom",
+      "name": "Fangs of Doom",
+      "exclusive_titanic": true,
+      "archetype_id": "doom_area_scaling",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic",
+      "source": "public_reference_index/records.jsonl"
+    },
+    {
+      "native_id": "FlameoftheUndying",
+      "name": "Flame of the Undying",
+      "exclusive_titanic": false,
+      "archetype_id": "flame_of_the_undying",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic",
+      "source": "public_reference_index/records.jsonl"
+    },
+    {
+      "native_id": "PotentToxin",
+      "name": "Potent Toxin",
+      "exclusive_titanic": true,
+      "archetype_id": "poison_toxin_scaling",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic",
+      "source": "public_reference_index/records.jsonl"
+    },
+    {
+      "native_id": "PurifyingSands",
+      "name": "Purifying Sands",
+      "exclusive_titanic": true,
+      "archetype_id": "purity_resilience",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic",
+      "source": "public_reference_index/records.jsonl"
+    },
+    {
+      "native_id": "RustCorrosion",
+      "name": "Rust Corrosion",
+      "exclusive_titanic": true,
+      "archetype_id": "exposed_on_hit",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic",
+      "source": "public_reference_index/records.jsonl"
+    },
+    {
+      "native_id": "SandscaleWrath",
+      "name": "Sandscale Wrath",
+      "exclusive_titanic": true,
+      "archetype_id": "burn_scaling",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic",
+      "source": "public_reference_index/records.jsonl"
+    },
+    {
+      "native_id": "Sandstorm",
+      "name": "Sandstorm",
+      "exclusive_titanic": false,
+      "archetype_id": "sandstorm_proc",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic",
+      "source": "public_reference_index/records.jsonl"
+    },
+    {
+      "native_id": "Sandwalker",
+      "name": "Sandwalker",
+      "exclusive_titanic": true,
+      "archetype_id": "distance_crit_potency",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic",
+      "source": "public_reference_index/records.jsonl"
+    },
+    {
+      "native_id": "Savagery",
+      "name": "Savagery",
+      "exclusive_titanic": true,
+      "archetype_id": "brutal_augmentation",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic",
+      "source": "public_reference_index/records.jsonl"
+    },
+    {
+      "native_id": "Sunpiercer",
+      "name": "Sunpiercer",
+      "exclusive_titanic": true,
+      "archetype_id": "distance_crit_chance",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic",
+      "source": "public_reference_index/records.jsonl"
+    },
+    {
+      "native_id": "TitanicScale",
+      "name": "Titanic Scale",
+      "exclusive_titanic": false,
+      "archetype_id": "armor_fortification",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic",
+      "source": "public_reference_index/records.jsonl"
+    },
+    {
+      "native_id": "UltimateAssassin",
+      "name": "Ultimate Assassin",
+      "exclusive_titanic": true,
+      "archetype_id": "multicast_to_finesse",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic",
+      "source": "public_reference_index/records.jsonl"
+    },
+    {
+      "native_id": "ViolentToxin",
+      "name": "Violent Toxin",
+      "exclusive_titanic": true,
+      "archetype_id": "poison_toxin_scaling",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic",
+      "source": "public_reference_index/records.jsonl"
+    },
+    {
+      "native_id": "VoidMadness",
+      "name": "Void Madness",
+      "exclusive_titanic": false,
+      "archetype_id": "chaotic_modifiers",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic",
+      "source": "public_reference_index/records.jsonl"
+    },
+    {
+      "native_id": "WebofConfusion",
+      "name": "Web of Confusion",
+      "exclusive_titanic": true,
+      "archetype_id": "weakness_synergy",
+      "numeric_values": null,
+      "patch": "1.5d2",
+      "provenance": "heuristic",
+      "source": "public_reference_index/records.jsonl"
+    }
+  ]
+}

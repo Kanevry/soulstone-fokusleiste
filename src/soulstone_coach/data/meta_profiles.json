@@ -1,0 +1,2815 @@
+{
+  "metadata": {
+    "game": "Soulstone Survivors",
+    "patch": "1.5d2",
+    "steam_app_id": 2066020,
+    "build_id": 23712095,
+    "balance_patch_build": 23706374,
+    "schema_version": 1,
+    "notes": "Deterministische 1.5d2 Build-, Runen-, Meta- und Account-Progress-Profile für Soulstone Survivors."
+  },
+  "account_baseline": {
+    "rune_points_max": 9,
+    "versatility_slots_max": 3,
+    "tenacity_slots_max": 7,
+    "central_skill_tree": {
+      "unlocked": 0,
+      "total": 94,
+      "complete": false
+    },
+    "achievements": {
+      "unlocked": 0,
+      "total": 483
+    },
+    "locked_runes": [
+      "material_harvest"
+    ],
+    "unlocked_meta_runes": [],
+    "modes_unlocked": {
+      "endless": true,
+      "overlord": true,
+      "unholy_cathedral": true,
+      "titan_hunt": false,
+      "last_stand": false
+    },
+    "curse_tier_7_unlocked": null,
+    "preserve_main_preset": true,
+    "characters": {
+      "sentinel": {
+        "stage": "advanced",
+        "separate_records": true
+      },
+      "necromancer": {
+        "stage": "advanced",
+        "separate_records": true
+      },
+      "legionnaire": {
+        "starting_weapon": "Light Spear",
+        "stage": "early"
+      },
+      "samurai": {
+        "unlocked": false,
+        "stage": "early",
+        "unlock_via": "Unholy Cathedral (Sigil of Wickedness)"
+      },
+      "arcane_weaver": {
+        "stage": "early"
+      },
+      "elementalist": {
+        "stage": "early"
+      },
+      "demon_hunter": {
+        "unlocked": true,
+        "starting_weapon": "Bloodbane Crossbow",
+        "stage": "advanced"
+      },
+      "bloodmage": {
+        "unlocked": true,
+        "starting_weapon": "Sanguine Scythe",
+        "stage": "advanced"
+      }
+    }
+  },
+  "patch_rules_1_5d2": {
+    "build_id": 23712095,
+    "balance_build_id": 23706374,
+    "generalist": {
+      "min_distinct_skill_types": 20,
+      "bonus_pct": 80,
+      "warning": "Generalist wirkt in 1.5d2 erst ab >= 20 verschiedenen Skilltypen (+80 %); darunter sperren/aussortieren."
+    },
+    "synchrony": {
+      "bonus_per_repeated_type_pct": 1.5,
+      "max_bonus_pct": 30.0,
+      "max_repeated_types": 20,
+      "note": "Synchrony gibt +1,5 % pro wiederholtem Skilltyp bis maximal +30 %."
+    },
+    "executioner": {
+      "bonus_per_distinct_debuff_pct": 2.5,
+      "pre_1_5d_bonus_pct": 4.0,
+      "counts_distinct_debuffs_not_stacks": true,
+      "warning": "Executioner gibt in 1.5d2 nur 2,5 % je unterschiedlichem Debuff-Typ (nicht 4 % und nicht pro Blutungsstapel)."
+    },
+    "multicast_mastery": {
+      "amplification_pct": 17.5,
+      "pre_1_5d_amplification_pct": 25.0,
+      "regular_casts_only": true,
+      "warning": "Multicast Mastery skaliert in 1.5d2 mit 17,5 % statt 25 % und nur für reguläre Auslösungen."
+    },
+    "skill_chain": {
+      "chances_by_rarity_pct": {
+        "rare": 12,
+        "epic": 16,
+        "legendary": 20
+      },
+      "requires_explicit_direction": true,
+      "triggered_skills_cannot_multicast": true,
+      "over_100_inconsistency_fixed": true,
+      "warning": "Skill Chain braucht immer Richtung (Quelle -> Ziel), bringt 12/16/20 % und ausgelöste Skills können keinen Multicast ausführen."
+    },
+    "divine_legacy": {
+      "guaranteed_legendary_every_levels": 30,
+      "pre_1_5d_levels": 25,
+      "warning": "Divine Legacy garantiert Legendär in 1.5d2 alle 30 Level statt alle 25 Level."
+    },
+    "critical_chance_over_100": {
+      "multi_crit_enabled": true,
+      "separate_from_multicast": true,
+      "note": "Kritchance über 100 % bleibt für Mehrfachkrits wertvoll (z. B. 120 % = sicherer Krit + 20 % auf nächste Stufe); Formel gilt nicht für Multicast."
+    }
+  },
+  "mode_benchmarks": {
+    "endless_prestige_per_min": 43000,
+    "overlord_prestige_per_min": 89000,
+    "titan_hunt_prestige_per_min": 158000,
+    "measurement_rule": "Drei vergleichbare Durchläufe pro Variante; Prestige und Zielmaterial durch gesamte Echtzeit inklusive Fehlversuche teilen."
+  },
+  "curse_presets": {
+    "scorching_valley_44_no_vii": {
+      "name": "Scorching Valley 44 (ohne Stufe VII)",
+      "tiers": [
+        7,
+        7,
+        7,
+        7,
+        8,
+        8,
+        0
+      ],
+      "total_curse": 44,
+      "tier_vii_active": false,
+      "prestige_bonus_pct": 420,
+      "prestige_multiplier": 5.2,
+      "minor_soulstones_bonus_pct": 240
+    },
+    "optimal_i_to_vii_36": {
+      "name": "Fluch I-VII Mindestwerte 4/4/5/5/6/6/6 (Summe 36)",
+      "tiers": [
+        4,
+        4,
+        5,
+        5,
+        6,
+        6,
+        6
+      ],
+      "total_curse": 36,
+      "tier_vii_active": true,
+      "prestige_bonus_pct": 600,
+      "prestige_multiplier": 7.0,
+      "minor_soulstones_bonus_pct": 365,
+      "break_even_duration_increase_pct": 34.6
+    }
+  },
+  "progression_goals": {
+    "unlock_modes": {
+      "title": "Neue Modi und Klassen freischalten",
+      "primary_character": "sentinel",
+      "steps": [
+        {
+          "id": "cathedral_first_ritual",
+          "title": "Unholy Cathedral: 1. Ritual abschließen",
+          "unlocks": [
+            "titan_hunt"
+          ],
+          "why": "Öffnet Titan Hunt (~158k Prestige/Min Referenz statt ~89k Overlord oder ~43k Endless).",
+          "recommended_character": "sentinel"
+        },
+        {
+          "id": "cathedral_sigil_samurai",
+          "title": "Sigil of Wickedness in Unholy Cathedral aktivieren",
+          "unlocks": [
+            "samurai"
+          ],
+          "why": "Schaltet Samurai frei, der auf Lv 41 Arduous Training (+40 % Prestige) liefert.",
+          "recommended_character": "sentinel"
+        },
+        {
+          "id": "last_stand_prestige_5",
+          "title": "Last Stand ab Prestige 5 testen",
+          "unlocks": [
+            "last_stand"
+          ],
+          "why": "Zusätzlicher Endgame-Modus und Erfolgsfortschritt Richtung 483/483.",
+          "recommended_character": "sentinel"
+        }
+      ]
+    },
+    "unlock_meta_runes": {
+      "title": "Accountweite Meta-Runen effizient freischalten",
+      "primary_character": "samurai",
+      "steps": [
+        {
+          "id": "samurai_41_arduous_training",
+          "character": "samurai",
+          "target_level": 41,
+          "tree_points_needed": 21,
+          "rune_id": "arduous_training",
+          "rune_name": "Arduous Training",
+          "benefit": "+40 % Prestige accountweit",
+          "why": "Höchster Hebel vor dem Leveln weiterer Charaktere; beschleunigt jeden nachfolgenden Grind."
+        },
+        {
+          "id": "arcane_weaver_41_efficient_extraction",
+          "character": "arcane_weaver",
+          "target_level": 41,
+          "tree_points_needed": 21,
+          "rune_id": "efficient_extraction",
+          "rune_name": "Efficient Extraction",
+          "benefit": "+50 % Material accountweit",
+          "why": "Erste Material-Priorität mit nur 21 Baumpunkten; sofort stark bei Waffenbau."
+        },
+        {
+          "id": "legionnaire_61_material_harvest",
+          "character": "legionnaire",
+          "target_level": 61,
+          "tree_points_needed": 41,
+          "rune_id": "material_harvest",
+          "rune_name": "Material Harvest",
+          "benefit": "Zusätzliche Kartenmaterialien aus großen Seelensteinen",
+          "why": "Aktuell gesperrt (Legionnaire Prestige 1); erst nach Arduous Training und Efficient Extraction effizient."
+        },
+        {
+          "id": "material_trio_47",
+          "character": "engineer",
+          "characters": [
+            "engineer",
+            "cursed_captain",
+            "machinist"
+          ],
+          "target_level": 47,
+          "tree_points_needed": 27,
+          "rune_id": "material_bonus_trio",
+          "rune_name": "Engineer / Cursed Captain / Machinist Material-Knoten",
+          "benefit": "Je +10 % Material (gesamt +30 %)",
+          "why": "Spätere Material-Optimierung, sobald die drei Haupt-Runen offen sind."
+        }
+      ]
+    },
+    "farm_prestige_stones": {
+      "title": "Prestige und Seelensteine effizient farmen",
+      "primary_character": "sentinel",
+      "steps": [
+        {
+          "id": "curse_i_to_vii_36",
+          "title": "Fluch I-VII mit 4/4/5/5/6/6/6 (Summe 36) prüfen",
+          "why": "+600 % Prestige (7,0x Basis) und +365 % kleine Seelensteine statt +420 % (5,2x) bei Fluch 44 ohne VII; Lauf darf bis ~35 % länger dauern. Falls VII gesperrt ist, erst den VII-Erfolg holen."
+        },
+        {
+          "id": "overlord_cycle_4_major_stones",
+          "title": "Rotes Overlord-Portal bis Runde 4 für große Seelensteine",
+          "why": "Stabile Ausbeute an großen Seelensteinen ohne Overcommit; Sentinel (Overlord 5) oder Necromancer (Fluch 48 / Overlord 3)."
+        },
+        {
+          "id": "titan_hunt_v0_farm",
+          "title": "Titan Hunt V+0 testen sobald freigeschaltet",
+          "why": "Referenz ~158k Prestige/Min plus zufällige Materialien; 3 Durchläufe gegen Echtzeit inkl. Fehlversuche messen."
+        }
+      ]
+    },
+    "high_curse_push": {
+      "title": "Tiefer Push: High Curse, Overlord, Titan Hunt und Last Stand",
+      "primary_character": "sentinel",
+      "steps": [
+        {
+          "id": "push_benchmark_sentinel_vs_necro",
+          "title": "Sentinel (Fluch 44 / Overlord 5) gegen Necromancer (Fluch 48 / Overlord 3) abgleichen",
+          "why": "Profilrekorde sind getrennt; beide mit voll ausgebauten Builds und 9-Punkte-Runenset auf sicherer Stufe testen."
+        },
+        {
+          "id": "push_titan_hunt_and_last_stand",
+          "title": "Titan Hunt V+0+ und Last Stand (ab Prestige 5) ausbauen",
+          "why": "Hohe Skalierung mit Krit > 100 %, sicheren Defensiv-Layern und geordnetem Rückschritt bei wiederholten Fehlschlägen."
+        }
+      ]
+    },
+    "titan_hunt_progression": {
+      "title": "Titan Hunt V+0 Effizienz & Account-Meta-Runen ausbauen",
+      "primary_character": "sentinel",
+      "steps": [
+        {
+          "id": "titan_hunt_v0_efficiency",
+          "title": "Titan Hunt V+0 für Prestige (~158k/Min Ref.) und Titan-Materialien effizient farmen",
+          "why": "Titan Hunt ist bereits offen und liefert den höchsten Prestige/Min-Referenzwert plus gezielte Titan-Materialien."
+        },
+        {
+          "id": "sigil_samurai_41_arduous_training",
+          "character": "samurai",
+          "target_level": 41,
+          "tree_points_needed": 21,
+          "rune_id": "arduous_training",
+          "rune_name": "Arduous Training",
+          "benefit": "+40 % Prestige accountweit",
+          "title": "Sigil of Wickedness in Unholy Cathedral -> Samurai auf Lv 41 (Arduous Training +40 % Prestige)",
+          "why": "Multipliziert jeden nachfolgenden Prestige- und Titan-Hunt-Lauf accountweit."
+        },
+        {
+          "id": "arcane_weaver_41_efficient_extraction",
+          "character": "arcane_weaver",
+          "target_level": 41,
+          "tree_points_needed": 21,
+          "rune_id": "efficient_extraction",
+          "rune_name": "Efficient Extraction",
+          "benefit": "+50 % Material accountweit",
+          "title": "Arcane Weaver auf Lv 41 (21 Baumpunkte) -> Efficient Extraction (+50 % Material)",
+          "why": "Erste Material-Priorität mit nur 21 Baumpunkten für Waffenbau und Schmiede."
+        },
+        {
+          "id": "legionnaire_61_material_harvest",
+          "character": "legionnaire",
+          "target_level": 61,
+          "tree_points_needed": 41,
+          "rune_id": "material_harvest",
+          "rune_name": "Material Harvest",
+          "benefit": "Zusätzliche Kartenmaterialien aus großen Seelensteinen",
+          "title": "Legionnaire auf Lv 61 (41 Baumpunkte) -> Material Harvest",
+          "why": "Schaltet Material Harvest frei (aktuell gesperrt) für nachhaltiges Kartenmaterial-Farming."
+        }
+      ]
+    }
+  },
+  "meta_overview_1_5d2": {
+    "patch": "1.5d2 (Build 23712095 / Balance-Basis 23706374)",
+    "real_1_5d2_meta": [
+      "Titan Hunt V+0 führt beim Prestige-/Material-Farm (~158k/Min Referenz vs. ~89k Overlord und ~43k Endless).",
+      "Fluch I-VII mit 4/4/5/5/6/6/6 (Summe 36) liefert +600 % Prestige (7,0x) statt +420 % (5,2x) bei Fluch 44 ohne Stufe VII.",
+      "Kritchance über 100 % bleibt durch Mehrfachkrits stark; Multicast skaliert separat.",
+      "Weapon Expert + gezielte 6-Slot-Synergie (z. B. Siege Recurve Crit/Bleed, Noxious Poison/Pestilence) schlägt blinde Off-Build-Füllskills.",
+      "Executioner lohnt nur mit vielen unterschiedlichen Debuff-Typen (2,5 % pro Typ), Synchrony bei gebündelten Skilltypen (+1,5 % bis +30 %).",
+      "Account-Reihenfolge Samurai 41 (Arduous Training) -> Arcane Weaver 41 (Efficient Extraction) -> Legionnaire 61 (Material Harvest) bleibt trotz C-Tier-Clear-Rating des Legionärs zentral."
+    ],
+    "outdated_pre_1_5d_traps": [
+      "Generalist unter 20 verschiedenen Skilltypen einplanen (in 1.5d2 wirkungslos/gesperrt unter 20 Typen).",
+      "Executioner mit alten 4 % oder linear pro Blutungsstapel rechnen (in 1.5d2 2,5 % pro unterschiedlichem Debuff-Typ).",
+      "Multicast Mastery mit 25 % statt 17,5 % oder für durch Skill Chain ausgelöste Skills annehmen.",
+      "Divine Legacy auf Level-25-Schritte planen (in 1.5d2 alle 30 Level).",
+      "Kritchance pauschal bei 100 % kappen oder die Kritformel auf Multicast übertragen.",
+      "Vor-1.0-Tierlisten (z. B. Droid Gamers März 2024: Sentinel C / Death Knight D) auf Linux 1.5d2 anwenden."
+    ]
+  },
+  "runes": {
+    "weapon_expert": {
+      "name": "Weapon Expert",
+      "slot_group": "versatility",
+      "ui_category": "Zahnräder oben",
+      "ui_index": 1,
+      "cost": 0,
+      "default_locked": false,
+      "effect": "Startet mit dem zweiten Angriff der ausgewählten Waffe.",
+      "early_warning": "Auf frühen Charakteren mit nur Startwaffe 1 / unvollständigem Waffenbau prüfen, ob der zweite Waffenskill verfügbar und sinnvoll ist."
+    },
+    "reroll_mastery": {
+      "name": "Reroll Mastery",
+      "slot_group": "versatility",
+      "ui_category": "Zahnräder oben",
+      "ui_index": 2,
+      "cost": 0,
+      "default_locked": false,
+      "effect": "Mehr Neuwürfe für saubere 6-Slot-Builds ohne Off-Build-Füllskills."
+    },
+    "arduous_training": {
+      "name": "Arduous Training",
+      "slot_group": "versatility",
+      "ui_category": "Zahnräder oben",
+      "cost": 0,
+      "default_locked": false,
+      "unlock_requirement": "Samurai Lv 41 (21 Baumpunkte)",
+      "effect": "+40 % Prestige-Gewinn accountweit."
+    },
+    "efficient_extraction": {
+      "name": "Efficient Extraction",
+      "slot_group": "versatility",
+      "ui_category": "Zahnräder oben",
+      "cost": 0,
+      "default_locked": false,
+      "unlock_requirement": "Arcane Weaver Lv 41 (21 Baumpunkte)",
+      "effect": "+50 % Material-Gewinn accountweit."
+    },
+    "material_harvest": {
+      "name": "Material Harvest",
+      "slot_group": "versatility",
+      "ui_category": "Zahnräder oben",
+      "cost": 0,
+      "default_locked": true,
+      "unlock_requirement": "Legionnaire Lv 61 (41 Baumpunkte)",
+      "effect": "Zusätzliche Kartenmaterialien beim Einsammeln grosser Seelensteine."
+    },
+    "singular_focus": {
+      "name": "Singular Focus",
+      "slot_group": "versatility",
+      "ui_category": "Zahnräder oben",
+      "cost": 0,
+      "default_locked": false,
+      "effect": "Erlaubt doppelte Kopien desselben Skills (spezialisierte Builds)."
+    },
+    "critical_mastery": {
+      "name": "Critical Mastery",
+      "slot_group": "tenacity",
+      "ui_category": "Faust",
+      "ui_index": 3,
+      "cost": 2,
+      "default_locked": false,
+      "effect": "Wandelt Kritchance in zusätzlichen Kritschaden um."
+    },
+    "multi_cast_mastery": {
+      "name": "Multi Cast Mastery",
+      "slot_group": "tenacity",
+      "ui_category": "Faust",
+      "ui_index": 2,
+      "cost": 2,
+      "default_locked": false,
+      "effect": "Verstärkt reguläre Mehrfachauslösungen (1.5d2: 17,5 % statt 25 %).",
+      "patch_rule": "multicast_mastery"
+    },
+    "executioner": {
+      "name": "Executioner",
+      "slot_group": "tenacity",
+      "ui_category": "Grüner Schädel",
+      "ui_index": 2,
+      "cost": 2,
+      "default_locked": false,
+      "effect": "+2,5 % Schaden je unterschiedlichem negativem Effekt am Ziel (1.5d2, nicht pro Stapel).",
+      "patch_rule": "executioner"
+    },
+    "dash_mastery": {
+      "name": "Dash Mastery",
+      "slot_group": "tenacity",
+      "ui_category": "Blauer Schild",
+      "ui_index": 2,
+      "cost": 1,
+      "default_locked": false,
+      "effect": "Längerer/sichererer Dash zum Ausweichen bei Bossdruck."
+    },
+    "generalist": {
+      "name": "Generalist",
+      "slot_group": "tenacity",
+      "ui_category": "Faust",
+      "cost": 2,
+      "default_locked": false,
+      "effect": "+80 % Schaden erst ab >= 20 verschiedenen Skilltypen (1.5d2).",
+      "patch_rule": "generalist"
+    },
+    "synchrony": {
+      "name": "Synchrony",
+      "slot_group": "tenacity",
+      "ui_category": "Faust",
+      "cost": 2,
+      "default_locked": false,
+      "effect": "+1,5 % Schaden pro wiederholtem Skilltyp bis +30 % (1.5d2).",
+      "patch_rule": "synchrony"
+    },
+    "divine_legacy": {
+      "name": "Divine Legacy",
+      "slot_group": "tenacity",
+      "ui_category": "Faust",
+      "cost": 2,
+      "default_locked": false,
+      "effect": "Garantiert legendäre Upgrades alle 30 Level (1.5d2 statt 25).",
+      "patch_rule": "divine_legacy"
+    },
+    "endless_refill": {
+      "name": "Endless Refill",
+      "slot_group": "tenacity",
+      "ui_category": "Blauer Schild",
+      "cost": 1,
+      "default_locked": false,
+      "effect": "Zusätzliche Rerolls/Banishes im Lauf."
+    },
+    "surefooted": {
+      "name": "Surefooted",
+      "slot_group": "tenacity",
+      "ui_category": "Blauer Schild",
+      "cost": 1,
+      "default_locked": false,
+      "effect": "Mehr Bewegungstempo und Ausweichsicherheit für frühe oder mobile Runs."
+    },
+    "armor_mastery": {
+      "name": "Armor Mastery",
+      "slot_group": "tenacity",
+      "ui_category": "Blauer Schild",
+      "cost": 2,
+      "default_locked": false,
+      "effect": "Mehr Rüstung gegen hohen Fluch- und Bossdruck."
+    },
+    "focused_mind": {
+      "name": "Focused Mind",
+      "slot_group": "tenacity",
+      "ui_category": "Faust",
+      "cost": 2,
+      "default_locked": false,
+      "effect": "Mehr Ausführungsfrequenz für schnellen Start und sicheren Clear."
+    },
+    "purity": {
+      "name": "Purity",
+      "slot_group": "tenacity",
+      "ui_category": "Faust",
+      "cost": 3,
+      "default_locked": false,
+      "effect": "Hoher Direktschaden ohne Debuff-Abhängigkeit (teuer im 9-Punkte-Budget)."
+    },
+    "extra_help": {
+      "name": "Extra Help",
+      "slot_group": "tenacity",
+      "ui_category": "Faust",
+      "cost": 2,
+      "default_locked": false,
+      "effect": "Stärkt beschworene Einheiten (z. B. Necromancer-Summons)."
+    },
+    "reckless_abandon": {
+      "name": "Reckless Abandon",
+      "slot_group": "tenacity",
+      "ui_category": "Faust",
+      "cost": 2,
+      "default_locked": false,
+      "effect": "Höherer Schaden auf Kosten von mehr erlittenem Schaden (riskant auf Early/Low-HP)."
+    }
+  },
+  "unholy_cathedral_specials": {
+    "Touch of Evil": {
+      "damage_modifier_pct": 26,
+      "armor_delta": 0,
+      "movement_speed_pct": 0,
+      "cast_frequency_pct": 0,
+      "base_score": 92,
+      "reason": "Unholy Cathedral: +26 % Schaden ohne Rüstungsverlust klar vor Touch of Wrath."
+    },
+    "Touch of Decadence": {
+      "damage_modifier_pct": 0,
+      "armor_delta": 0,
+      "movement_speed_pct": 40,
+      "cast_frequency_pct": 0,
+      "base_score": 66,
+      "reason": "Unholy Cathedral: +40 % Bewegungstempo; sicher, aber weniger Schaden als Touch of Evil."
+    },
+    "Touch of Wrath": {
+      "damage_modifier_pct": 0,
+      "armor_delta": -20,
+      "movement_speed_pct": 0,
+      "cast_frequency_pct": 30,
+      "base_score": 36,
+      "reason": "Unholy Cathedral: -20 Rüstung für +30 % Frequenz ist im hohen Druck riskanter als Touch of Evil."
+    }
+  },
+  "verified_skill_types": {
+    "Shoot": [
+      "Projectile",
+      "Missile",
+      "Frontal",
+      "Physical"
+    ],
+    "Rain of Arrows": [
+      "Projectile",
+      "Lasting",
+      "Area",
+      "Physical"
+    ],
+    "Explosive Arrows": [
+      "Bomb",
+      "Missile",
+      "Frontal",
+      "Burst",
+      "Physical"
+    ],
+    "Cluster Bomb": [
+      "Bomb",
+      "Area",
+      "Frontal",
+      "Burst",
+      "Physical"
+    ],
+    "Obscure Arrow": [
+      "Shadow",
+      "Projectile",
+      "Missile",
+      "Frontal",
+      "Magical",
+      "Physical"
+    ],
+    "Void Trap": [
+      "Shadow",
+      "Bomb",
+      "Lasting",
+      "Static",
+      "Physical"
+    ],
+    "Noxious Shot": [
+      "Nature",
+      "Missile",
+      "Frontal",
+      "Physical"
+    ],
+    "Venomous Volley": [
+      "Nature",
+      "Missile",
+      "Frontal",
+      "Burst",
+      "Physical"
+    ],
+    "Frozen Salvo": [
+      "Ice",
+      "Area",
+      "Frontal",
+      "Physical"
+    ],
+    "Arctic Shot": [
+      "Ice",
+      "Missile",
+      "Frontal",
+      "Physical"
+    ],
+    "Split Shot": [
+      "Projectile",
+      "Missile",
+      "Frontal",
+      "Physical"
+    ],
+    "Frag Shot": [
+      "Projectile",
+      "Missile",
+      "Frontal",
+      "Physical"
+    ],
+    "Sniper Shot": [
+      "Projectile",
+      "Missile",
+      "Frontal",
+      "Physical"
+    ],
+    "Ricochet Shot": [
+      "Projectile",
+      "Missile",
+      "Frontal",
+      "Physical"
+    ],
+    "Spread Shot": [
+      "Projectile",
+      "Missile",
+      "Frontal",
+      "Burst",
+      "Physical"
+    ],
+    "Bladed Chakram": [
+      "Projectile",
+      "Missile",
+      "Frontal",
+      "Physical"
+    ],
+    "Storm of Arrows": [
+      "Projectile",
+      "Missile",
+      "Lasting",
+      "Physical"
+    ],
+    "Pestilence": [
+      "Nature",
+      "Chain",
+      "Burst",
+      "Magical"
+    ],
+    "Poison Cloud": [
+      "Nature",
+      "Lasting",
+      "Area",
+      "Physical"
+    ],
+    "Poison Bolt": [
+      "Nature",
+      "Missile",
+      "Frontal",
+      "Magical",
+      "Physical"
+    ],
+    "Blizzard": [
+      "Ice",
+      "Lasting",
+      "Area",
+      "Magical"
+    ],
+    "Frost Bolt": [
+      "Ice",
+      "Missile",
+      "Frontal",
+      "Magical",
+      "Physical"
+    ],
+    "Infected Shot": [
+      "Nature",
+      "Missile",
+      "Burst",
+      "Magical"
+    ],
+    "Build Ballista": [
+      "Projectile",
+      "Static",
+      "Summon",
+      "Physical"
+    ],
+    "Bombardment": [
+      "Bomb",
+      "Area",
+      "Burst",
+      "Physical"
+    ],
+    "Smoke Bomb": [
+      "Shadow",
+      "Bomb",
+      "Lasting",
+      "Frontal",
+      "Physical"
+    ],
+    "Void": [
+      "Shadow",
+      "Lasting",
+      "Area",
+      "Magical"
+    ],
+    "Death Vortex": [
+      "Shadow",
+      "Lasting",
+      "Area",
+      "Magical"
+    ],
+    "Shadow Orb": [
+      "Shadow",
+      "Missile",
+      "Lasting",
+      "Frontal",
+      "Magical"
+    ],
+    "Shadow Nova": [
+      "Shadow",
+      "Area",
+      "Burst",
+      "Magical"
+    ],
+    "Skeletal Archers": [
+      "Shadow",
+      "Summon",
+      "Magical",
+      "Physical"
+    ],
+    "Putrid Hounds": [
+      "Nature",
+      "Summon",
+      "Magical",
+      "Physical"
+    ],
+    "Bone Pillar": [
+      "Ice",
+      "Static",
+      "Summon",
+      "Physical"
+    ],
+    "Ray of Doom": [
+      "Shadow",
+      "Lasting",
+      "Aura",
+      "Magical"
+    ],
+    "Path of Decay": [
+      "Nature",
+      "Lasting",
+      "Area",
+      "Magical"
+    ],
+    "Putrefy": [
+      "Nature",
+      "Area",
+      "Burst",
+      "Magical"
+    ],
+    "Contagion": [
+      "Nature",
+      "Area",
+      "Burst",
+      "Magical",
+      "Physical"
+    ],
+    "Light Spear": [
+      "Thrust",
+      "Summon",
+      "Physical"
+    ],
+    "Thrust": [
+      "Thrust",
+      "Frontal",
+      "Physical"
+    ],
+    "Sharp Spear": [
+      "Thrust",
+      "Missile",
+      "Frontal",
+      "Physical"
+    ],
+    "Storm of Spears": [
+      "Thrust",
+      "Missile",
+      "Lasting",
+      "Physical"
+    ],
+    "Spear Trap": [
+      "Thrust",
+      "Lasting",
+      "Area",
+      "Magical"
+    ],
+    "Jupiter's Spear": [
+      "Electric",
+      "Thrust",
+      "Frontal",
+      "Chain",
+      "Physical"
+    ],
+    "Shield Bash": [
+      "Thrust",
+      "Frontal",
+      "Physical"
+    ],
+    "Shield Wall": [
+      "Thrust",
+      "Empowering",
+      "Lasting",
+      "Area",
+      "Physical"
+    ],
+    "Battle Shout": [
+      "Thrust",
+      "Area",
+      "Burst",
+      "Physical"
+    ],
+    "Rupture": [
+      "Thrust",
+      "Frontal",
+      "Physical"
+    ],
+    "Sinister Strike": [
+      "Thrust",
+      "Frontal",
+      "Physical"
+    ],
+    "Eviscerate": [
+      "Thrust",
+      "Frontal",
+      "Physical"
+    ],
+    "Precision Wave": [
+      "Thrust",
+      "Empowering",
+      "Lasting",
+      "Physical"
+    ],
+    "Slash": [
+      "Swing",
+      "Frontal",
+      "Physical"
+    ],
+    "Double Slash": [
+      "Swing",
+      "Frontal",
+      "Physical"
+    ],
+    "Slice and Dice": [
+      "Swing",
+      "Frontal",
+      "Physical"
+    ],
+    "Subdue": [
+      "Swing",
+      "Frontal",
+      "Physical"
+    ],
+    "Bladestorm": [
+      "Swing",
+      "Lasting",
+      "Area",
+      "Physical"
+    ],
+    "Whirlwind": [
+      "Swing",
+      "Area",
+      "Physical"
+    ],
+    "Scent of Blood": [
+      "Swing",
+      "Empowering",
+      "Lasting",
+      "Physical"
+    ],
+    "Scorching Katana": [
+      "Fire",
+      "Missile",
+      "Magical",
+      "Physical"
+    ],
+    "Flaming Spiral": [
+      "Fire",
+      "Swing",
+      "Area",
+      "Magical"
+    ],
+    "Firestorm": [
+      "Fire",
+      "Swing",
+      "Lasting",
+      "Magical",
+      "Physical"
+    ],
+    "Ravenous Cut": [
+      "Swing",
+      "Missile",
+      "Frontal",
+      "Physical"
+    ],
+    "Carnage": [
+      "Swing",
+      "Missile",
+      "Area",
+      "Burst",
+      "Physical"
+    ],
+    "Arcane Beam": [
+      "Arcane",
+      "Lasting",
+      "Frontal",
+      "Magical"
+    ],
+    "Arcane Orb": [
+      "Arcane",
+      "Missile",
+      "Lasting",
+      "Frontal",
+      "Magical"
+    ],
+    "Arcane Sparks": [
+      "Arcane",
+      "Missile",
+      "Burst",
+      "Magical"
+    ],
+    "Arcane Missiles": [
+      "Arcane",
+      "Missile",
+      "Burst",
+      "Magical"
+    ],
+    "Arcane Power": [
+      "Arcane",
+      "Empowering",
+      "Lasting",
+      "Area",
+      "Magical"
+    ],
+    "Arcane Conjuration": [
+      "Arcane",
+      "Area",
+      "Magical"
+    ],
+    "Arcane Explosion": [
+      "Arcane",
+      "Area",
+      "Burst",
+      "Magical"
+    ],
+    "Arcane Rift": [
+      "Arcane",
+      "Lasting",
+      "Area",
+      "Magical"
+    ],
+    "Arcane Shield": [
+      "Arcane",
+      "Empowering",
+      "Lasting",
+      "Magical"
+    ],
+    "Arcane Overload": [
+      "Arcane",
+      "Swing",
+      "Area",
+      "Magical",
+      "Physical"
+    ],
+    "Fire Bolt": [
+      "Fire",
+      "Missile",
+      "Frontal",
+      "Magical",
+      "Physical"
+    ],
+    "Meteor Shower": [
+      "Fire",
+      "Area",
+      "Burst",
+      "Magical"
+    ],
+    "Fire Wall": [
+      "Fire",
+      "Lasting",
+      "Area",
+      "Magical"
+    ],
+    "Flamethrower": [
+      "Fire",
+      "Lasting",
+      "Frontal",
+      "Magical"
+    ],
+    "Frost Beam": [
+      "Ice",
+      "Lasting",
+      "Frontal",
+      "Magical"
+    ],
+    "Ice Vortex": [
+      "Ice",
+      "Lasting",
+      "Area",
+      "Magical"
+    ],
+    "Glacial Affinity": [
+      "Ice",
+      "Empowering",
+      "Lasting",
+      "Area",
+      "Physical"
+    ],
+    "Ice Shield": [
+      "Ice",
+      "Lasting",
+      "Aura",
+      "Magical"
+    ],
+    "Lightning Bolt": [
+      "Electric",
+      "Missile",
+      "Magical",
+      "Physical"
+    ],
+    "Call Lightning": [
+      "Electric",
+      "Area",
+      "Magical"
+    ],
+    "Chain Lightning": [
+      "Electric",
+      "Chain",
+      "Burst",
+      "Magical"
+    ],
+    "Lightning Beam": [
+      "Electric",
+      "Lasting",
+      "Frontal",
+      "Magical"
+    ],
+    "Lightning Shield": [
+      "Electric",
+      "Lasting",
+      "Aura",
+      "Magical"
+    ],
+    "Lightning Surge": [
+      "Electric",
+      "Empowering",
+      "Lasting",
+      "Physical"
+    ],
+    "Chaos Totem": [
+      "Chaos",
+      "Static",
+      "Summon",
+      "Magical"
+    ],
+    "Chaos Golem": [
+      "Chaos",
+      "Summon",
+      "Magical",
+      "Physical"
+    ],
+    "Uncontrolled Arrows": [
+      "Chaos",
+      "Missile",
+      "Frontal",
+      "Magical",
+      "Physical"
+    ],
+    "Demonic Breath": [
+      "Chaos",
+      "Area",
+      "Frontal",
+      "Physical"
+    ],
+    "Madness Shot": [
+      "Chaos",
+      "Frontal",
+      "Magical",
+      "Physical"
+    ],
+    "Twin Impact": [
+      "Projectile",
+      "Missile",
+      "Frontal",
+      "Physical"
+    ],
+    "Weakening Shot": [
+      "Blast",
+      "Area",
+      "Frontal",
+      "Physical"
+    ],
+    "Explosive Shot": [
+      "Blast",
+      "Missile",
+      "Frontal",
+      "Physical"
+    ],
+    "Explosive Trap": [
+      "Bomb",
+      "Lasting",
+      "Static",
+      "Physical"
+    ],
+    "Shadow Spikes": [
+      "Shadow",
+      "Missile",
+      "Burst",
+      "Physical"
+    ],
+    "Chaos Bolt": [
+      "Chaos",
+      "Missile",
+      "Frontal",
+      "Magical",
+      "Physical"
+    ],
+    "Chaotic Explosion": [
+      "Chaos",
+      "Frontal",
+      "Magical",
+      "Physical"
+    ],
+    "Chaotic Missile": [
+      "Chaos",
+      "Missile",
+      "Frontal",
+      "Magical"
+    ],
+    "Manifestations of Chaos": [
+      "Chaos",
+      "Missile",
+      "Burst",
+      "Magical"
+    ],
+    "Shrapnel Shot": [
+      "Blast",
+      "Missile",
+      "Frontal",
+      "Physical"
+    ],
+    "Napalm Blast": [
+      "Blast",
+      "Area",
+      "Frontal",
+      "Physical"
+    ],
+    "Bomb Barrage": [
+      "Bomb",
+      "Missile",
+      "Frontal",
+      "Burst",
+      "Physical"
+    ]
+  },
+  "skill_icon_catalog": {
+    "Uncontrolled Arrows": {
+      "icon_slug": "UncontrolledArrows",
+      "unity_address": "Power-Ups-Icon/UncontrolledArrows",
+      "preferred_asset": "/assets/badges/skills/uncontrolled_arrows.svg",
+      "fallback_asset": "/assets/badges/runes/weapon_expert.svg"
+    },
+    "Demonic Breath": {
+      "icon_slug": "DemonicBreath",
+      "unity_address": "Power-Ups-Icon/DemonicBreath",
+      "preferred_asset": "/assets/badges/skills/demonic_breath.svg",
+      "fallback_asset": "/assets/badges/runes/weapon_expert.svg"
+    },
+    "Madness Shot": {
+      "icon_slug": "MadnessShot",
+      "unity_address": "Power-Ups-Icon/MadnessShot",
+      "preferred_asset": "/assets/badges/skills/madness_shot.svg",
+      "fallback_asset": "/assets/badges/runes/weapon_expert.svg"
+    },
+    "Twin Impact": {
+      "icon_slug": "TwinImpact",
+      "unity_address": "Power-Ups-Icon/TwinImpact",
+      "preferred_asset": "/assets/badges/skills/twin_impact.svg",
+      "fallback_asset": "/assets/badges/runes/weapon_expert.svg"
+    },
+    "Weakening Shot": {
+      "icon_slug": "WeakeningShot",
+      "unity_address": "Power-Ups-Icon/WeakeningShot",
+      "preferred_asset": "/assets/badges/skills/weakening_shot.svg",
+      "fallback_asset": "/assets/badges/runes/weapon_expert.svg"
+    },
+    "Explosive Shot": {
+      "icon_slug": "ExplosiveShot",
+      "unity_address": "Power-Ups-Icon/ExplosiveShot",
+      "preferred_asset": "/assets/badges/skills/explosive_shot.svg",
+      "fallback_asset": "/assets/badges/runes/weapon_expert.svg"
+    },
+    "Spread Shot": {
+      "icon_slug": "SpreadShot",
+      "unity_address": "Power-Ups-Icon/SpreadShot",
+      "preferred_asset": "/assets/badges/skills/spread_shot.svg",
+      "fallback_asset": "/assets/badges/runes/weapon_expert.svg"
+    },
+    "Shadow Orb": {
+      "icon_slug": "ShadowOrb",
+      "unity_address": null,
+      "preferred_asset": "/assets/badges/skills/shadow_orb.svg",
+      "fallback_asset": "/assets/badges/runes/weapon_expert.svg"
+    },
+    "Bladed Chakram": {
+      "icon_slug": "BladedChakram",
+      "unity_address": "Power-Ups-Icon/BladedChakram",
+      "preferred_asset": "/assets/badges/skills/bladed_chakram.svg",
+      "fallback_asset": "/assets/badges/runes/weapon_expert.svg"
+    },
+    "Explosive Trap": {
+      "icon_slug": "ExplosiveTrap",
+      "unity_address": "Power-Ups-Icon/ExplosiveTrap",
+      "preferred_asset": "/assets/badges/skills/explosive_trap.svg",
+      "fallback_asset": "/assets/badges/runes/weapon_expert.svg"
+    },
+    "Shadow Spikes": {
+      "icon_slug": "ShadowSpikes",
+      "unity_address": "Power-Ups-Icon/ShadowSpikes",
+      "preferred_asset": "/assets/badges/skills/shadow_spikes.svg",
+      "fallback_asset": "/assets/badges/runes/weapon_expert.svg"
+    }
+  },
+  "builds": {
+    "bloodbane_crossbow": {
+      "character": "demon_hunter",
+      "stage": "advanced",
+      "weapon": "Bloodbane Crossbow",
+      "archetype": "Chaos, Disarray und kritische Treffer",
+      "starter_skills": [
+        "Uncontrolled Arrows"
+      ],
+      "core_skills": [
+        "Demonic Breath",
+        "Madness Shot",
+        "Twin Impact",
+        "Weakening Shot",
+        "Explosive Shot"
+      ],
+      "fallback_skills": [
+        "Spread Shot",
+        "Storm of Arrows",
+        "Split Shot"
+      ],
+      "avoid_skills": [
+        "Explosive Trap",
+        "Shadow Spikes"
+      ],
+      "recommended_runes": [
+        "weapon_expert",
+        "reroll_mastery",
+        "critical_mastery",
+        "multi_cast_mastery",
+        "executioner",
+        "synchrony",
+        "dash_mastery"
+      ],
+      "icon_slugs": {
+        "Uncontrolled Arrows": "UncontrolledArrows",
+        "Demonic Breath": "DemonicBreath",
+        "Madness Shot": "MadnessShot",
+        "Twin Impact": "TwinImpact",
+        "Weakening Shot": "WeakeningShot",
+        "Explosive Shot": "ExplosiveShot",
+        "Spread Shot": "SpreadShot",
+        "Shadow Orb": "ShadowOrb",
+        "Bladed Chakram": "BladedChakram"
+      },
+      "passive_weights": {
+        "Multi Cast": 89,
+        "Relentless": 87,
+        "Cast Frequency": 87,
+        "Lethality": 84,
+        "Critical Chance": 84,
+        "Merciless": 79,
+        "Critical Damage": 79,
+        "Attack Speed": 76,
+        "Frequency": 76,
+        "Chaos Stabilizer": 74,
+        "Damage Increase": 72,
+        "Increased Damage": 72,
+        "Chaotic Boost": 71,
+        "Finesse Multiplier": 70,
+        "Aptitude Multiplier": 69,
+        "Form Multiplier": 69,
+        "Prowess Multiplier": 68,
+        "Disorder": 68,
+        "Void Madness": 68,
+        "Expose Weaknesses": 68,
+        "Magnetic": 67,
+        "Psychedelic Precision": 67,
+        "Horrific Presence": 66,
+        "Uncontrollable Strength": 66,
+        "Altar of Chaos": 65,
+        "Agony": 64,
+        "Colossal Chaos": 64,
+        "Agile": 62,
+        "Skill Chain": 60,
+        "Expansive": 54,
+        "Kobold Fortitude": 50,
+        "Resilient": 44,
+        "Behemoth": 37,
+        "Indomitable": 32,
+        "Leviathan": 22
+      },
+      "synergy_types": [
+        "Chaos",
+        "Missile",
+        "Projectile",
+        "Blast"
+      ],
+      "synergy_archetypes": [
+        "projectile",
+        "crit",
+        "chaos"
+      ],
+      "status_synergies": [
+        "disarray",
+        "fragility",
+        "dazed",
+        "aptitude",
+        "finesse",
+        "prowess",
+        "crit",
+        "multicast"
+      ],
+      "notes": "Chaos und kritische Treffer bevorzugen. 9-Punkte-1.5d2-Preset (V=2/3, T=5/7): Weapon Expert + Reroll Mastery + Critical Mastery + Multi Cast Mastery + Executioner + Synchrony + Dash Mastery. Spread Shot ergänzt Dazed und Aptitude bei freiem Platz. Quellen und Grenzen in STRATEGY_SOURCES.md."
+    },
+    "demon_hunter_early": {
+      "character": "demon_hunter",
+      "stage": "early",
+      "weapon": "Bloodbane Crossbow (Startwaffe 1)",
+      "archetype": "Früher Chaos-/Disarray-Aufbau ohne Weapon-Expert-Pflicht",
+      "starter_skills": [
+        "Uncontrolled Arrows"
+      ],
+      "core_skills": [
+        "Demonic Breath",
+        "Madness Shot",
+        "Twin Impact",
+        "Weakening Shot",
+        "Explosive Shot"
+      ],
+      "fallback_skills": [
+        "Spread Shot",
+        "Storm of Arrows",
+        "Split Shot",
+        "Bladed Chakram",
+        "Shadow Orb"
+      ],
+      "avoid_skills": [
+        "Explosive Trap",
+        "Shadow Spikes",
+        "Build Ballista",
+        "Infected Shot"
+      ],
+      "recommended_runes": [
+        "reroll_mastery",
+        "critical_mastery",
+        "multi_cast_mastery",
+        "focused_mind",
+        "dash_mastery",
+        "surefooted",
+        "endless_refill"
+      ],
+      "icon_slugs": {
+        "Uncontrolled Arrows": "UncontrolledArrows",
+        "Demonic Breath": "DemonicBreath",
+        "Madness Shot": "MadnessShot",
+        "Twin Impact": "TwinImpact",
+        "Weakening Shot": "WeakeningShot",
+        "Explosive Shot": "ExplosiveShot",
+        "Spread Shot": "SpreadShot",
+        "Shadow Orb": "ShadowOrb",
+        "Bladed Chakram": "BladedChakram"
+      },
+      "passive_weights": {
+        "Magnetic": 85,
+        "Relentless": 85,
+        "Cast Frequency": 85,
+        "Multi Cast": 84,
+        "Lethality": 80,
+        "Critical Chance": 80,
+        "Agile": 74,
+        "Expansive": 72,
+        "Attack Speed": 72,
+        "Damage Increase": 68,
+        "Disorder": 65,
+        "Horrific Presence": 64,
+        "Resilient": 54,
+        "Behemoth": 48,
+        "Indomitable": 42,
+        "Skill Chain": 40,
+        "Leviathan": 18
+      },
+      "synergy_types": [
+        "Chaos",
+        "Missile",
+        "Projectile",
+        "Blast"
+      ],
+      "synergy_archetypes": [
+        "projectile",
+        "crit",
+        "chaos",
+        "area"
+      ],
+      "status_synergies": [
+        "disarray",
+        "fragility",
+        "dazed",
+        "aptitude",
+        "finesse",
+        "crit",
+        "mobility"
+      ],
+      "notes": "Früher Demon Hunter ohne Weapon-Expert-Abhängigkeit: Fokus auf Magnetic, Cast Frequency, Multi Cast, Kritchance und Ausweichsicherheit (9/9 Punkte, V=1/3, T=6/7)."
+    },
+    "sentinel_early": {
+      "character": "sentinel",
+      "stage": "early",
+      "weapon": "Huntress Bow (Startwaffe 1)",
+      "archetype": "Sicherer Flächen-Clear & schnelles Leveln",
+      "starter_skills": [
+        "Shoot"
+      ],
+      "core_skills": [
+        "Split Shot",
+        "Ricochet Shot",
+        "Rain of Arrows",
+        "Spread Shot",
+        "Frag Shot"
+      ],
+      "fallback_skills": [
+        "Sniper Shot",
+        "Bladed Chakram"
+      ],
+      "avoid_skills": [
+        "Infected Shot",
+        "Build Ballista",
+        "Bombardment",
+        "Smoke Bomb",
+        "Chaos Totem",
+        "Chaos Golem"
+      ],
+      "recommended_runes": [
+        "reroll_mastery",
+        "critical_mastery",
+        "multi_cast_mastery",
+        "dash_mastery",
+        "surefooted",
+        "focused_mind",
+        "endless_refill"
+      ],
+      "passive_weights": {
+        "Relentless": 84,
+        "Cast Frequency": 84,
+        "Magnetic": 83,
+        "Multi Cast": 78,
+        "Lethality": 77,
+        "Critical Chance": 77,
+        "Expansive": 76,
+        "Area of Effect": 74,
+        "Agile": 72,
+        "Attack Speed": 70,
+        "Damage Increase": 65,
+        "Critical Damage": 60,
+        "Merciless": 60,
+        "Powerful Strikes": 56,
+        "Resilient": 52,
+        "Behemoth": 46,
+        "Indomitable": 42,
+        "Skill Chain": 40,
+        "Leviathan": 20,
+        "Bloodshed": 58,
+        "Nature's Guardian": 12
+      },
+      "synergy_types": [
+        "Projectile",
+        "Area",
+        "Missile"
+      ],
+      "synergy_archetypes": [
+        "projectile",
+        "area",
+        "crit",
+        "physical"
+      ],
+      "status_synergies": [
+        "bleed",
+        "crit",
+        "mobility"
+      ],
+      "notes": "Früher Sentinel: sicherer Flächen-Clear, Cast Frequency, frühes Magnetic und Bewegungstempo vor engen Spät-Synergien."
+    },
+    "sentinel_huntress_bow": {
+      "character": "sentinel",
+      "stage": "advanced",
+      "weapon": "Huntress Bow",
+      "archetype": "Shoot + Rain of Arrows Aptitude / Projectile Crit",
+      "starter_skills": [
+        "Shoot",
+        "Rain of Arrows"
+      ],
+      "core_skills": [
+        "Split Shot",
+        "Ricochet Shot",
+        "Sniper Shot",
+        "Frag Shot"
+      ],
+      "fallback_skills": [
+        "Spread Shot",
+        "Bladed Chakram"
+      ],
+      "avoid_skills": [
+        "Infected Shot",
+        "Build Ballista",
+        "Bombardment",
+        "Smoke Bomb",
+        "Chaos Totem",
+        "Chaos Golem"
+      ],
+      "recommended_runes": [
+        "weapon_expert",
+        "reroll_mastery",
+        "critical_mastery",
+        "multi_cast_mastery",
+        "synchrony",
+        "focused_mind",
+        "dash_mastery"
+      ],
+      "passive_weights": {
+        "Lethality": 86,
+        "Critical Chance": 86,
+        "Relentless": 81,
+        "Cast Frequency": 81,
+        "Multi Cast": 80,
+        "Magnetic": 74,
+        "Attack Speed": 72,
+        "Critical Damage": 68,
+        "Merciless": 68,
+        "Damage Increase": 64,
+        "Reinforced Projectiles": 62,
+        "Expansive": 60,
+        "Area of Effect": 58,
+        "Skill Chain": 56,
+        "Powerful Strikes": 52,
+        "Agile": 48,
+        "Resilient": 36,
+        "Behemoth": 34,
+        "Indomitable": 30,
+        "Leviathan": 28,
+        "Bloodshed": 60,
+        "Nature's Guardian": 15
+      },
+      "synergy_types": [
+        "Projectile",
+        "Missile",
+        "Area"
+      ],
+      "synergy_archetypes": [
+        "projectile",
+        "crit",
+        "physical",
+        "area"
+      ],
+      "status_synergies": [
+        "crit",
+        "bleed",
+        "aptitude"
+      ],
+      "notes": "Shoot baut Aptitude auf, Rain of Arrows nutzt die Stapel im Flächenschaden; Projectile-Dichte harmonisiert mit Synchrony."
+    },
+    "sentinel_siege_recurve": {
+      "character": "sentinel",
+      "stage": "advanced",
+      "weapon": "Siege Recurve Bow",
+      "archetype": "Explosive Arrows + Cluster Bomb Bleed / Crit",
+      "starter_skills": [
+        "Explosive Arrows",
+        "Cluster Bomb"
+      ],
+      "core_skills": [
+        "Split Shot",
+        "Frag Shot",
+        "Sniper Shot",
+        "Ricochet Shot"
+      ],
+      "fallback_skills": [
+        "Spread Shot",
+        "Bladed Chakram"
+      ],
+      "avoid_skills": [
+        "Infected Shot",
+        "Build Ballista",
+        "Bombardment",
+        "Smoke Bomb",
+        "Storm of Arrows",
+        "Chaos Totem",
+        "Chaos Golem",
+        "Putrid Hounds"
+      ],
+      "recommended_runes": [
+        "weapon_expert",
+        "reroll_mastery",
+        "critical_mastery",
+        "multi_cast_mastery",
+        "executioner",
+        "synchrony",
+        "dash_mastery"
+      ],
+      "passive_weights": {
+        "Lethality": 86,
+        "Critical Chance": 86,
+        "Multi Cast": 82,
+        "Relentless": 78,
+        "Cast Frequency": 78,
+        "Magnetic": 76,
+        "Attack Speed": 72,
+        "Critical Damage": 66,
+        "Merciless": 66,
+        "Infused Gunpowder": 64,
+        "Damage Increase": 62,
+        "Expansive": 58,
+        "Area of Effect": 56,
+        "Reinforced Projectiles": 54,
+        "Skill Chain": 60,
+        "Powerful Strikes": 52,
+        "Agile": 48,
+        "Resilient": 36,
+        "Behemoth": 34,
+        "Indomitable": 30,
+        "Leviathan": 28,
+        "Bloodshed": 64,
+        "Nature's Guardian": 15
+      },
+      "synergy_types": [
+        "Bomb",
+        "Projectile",
+        "Missile"
+      ],
+      "synergy_archetypes": [
+        "projectile",
+        "bomb",
+        "bleed",
+        "crit",
+        "physical"
+      ],
+      "status_synergies": [
+        "bleed",
+        "crit",
+        "dazed",
+        "burn"
+      ],
+      "notes": "Referenz-Sentinel: Explosive Arrows + Cluster Bomb mit Dazed/Aptitude über Split Shot & Frag Shot; keine Off-Build-Füllskills wie Infected Shot oder Build Ballista."
+    },
+    "sentinel_miserys_end": {
+      "character": "sentinel",
+      "stage": "advanced",
+      "weapon": "Misery's End",
+      "archetype": "Obscure Arrow + Void Trap Shadow / Crit",
+      "starter_skills": [
+        "Obscure Arrow",
+        "Void Trap"
+      ],
+      "core_skills": [
+        "Split Shot",
+        "Ricochet Shot",
+        "Sniper Shot",
+        "Frag Shot"
+      ],
+      "fallback_skills": [
+        "Spread Shot",
+        "Shadow Orb"
+      ],
+      "avoid_skills": [
+        "Infected Shot",
+        "Build Ballista",
+        "Bombardment",
+        "Chaos Golem"
+      ],
+      "recommended_runes": [
+        "weapon_expert",
+        "reroll_mastery",
+        "critical_mastery",
+        "multi_cast_mastery",
+        "executioner",
+        "synchrony",
+        "dash_mastery"
+      ],
+      "passive_weights": {
+        "Lethality": 85,
+        "Critical Chance": 85,
+        "Multi Cast": 80,
+        "Relentless": 79,
+        "Cast Frequency": 79,
+        "Magnetic": 74,
+        "Attack Speed": 71,
+        "Critical Damage": 66,
+        "Merciless": 66,
+        "Damage Increase": 62,
+        "Expansive": 60,
+        "Area of Effect": 58,
+        "Skill Chain": 58,
+        "Powerful Strikes": 52,
+        "Agile": 48,
+        "Resilient": 36,
+        "Behemoth": 34,
+        "Indomitable": 30,
+        "Leviathan": 28,
+        "Bloodshed": 26,
+        "Nature's Guardian": 15
+      },
+      "synergy_types": [
+        "Shadow",
+        "Projectile",
+        "Bomb"
+      ],
+      "synergy_archetypes": [
+        "shadow",
+        "projectile",
+        "bomb",
+        "crit"
+      ],
+      "status_synergies": [
+        "doom",
+        "weakness",
+        "crit"
+      ],
+      "notes": "Void Trap (1.5d: 5 s CD, 18 Weakness) zieht Gruppen zusammen; schnelle Projektile skalieren Krit und Executioner-Debuffs."
+    },
+    "sentinel_noxious_longbow": {
+      "character": "sentinel",
+      "stage": "advanced",
+      "weapon": "Noxious Longbow",
+      "archetype": "Noxious Shot + Venomous Volley Poison / Pestilence",
+      "starter_skills": [
+        "Noxious Shot",
+        "Venomous Volley"
+      ],
+      "core_skills": [
+        "Pestilence",
+        "Poison Cloud",
+        "Poison Bolt",
+        "Ricochet Shot"
+      ],
+      "fallback_skills": [
+        "Split Shot",
+        "Contagion"
+      ],
+      "avoid_skills": [
+        "Build Ballista",
+        "Bombardment",
+        "Frost Bolt",
+        "Blizzard",
+        "Chaos Golem"
+      ],
+      "recommended_runes": [
+        "weapon_expert",
+        "reroll_mastery",
+        "critical_mastery",
+        "multi_cast_mastery",
+        "executioner",
+        "synchrony",
+        "dash_mastery"
+      ],
+      "passive_weights": {
+        "Poisonous Blood": 86,
+        "Debilitating Plague": 84,
+        "Relentless": 82,
+        "Cast Frequency": 82,
+        "Multi Cast": 81,
+        "Magnetic": 74,
+        "Attack Speed": 73,
+        "Lethality": 72,
+        "Critical Chance": 72,
+        "Expansive": 64,
+        "Area of Effect": 62,
+        "Damage Increase": 60,
+        "Critical Damage": 58,
+        "Merciless": 58,
+        "Powerful Strikes": 52,
+        "Agile": 48,
+        "Resilient": 36,
+        "Behemoth": 34,
+        "Indomitable": 30,
+        "Leviathan": 26,
+        "Bloodshed": 30,
+        "Nature's Guardian": 15
+      },
+      "synergy_types": [
+        "Nature",
+        "Missile",
+        "Area"
+      ],
+      "synergy_archetypes": [
+        "nature",
+        "projectile",
+        "area"
+      ],
+      "status_synergies": [
+        "poison",
+        "rot",
+        "weakness"
+      ],
+      "notes": "Giftstapel schnell über Frequenz und Multicast aufbauen; Pestilence detoniert hohe Giftstapel an Bossen."
+    },
+    "sentinel_soulfrost": {
+      "character": "sentinel",
+      "stage": "advanced",
+      "weapon": "Soulfrost",
+      "archetype": "Frozen Salvo + Arctic Shot Frost / Sniper",
+      "starter_skills": [
+        "Frozen Salvo",
+        "Arctic Shot"
+      ],
+      "core_skills": [
+        "Blizzard",
+        "Split Shot",
+        "Sniper Shot",
+        "Frost Bolt"
+      ],
+      "fallback_skills": [
+        "Ricochet Shot",
+        "Ice Vortex"
+      ],
+      "avoid_skills": [
+        "Infected Shot",
+        "Build Ballista",
+        "Poison Bolt",
+        "Poison Cloud",
+        "Chaos Golem"
+      ],
+      "recommended_runes": [
+        "weapon_expert",
+        "reroll_mastery",
+        "critical_mastery",
+        "multi_cast_mastery",
+        "executioner",
+        "synchrony",
+        "dash_mastery"
+      ],
+      "passive_weights": {
+        "Lethality": 85,
+        "Critical Chance": 85,
+        "Hypothermia": 83,
+        "Relentless": 80,
+        "Cast Frequency": 80,
+        "Multi Cast": 79,
+        "Magnetic": 74,
+        "Attack Speed": 71,
+        "Critical Damage": 67,
+        "Merciless": 67,
+        "Expansive": 62,
+        "Area of Effect": 60,
+        "Damage Increase": 60,
+        "Powerful Strikes": 52,
+        "Agile": 50,
+        "Resilient": 36,
+        "Behemoth": 34,
+        "Indomitable": 30,
+        "Leviathan": 26,
+        "Bloodshed": 24,
+        "Nature's Guardian": 15
+      },
+      "synergy_types": [
+        "Ice",
+        "Projectile",
+        "Area"
+      ],
+      "synergy_archetypes": [
+        "ice",
+        "projectile",
+        "crit",
+        "area"
+      ],
+      "status_synergies": [
+        "slow",
+        "frost",
+        "hypothermia",
+        "crit"
+      ],
+      "notes": "Frost-Kontrolle gegen Gruppen über Blizzard/Frozen Salvo; Distanz halten für Sniper Shot und Krit-Skalierung."
+    },
+    "necromancer_early": {
+      "character": "necromancer",
+      "stage": "early",
+      "weapon": "Startsense (Waffe 1)",
+      "archetype": "Sicherer Schatten-/Summon-Clear",
+      "starter_skills": [
+        "Skeletal Archers"
+      ],
+      "core_skills": [
+        "Void",
+        "Shadow Orb",
+        "Death Vortex",
+        "Shadow Nova",
+        "Putrid Hounds"
+      ],
+      "fallback_skills": [
+        "Bone Pillar",
+        "Path of Decay"
+      ],
+      "avoid_skills": [
+        "Build Ballista",
+        "Infected Shot",
+        "Bombardment"
+      ],
+      "recommended_runes": [
+        "reroll_mastery",
+        "multi_cast_mastery",
+        "extra_help",
+        "dash_mastery",
+        "surefooted",
+        "focused_mind",
+        "endless_refill"
+      ],
+      "passive_weights": {
+        "Relentless": 84,
+        "Cast Frequency": 84,
+        "Magnetic": 83,
+        "Expansive": 78,
+        "Multi Cast": 77,
+        "Agile": 72,
+        "Lethality": 72,
+        "Critical Chance": 72,
+        "Area of Effect": 71,
+        "Attack Speed": 68,
+        "Damage Increase": 64,
+        "Resilient": 54,
+        "Behemoth": 48,
+        "Powerful Strikes": 54,
+        "Skill Chain": 38,
+        "Leviathan": 18
+      },
+      "synergy_types": [
+        "Shadow",
+        "Summon",
+        "Area"
+      ],
+      "synergy_archetypes": [
+        "shadow",
+        "summon",
+        "area"
+      ],
+      "status_synergies": [
+        "doom",
+        "weakness",
+        "summon"
+      ],
+      "notes": "Früher Necromancer: sichere Schatten-Flächen und Summons als Puffer, Cast Frequency + Magnetic zuerst."
+    },
+    "necromancer_shadow_doom": {
+      "character": "necromancer",
+      "stage": "advanced",
+      "weapon": "Necromancer Endgame-Sense",
+      "archetype": "Shadow / Doom / Decay High-Curse Push",
+      "starter_skills": [
+        "Void",
+        "Skeletal Archers"
+      ],
+      "core_skills": [
+        "Death Vortex",
+        "Ray of Doom",
+        "Shadow Orb",
+        "Shadow Nova"
+      ],
+      "fallback_skills": [
+        "Putrid Hounds",
+        "Path of Decay",
+        "Putrefy",
+        "Contagion",
+        "Bone Pillar"
+      ],
+      "avoid_skills": [
+        "Build Ballista",
+        "Infected Shot",
+        "Shoot",
+        "Bombardment"
+      ],
+      "recommended_runes": [
+        "weapon_expert",
+        "reroll_mastery",
+        "critical_mastery",
+        "multi_cast_mastery",
+        "executioner",
+        "synchrony",
+        "dash_mastery"
+      ],
+      "passive_weights": {
+        "Impending Doom": 86,
+        "Relentless": 83,
+        "Cast Frequency": 83,
+        "Multi Cast": 82,
+        "Lethality": 80,
+        "Critical Chance": 80,
+        "Magnetic": 73,
+        "Expansive": 70,
+        "Area of Effect": 68,
+        "Attack Speed": 68,
+        "Critical Damage": 64,
+        "Merciless": 64,
+        "Damage Increase": 62,
+        "Powerful Strikes": 54,
+        "Agile": 52,
+        "Resilient": 40,
+        "Behemoth": 36,
+        "Indomitable": 32,
+        "Leviathan": 24
+      },
+      "synergy_types": [
+        "Shadow",
+        "Lasting",
+        "Area"
+      ],
+      "synergy_archetypes": [
+        "shadow",
+        "area",
+        "summon"
+      ],
+      "status_synergies": [
+        "doom",
+        "weakness",
+        "poison"
+      ],
+      "notes": "Necromancer Endgame-Profil: starke Schatten-/Doom-Flächenkontrolle und hohe Executioner-Debuff-Dichte."
+    },
+    "legionnaire_early": {
+      "character": "legionnaire",
+      "stage": "early",
+      "weapon": "Light Spear (Startwaffe 1)",
+      "archetype": "Prestige-1-Leveling Richtung Lv 61 (Material Harvest)",
+      "starter_skills": [
+        "Light Spear"
+      ],
+      "core_skills": [
+        "Thrust",
+        "Storm of Spears",
+        "Battle Shout",
+        "Shield Bash",
+        "Sharp Spear"
+      ],
+      "fallback_skills": [
+        "Rupture",
+        "Shield Wall"
+      ],
+      "avoid_skills": [
+        "Infected Shot",
+        "Build Ballista",
+        "Smoke Bomb",
+        "Chaos Totem"
+      ],
+      "recommended_runes": [
+        "reroll_mastery",
+        "critical_mastery",
+        "multi_cast_mastery",
+        "focused_mind",
+        "dash_mastery",
+        "surefooted",
+        "endless_refill"
+      ],
+      "passive_weights": {
+        "Magnetic": 86,
+        "Relentless": 85,
+        "Cast Frequency": 85,
+        "Expansive": 79,
+        "Agile": 76,
+        "Multi Cast": 76,
+        "Lethality": 74,
+        "Critical Chance": 74,
+        "Area of Effect": 72,
+        "Attack Speed": 70,
+        "Resilient": 60,
+        "Behemoth": 54,
+        "Damage Increase": 64,
+        "Powerful Strikes": 56,
+        "Indomitable": 50,
+        "Bloodshed": 58,
+        "Skill Chain": 35,
+        "Leviathan": 16
+      },
+      "synergy_types": [
+        "Thrust",
+        "Area",
+        "Physical"
+      ],
+      "synergy_archetypes": [
+        "physical",
+        "bleed",
+        "area",
+        "defensive"
+      ],
+      "status_synergies": [
+        "bleed",
+        "radiance",
+        "mobility"
+      ],
+      "notes": "Legionnaire Leveling-Profil (Light Spear): schnelles sicheres Leveling auf Lv 61 für Material Harvest. Magnetic, Cast Frequency, Fläche und Ausweichen haben Vorrang vor Spät-Synergien."
+    },
+    "legionnaire_spear_bleed": {
+      "character": "legionnaire",
+      "stage": "advanced",
+      "weapon": "Legionnaire Speer (Waffe 2-5)",
+      "archetype": "Thrust / Bleed / Radiance Push",
+      "starter_skills": [
+        "Light Spear",
+        "Storm of Spears"
+      ],
+      "core_skills": [
+        "Sharp Spear",
+        "Rupture",
+        "Precision Wave",
+        "Shield Wall"
+      ],
+      "fallback_skills": [
+        "Battle Shout",
+        "Eviscerate",
+        "Sinister Strike",
+        "Jupiter's Spear"
+      ],
+      "avoid_skills": [
+        "Infected Shot",
+        "Build Ballista",
+        "Smoke Bomb",
+        "Chaos Totem"
+      ],
+      "recommended_runes": [
+        "weapon_expert",
+        "reroll_mastery",
+        "critical_mastery",
+        "multi_cast_mastery",
+        "synchrony",
+        "focused_mind",
+        "dash_mastery"
+      ],
+      "passive_weights": {
+        "Lethality": 84,
+        "Critical Chance": 84,
+        "Relentless": 82,
+        "Cast Frequency": 82,
+        "Multi Cast": 80,
+        "Attack Speed": 74,
+        "Magnetic": 72,
+        "Critical Damage": 68,
+        "Merciless": 68,
+        "Expansive": 66,
+        "Damage Increase": 64,
+        "Area of Effect": 62,
+        "Powerful Strikes": 55,
+        "Agile": 52,
+        "Resilient": 46,
+        "Indomitable": 44,
+        "Behemoth": 38,
+        "Bloodshed": 66,
+        "Leviathan": 26
+      },
+      "synergy_types": [
+        "Thrust",
+        "Frontal",
+        "Physical"
+      ],
+      "synergy_archetypes": [
+        "physical",
+        "bleed",
+        "crit",
+        "defensive"
+      ],
+      "status_synergies": [
+        "bleed",
+        "crit",
+        "radiance",
+        "shield"
+      ],
+      "notes": "Hohe Thrust-Typdichte für Synchrony (+1,5 % pro Wiederholung); Shield Wall + Precision Wave stabilisieren Nahkampf-Bosse."
+    },
+    "samurai_early": {
+      "character": "samurai",
+      "stage": "early",
+      "weapon": "Start-Katana (Waffe 1)",
+      "archetype": "Schneller Sprint auf Lv 41 (Arduous Training +40 % Prestige)",
+      "starter_skills": [
+        "Slash"
+      ],
+      "core_skills": [
+        "Double Slash",
+        "Bladestorm",
+        "Whirlwind",
+        "Subdue",
+        "Scent of Blood"
+      ],
+      "fallback_skills": [
+        "Slice and Dice",
+        "Ravenous Cut"
+      ],
+      "avoid_skills": [
+        "Infected Shot",
+        "Build Ballista",
+        "Smoke Bomb",
+        "Chaos Totem"
+      ],
+      "recommended_runes": [
+        "reroll_mastery",
+        "critical_mastery",
+        "multi_cast_mastery",
+        "focused_mind",
+        "dash_mastery",
+        "surefooted",
+        "endless_refill"
+      ],
+      "passive_weights": {
+        "Magnetic": 86,
+        "Relentless": 85,
+        "Cast Frequency": 85,
+        "Expansive": 80,
+        "Multi Cast": 78,
+        "Agile": 76,
+        "Lethality": 76,
+        "Critical Chance": 76,
+        "Area of Effect": 73,
+        "Attack Speed": 70,
+        "Damage Increase": 64,
+        "Resilient": 56,
+        "Behemoth": 50,
+        "Powerful Strikes": 56,
+        "Bloodshed": 58,
+        "Skill Chain": 38,
+        "Leviathan": 18
+      },
+      "synergy_types": [
+        "Swing",
+        "Area",
+        "Physical"
+      ],
+      "synergy_archetypes": [
+        "physical",
+        "bleed",
+        "area",
+        "crit"
+      ],
+      "status_synergies": [
+        "bleed",
+        "crit",
+        "mobility"
+      ],
+      "notes": "Samurai-Sprint auf Lv 41 (21 Baumpunkte) schaltet Arduous Training (+40 % Prestige) für den gesamten Account frei."
+    },
+    "samurai_blade_crit": {
+      "character": "samurai",
+      "stage": "advanced",
+      "weapon": "Katana (Waffe 2-5)",
+      "archetype": "Swing / Crit / Burn-Bleed Katana",
+      "starter_skills": [
+        "Scorching Katana",
+        "Double Slash"
+      ],
+      "core_skills": [
+        "Bladestorm",
+        "Scent of Blood",
+        "Subdue",
+        "Slice and Dice"
+      ],
+      "fallback_skills": [
+        "Flaming Spiral",
+        "Firestorm",
+        "Ravenous Cut",
+        "Carnage"
+      ],
+      "avoid_skills": [
+        "Infected Shot",
+        "Build Ballista",
+        "Chaos Totem",
+        "Putrid Hounds"
+      ],
+      "recommended_runes": [
+        "weapon_expert",
+        "reroll_mastery",
+        "critical_mastery",
+        "multi_cast_mastery",
+        "synchrony",
+        "executioner",
+        "dash_mastery"
+      ],
+      "passive_weights": {
+        "Lethality": 86,
+        "Critical Chance": 86,
+        "Relentless": 82,
+        "Cast Frequency": 82,
+        "Multi Cast": 81,
+        "Attack Speed": 75,
+        "Critical Damage": 70,
+        "Merciless": 70,
+        "Magnetic": 72,
+        "Expansive": 66,
+        "Damage Increase": 64,
+        "Area of Effect": 62,
+        "Powerful Strikes": 54,
+        "Agile": 54,
+        "Resilient": 40,
+        "Behemoth": 36,
+        "Indomitable": 32,
+        "Bloodshed": 62,
+        "Leviathan": 26
+      },
+      "synergy_types": [
+        "Swing",
+        "Fire",
+        "Physical"
+      ],
+      "synergy_archetypes": [
+        "physical",
+        "fire",
+        "bleed",
+        "crit"
+      ],
+      "status_synergies": [
+        "bleed",
+        "burn",
+        "crit"
+      ],
+      "notes": "Hohe Swing-Synergie und Krit-Skalierung (Subdue in 1.5d gestärkt); Vor-Juni-2026-Guides zu Generalist/Executioner nicht blind übernehmen."
+    },
+    "arcane_weaver_early": {
+      "character": "arcane_weaver",
+      "stage": "early",
+      "weapon": "Arkaner Startstab (Waffe 1)",
+      "archetype": "Schneller Sprint auf Lv 41 (Efficient Extraction +50 % Material)",
+      "starter_skills": [
+        "Arcane Beam"
+      ],
+      "core_skills": [
+        "Arcane Orb",
+        "Arcane Sparks",
+        "Arcane Missiles",
+        "Arcane Power",
+        "Arcane Shield"
+      ],
+      "fallback_skills": [
+        "Arcane Explosion",
+        "Arcane Conjuration"
+      ],
+      "avoid_skills": [
+        "Infected Shot",
+        "Build Ballista",
+        "Smoke Bomb",
+        "Thrust"
+      ],
+      "recommended_runes": [
+        "reroll_mastery",
+        "multi_cast_mastery",
+        "critical_mastery",
+        "focused_mind",
+        "dash_mastery",
+        "surefooted",
+        "endless_refill"
+      ],
+      "passive_weights": {
+        "Magnetic": 86,
+        "Relentless": 85,
+        "Cast Frequency": 85,
+        "Multi Cast": 84,
+        "Expansive": 78,
+        "Agile": 74,
+        "Lethality": 74,
+        "Critical Chance": 74,
+        "Attack Speed": 70,
+        "Area of Effect": 70,
+        "Damage Increase": 64,
+        "Resilient": 54,
+        "Behemoth": 48,
+        "Powerful Strikes": 56,
+        "Skill Chain": 40,
+        "Leviathan": 18
+      },
+      "synergy_types": [
+        "Arcane",
+        "Missile",
+        "Magical"
+      ],
+      "synergy_archetypes": [
+        "projectile",
+        "area",
+        "utility",
+        "defensive"
+      ],
+      "status_synergies": [
+        "fragility",
+        "shield",
+        "multicast"
+      ],
+      "notes": "Arcane Weaver Lv 41 (21 Baumpunkte) liefert Efficient Extraction (+50 % Material); Arcane Shield + Magnetic machen den Start extrem sicher."
+    },
+    "arcane_weaver_multicast": {
+      "character": "arcane_weaver",
+      "stage": "advanced",
+      "weapon": "Arcane Staff (Waffe 2-5)",
+      "archetype": "S-Tier Arcane Multicast & Power Scaling",
+      "starter_skills": [
+        "Arcane Beam",
+        "Arcane Orb"
+      ],
+      "core_skills": [
+        "Arcane Power",
+        "Arcane Missiles",
+        "Arcane Sparks",
+        "Arcane Conjuration"
+      ],
+      "fallback_skills": [
+        "Arcane Explosion",
+        "Arcane Overload",
+        "Arcane Rift",
+        "Arcane Shield"
+      ],
+      "avoid_skills": [
+        "Infected Shot",
+        "Build Ballista",
+        "Smoke Bomb",
+        "Shoot"
+      ],
+      "recommended_runes": [
+        "weapon_expert",
+        "reroll_mastery",
+        "multi_cast_mastery",
+        "critical_mastery",
+        "synchrony",
+        "focused_mind",
+        "dash_mastery"
+      ],
+      "passive_weights": {
+        "Multi Cast": 88,
+        "Relentless": 84,
+        "Cast Frequency": 84,
+        "Lethality": 83,
+        "Critical Chance": 83,
+        "Attack Speed": 74,
+        "Magnetic": 72,
+        "Critical Damage": 68,
+        "Merciless": 68,
+        "Expansive": 66,
+        "Damage Increase": 64,
+        "Area of Effect": 62,
+        "Powerful Strikes": 54,
+        "Agile": 52,
+        "Resilient": 38,
+        "Behemoth": 34,
+        "Indomitable": 30,
+        "Leviathan": 26
+      },
+      "synergy_types": [
+        "Arcane",
+        "Magical",
+        "Missile"
+      ],
+      "synergy_archetypes": [
+        "area",
+        "projectile",
+        "utility",
+        "crit"
+      ],
+      "status_synergies": [
+        "fragility",
+        "multicast",
+        "crit"
+      ],
+      "notes": "Reine Arcane-Dichte maximiert Synchrony; Arcane Power + Multicast skalieren extrem stark für Overlord und Titan Hunt."
+    },
+    "elementalist_early": {
+      "character": "elementalist",
+      "stage": "early",
+      "weapon": "Elementar-Startstab (Waffe 1)",
+      "archetype": "Sicherer Elementar-Flächen-Clear",
+      "starter_skills": [
+        "Fire Bolt"
+      ],
+      "core_skills": [
+        "Blizzard",
+        "Lightning Bolt",
+        "Call Lightning",
+        "Fire Wall",
+        "Ice Vortex"
+      ],
+      "fallback_skills": [
+        "Meteor Shower",
+        "Ice Shield"
+      ],
+      "avoid_skills": [
+        "Infected Shot",
+        "Build Ballista",
+        "Smoke Bomb",
+        "Thrust"
+      ],
+      "recommended_runes": [
+        "reroll_mastery",
+        "multi_cast_mastery",
+        "critical_mastery",
+        "focused_mind",
+        "dash_mastery",
+        "surefooted",
+        "endless_refill"
+      ],
+      "passive_weights": {
+        "Magnetic": 85,
+        "Relentless": 85,
+        "Cast Frequency": 85,
+        "Expansive": 80,
+        "Multi Cast": 79,
+        "Agile": 74,
+        "Lethality": 74,
+        "Critical Chance": 74,
+        "Area of Effect": 72,
+        "Attack Speed": 69,
+        "Damage Increase": 64,
+        "Resilient": 54,
+        "Behemoth": 48,
+        "Powerful Strikes": 56,
+        "Bloodshed": 58,
+        "Skill Chain": 38,
+        "Leviathan": 18
+      },
+      "synergy_types": [
+        "Fire",
+        "Ice",
+        "Electric",
+        "Area"
+      ],
+      "synergy_archetypes": [
+        "fire",
+        "ice",
+        "lightning",
+        "area"
+      ],
+      "status_synergies": [
+        "burn",
+        "slow",
+        "frost",
+        "dazed"
+      ],
+      "notes": "Früher Elementalist: breite Elementar-Flächen (Blizzard, Call Lightning, Fire Wall) mit Fokus auf Frequenz, Fläche und Magnetic."
+    },
+    "elementalist_tri_element": {
+      "character": "elementalist",
+      "stage": "advanced",
+      "weapon": "Elementalist Endgame-Stab (Waffe 2-5)",
+      "archetype": "S-Tier Tri-Element Burn / Frost / Dazed",
+      "starter_skills": [
+        "Meteor Shower",
+        "Blizzard"
+      ],
+      "core_skills": [
+        "Chain Lightning",
+        "Lightning Beam",
+        "Frost Beam",
+        "Glacial Affinity"
+      ],
+      "fallback_skills": [
+        "Fire Wall",
+        "Call Lightning",
+        "Ice Vortex",
+        "Lightning Surge",
+        "Flamethrower"
+      ],
+      "avoid_skills": [
+        "Infected Shot",
+        "Build Ballista",
+        "Smoke Bomb",
+        "Shoot"
+      ],
+      "recommended_runes": [
+        "weapon_expert",
+        "reroll_mastery",
+        "critical_mastery",
+        "multi_cast_mastery",
+        "executioner",
+        "synchrony",
+        "dash_mastery"
+      ],
+      "passive_weights": {
+        "Thermal Shock": 86,
+        "Lethality": 84,
+        "Critical Chance": 84,
+        "Relentless": 83,
+        "Cast Frequency": 83,
+        "Multi Cast": 82,
+        "Hypothermia": 78,
+        "Magnetic": 72,
+        "Expansive": 70,
+        "Attack Speed": 70,
+        "Critical Damage": 66,
+        "Merciless": 66,
+        "Area of Effect": 66,
+        "Damage Increase": 62,
+        "Powerful Strikes": 54,
+        "Agile": 52,
+        "Resilient": 38,
+        "Behemoth": 34,
+        "Indomitable": 30,
+        "Leviathan": 26
+      },
+      "synergy_types": [
+        "Fire",
+        "Ice",
+        "Electric",
+        "Magical"
+      ],
+      "synergy_archetypes": [
+        "fire",
+        "ice",
+        "lightning",
+        "area",
+        "crit"
+      ],
+      "status_synergies": [
+        "burn",
+        "slow",
+        "frost",
+        "dazed",
+        "hypothermia"
+      ],
+      "notes": "Tri-Element erzeugt viele verschiedene Debuffs (Burn, Slow/Frost, Dazed -> Lightning Beam 1.5d) für starkes Executioner + Thermal Shock."
+    },
+    "bloodmage_early": {
+      "character": "bloodmage",
+      "stage": "early",
+      "weapon": "Bloodmage Startwaffe (Waffe 1)",
+      "archetype": "Bleed & Chaos Aufbau",
+      "starter_skills": [
+        "Bloody Saw"
+      ],
+      "core_skills": [
+        "Bloodlust",
+        "Scent of Blood",
+        "Subdue",
+        "Chaotic Vortex",
+        "Chaos Bolt"
+      ],
+      "fallback_skills": [
+        "Carnage",
+        "Double Slash",
+        "Chaotic Pillar",
+        "Slash"
+      ],
+      "avoid_skills": [
+        "Infected Shot",
+        "Build Ballista",
+        "Smoke Bomb",
+        "Putrid Hounds"
+      ],
+      "recommended_runes": [
+        "reroll_mastery",
+        "critical_mastery",
+        "multi_cast_mastery",
+        "focused_mind",
+        "dash_mastery",
+        "surefooted",
+        "endless_refill"
+      ],
+      "passive_weights": {
+        "Magnetic": 85,
+        "Relentless": 84,
+        "Cast Frequency": 84,
+        "Multi Cast": 82,
+        "Expansive": 78,
+        "Lethality": 78,
+        "Critical Chance": 78,
+        "Agile": 76,
+        "Attack Speed": 74,
+        "Area of Effect": 72,
+        "Bloodshed": 70,
+        "Damage Increase": 66,
+        "Chaotic Boost": 66,
+        "Altar of Chaos": 62,
+        "Horrific Presence": 62,
+        "Resilient": 54,
+        "Behemoth": 48,
+        "Powerful Strikes": 54,
+        "Skill Chain": 40,
+        "Leviathan": 18
+      },
+      "synergy_types": [
+        "Swing",
+        "Chaos",
+        "Area",
+        "Lasting",
+        "Physical"
+      ],
+      "synergy_archetypes": [
+        "bleed",
+        "chaos",
+        "area",
+        "physical",
+        "crit"
+      ],
+      "status_synergies": [
+        "bleed",
+        "disarray",
+        "random_debuff",
+        "crit"
+      ],
+      "notes": "Bloodmage-Aufbau über Blutung und Chaos-Flächen ohne Weapon-Expert-Pflicht (9/9-Preset: V=1/3, T=6/7)."
+    },
+    "bloodmage_blood_chaos": {
+      "character": "bloodmage",
+      "stage": "advanced",
+      "weapon": "Sanguine Scythe (Blood & Chaos)",
+      "archetype": "Blood & Chaos Ascension Scaling",
+      "starter_skills": [
+        "Bloody Saw",
+        "Bloodlust"
+      ],
+      "core_skills": [
+        "Chaotic Vortex",
+        "Chaotic Pillar",
+        "Fragments of Chaos",
+        "Scent of Blood"
+      ],
+      "fallback_skills": [
+        "Chaotic Wall",
+        "Chaotic Blessing",
+        "Chaos Bolt",
+        "Subdue",
+        "Carnage"
+      ],
+      "avoid_skills": [
+        "Infected Shot",
+        "Build Ballista",
+        "Smoke Bomb",
+        "Putrid Hounds"
+      ],
+      "recommended_runes": [
+        "weapon_expert",
+        "reroll_mastery",
+        "critical_mastery",
+        "multi_cast_mastery",
+        "executioner",
+        "synchrony",
+        "dash_mastery"
+      ],
+      "passive_weights": {
+        "Multi Cast": 88,
+        "Cast Frequency": 86,
+        "Relentless": 86,
+        "Lethality": 84,
+        "Critical Chance": 84,
+        "Merciless": 78,
+        "Critical Damage": 78,
+        "Attack Speed": 76,
+        "Frequency": 76,
+        "Bloodshed": 74,
+        "Chaotic Boost": 73,
+        "Damage Increase": 72,
+        "Increased Damage": 72,
+        "Altar of Chaos": 70,
+        "Horrific Presence": 70,
+        "Agony": 68,
+        "Fateful Strikes": 66,
+        "Expansive": 66,
+        "Area of Effect": 64,
+        "Magnetic": 64,
+        "Agile": 60,
+        "Powerful Strikes": 56,
+        "Resilient": 44,
+        "Behemoth": 38,
+        "Indomitable": 32,
+        "Leviathan": 22
+      },
+      "synergy_types": [
+        "Chaos",
+        "Swing",
+        "Lasting",
+        "Area",
+        "Physical"
+      ],
+      "synergy_archetypes": [
+        "chaos",
+        "bleed",
+        "area",
+        "crit"
+      ],
+      "status_synergies": [
+        "disarray",
+        "random_debuff",
+        "bleed",
+        "crit"
+      ],
+      "notes": "Bloodmage Chaos-Ascension (ChaoticVortex, ChaoticPillar, FragmentsOfChaos, Bloodlust, Scent of Blood) mit 9/9-Preset (V=2/3, T=5/7)."
+    }
+  }
+}
